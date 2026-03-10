@@ -1,0 +1,13 @@
+[Unit]
+Description=Turn on heatSink fan.
+After=pigpiod.service
+Requires=pigpiod.service
+
+[Service]
+Type=oneshot
+User=pi
+ExecStartPre=/bin/sleep 30
+ExecStart=/usr/bin/python3 /home/pi/A1Fence/fan_control.py
+
+[Install]
+WantedBy=multi-user.target

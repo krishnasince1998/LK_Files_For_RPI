@@ -1,0 +1,58 @@
+[
+    {
+        "index": "01",
+        "alias": "Control Panel",
+        "condition": null,
+        "output": 5,
+        "duration": 0
+    },
+    {
+        "index": "11",
+        "alias": "Input2",
+        "condition": null,
+        "output": 5,
+        "duration": 0
+    },
+    {
+        "index": "21",
+        "alias": "Input3",
+        "condition": null,
+        "output": 5,
+        "duration": 0
+    },
+    {
+        "index": "31",
+        "alias": "Input4",
+        "condition": null,
+        "output": 5,
+        "duration": 0
+    },
+    {
+        "index": "41",
+        "alias": "Gate",
+        "condition": null,
+        "output": 5,
+        "duration": 0
+    },
+    {
+        "index": "51",
+        "alias": "Input6",
+        "condition": null,
+        "output": 5,
+        "duration": 0
+    },
+    {
+        "index": "61",
+        "alias": "Input7",
+        "condition": null,
+        "output": 5,
+        "duration": 0
+    },
+    {
+        "index": "71",
+        "alias": "Input8",
+        "condition": null,
+        "output": 5,
+        "duration": 0
+    }
+]

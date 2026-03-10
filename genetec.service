@@ -1,0 +1,17 @@
+[Unit]
+Description=Genetec Integration Service
+Requires=mosquitto.service master_channel_one.service master_channel_two.service
+After=mosquitto.service master_channel_one.service master_channel_two.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/A1Fence
+ExecStart=/usr/bin/python3 /home/pi/A1Fence/genetec.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

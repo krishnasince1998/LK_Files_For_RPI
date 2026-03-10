@@ -1,0 +1,15 @@
+[Unit]
+Description=Control Channel 2 of Sensor Master.
+After=mosquitto.service
+Requires=mosquitto.service
+After=io_board.service
+Requires=io_board.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/A1Fence
+ExecStart=/usr/bin/sudo /usr/bin/python3 /home/pi/A1Fence/main.py 2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Publish system stats
+After=mosquitto.service
+Requires=mosquitto.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/A1Fence
+ExecStart=/usr/bin/python3 /home/pi/A1Fence/publish_stats.py
+
+[Install]
+WantedBy=multi-user.target

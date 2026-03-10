@@ -1,0 +1,13 @@
+[Unit]
+Description=Control's Channel 3 of Sensor Master Where IO Board is Connected.
+After=mosquitto.service
+Requires=mosquitto.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/A1Fence
+ExecStart=/usr/bin/python3 /home/pi/A1Fence/ws_relay_control.py
+
+[Install]
+WantedBy=multi-user.target

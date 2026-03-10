@@ -1,0 +1,16 @@
+[Unit]
+Description=Vigil Field Commander
+Requires=mosquitto.service
+Requires=io_board.service
+After=mosquitto.service
+After=io_board.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/vigil
+ExecStart=/home/pi/vigil/vigil.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
