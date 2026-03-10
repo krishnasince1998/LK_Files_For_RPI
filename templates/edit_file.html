@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit File</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="file"],
+        input[type="submit"],
+        input[type="button"] button {
+            padding: 5px;
+            margin-top: 5px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        ul li form {
+            display: inline;
+        }
+
+        ul li form button {
+            margin-left: 10px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .button-container input[type="submit"] {
+            background-color: lightgray;
+            border: 1px solid black;
+            font-weight: bold;
+            width: 80px;
+        }
+
+        .button-container input[type="submit"].cancel {
+            background-color: lightskyblue;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>Editing File: {{ filename }}</h3>
+    <form action="{{ url_for('save_file', filename=filename) }}" method="post">
+        <textarea name="content" rows="30" cols="5">{{ content }}</textarea><br>
+        <div class="button-container">
+            <input type="submit" value="Save">
+            <a href="{{ url_for('view_files') }}">
+                <input type="submit" value="Cancel" style="margin-top: 10px;" class="cancel">
+            </a>
+        </div>
+    </form>
+</body>
+
+</html>

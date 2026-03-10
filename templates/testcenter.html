@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        #container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .rightDiv {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            background-color: whitesmoke;
+            border-collapse: collapse;
+            border: 2px solid black;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            transition: background-color 0.3s ease;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-contents {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            gap: 1rem;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .button-contents {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            gap: 1rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: calc(100% - 16px);
+            padding: 8px;
+            margin-bottom: 10px;
+            background-color: whitesmoke;
+            border: 1px solid black;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .button-container {
+            text-align: left;
+            /* Add this line */
+        }
+
+        input[type="submit"] {
+            width: 50%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 8px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 26px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .call-btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .call-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .button-container {
+            margin: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            margin-right: 8px;
+            background-color: #007bff;
+            color: #fff;
+            border: 2px solid black;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .action-btn.delete-btn {
+            background-color: #f44336;
+            border: 2px solid black;
+            color: white;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .action-btn.select-btn {
+            background-color: #676969;
+            font-weight: bold;
+        }
+
+        .action-btn.update-btn {
+            font-weight: bold;
+            border: 2px solid black;
+            background-color: rgb(54, 120, 161);
+            color: white;
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .function-btn {
+            display: inline-block;
+            background-color: white;
+            color: black;
+            padding: 10px;
+            margin: 1px;
+            font-weight: bold;
+            border: 2px solid darkgray;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .function-btn:hover {
+            background-color: white;
+            color: #676969;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .thDiv {
+            background-color: black;
+            color: white;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+
+        .selected-row {
+            background-color: lightgray;
+        }
+
+        .button-container {
+            text-align: right;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            border-bottom: 1px solid white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group input[type="button"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="button"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+
+
+
+        .sensor-range-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .sensor-range-container label,
+        .sensor-range-container input {
+            margin-right: 10px;
+        }
+
+        .sensor-range-container input {
+            width: 100px;
+        }
+
+        .form-contents .form-group {
+            grid-column: span 2;
+        }
+
+        .form-contents>div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-contents>div:nth-child(1) {
+            grid-column: span 1;
+        }
+
+        .form-contents>div:nth-child(2) {
+            grid-column: span 1;
+        }
+
+        .form-contents>div:nth-child(3) {
+            grid-column: span 2;
+        }
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+        .editable-select {
+            margin: 8px;
+            width: calc(100% - 16px);
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        /* Loading screen styles */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            text-align: center;
+            padding-top: 20%;
+        }
+
+        .chip {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+        }
+
+        .chip rect {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .chip line {
+            stroke: black;
+            stroke-width: 2;
+        }
+
+        .chip path {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+
+
+        /* Animation */
+        .chip line,
+        .chip path {
+            animation: draw 3s ease-in-out infinite;
+        }
+
+        @keyframes draw {
+            0% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+
+            50% {
+                stroke-dasharray: 0 100;
+                stroke-dashoffset: -100;
+            }
+
+            100% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        .output {
+            margin-left: 5px;
+            background-color: black;
+            color: white;
+            border: 1px solid black;
+            padding: 10px;
+            height: 450px;
+            overflow-y: scroll;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+
+                <li><a href="/">Local Configuration </a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li class="local-config"><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+            </ul>
+        </div>
+        <div id="right" class="right">
+            <div class="tab-container">
+                <div style="background-color: black; color: white;" class="tab active" onclick="openTab(event, 'tab1')">
+                    Test
+                    Center</div>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <div class="form-contents">
+                    <div id="tab1">
+                        <form id="testCenterForm" method="POST" autocomplete="off">
+                            <div class="form-contents">
+                                <!-- Form contents go here -->
+                                <div class="form-group">
+                                    <label style="margin: 8px;" for="predefined_command">Predefined Command:</label>
+                                    <select style="margin: 5px; " id="predefined_command" name="predefined_command"
+                                        onchange="showChannelInput()">
+                                        <option value="">Select a command</option>
+                                        <option value="python PingSensor.py 1 L">Ping All Sensor On Channel 1
+                                        </option>
+                                        <option value="python PingSensor.py 2 L">Ping All Sensor On Channel 2
+                                        </option>
+                                        <option value="sudo systemctl status publish_stats.service">Check Status Of
+                                            Publish</option>
+
+                                        <option value="sudo systemctl status io_board.service">Check Status Of IO Board
+                                            Service</option>
+                                        <option value="PingSensor">Ping Single Sensor</option>
+                                        <option>Custom Command</option>
+                                    </select>
+                                    <div id="channelInput" style="display: none; margin: 8px;">
+                                        <div>
+                                            <label style="  align-items: center;" for="channel_id">Channel:</label>
+                                            <select style="width: 80px; margin-left: 10px;" id="channel_id"
+                                                name="channel_id">
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label style=" align-items: center;" for="sensor_id">Sensor ID:</label>
+                                            <input type="number" style="width: 80px;" id="sensor_id" class="numberInput"
+                                                min="1" max="120" name="sensor_id" pattern="[0-9A-Fa-f]{1,4}"
+                                                title="Enter a valid hexadecimal number (up to 4 characters)">
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                                <div class="form-group" id="customCommandDiv" style="display: none; margin-top: 16px;">
+                                    <label style="margin: 8px; " for="custom_command">Enter A Custom Command:</label>
+                                    <input style="width: 350px; margin: 5px;" list="singlecommand" type="text"
+                                        class="editable-select" id="custom_command" name="custom_command">
+                                    <datalist id="singlecommand">
+                                        <option value="python PingSensor.py 1">
+                                        <option value="python PingSensor.py 2">
+                                        <option value="python PingSensor.py 1 id0380800002"></option>
+                                        <option value="python PingSensor.py 2 id0380800002"></option>
+                                    </datalist>
+                                    <button id="logoutCustom"
+                                        style="display: none; margin-left: 10px; background-color: #f44336; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer;">Logout</button>
+                                </div>
+                                <div class="form-group">
+                                    <input class="submit-button" id="scrollButton"
+                                        style="width: 70px; margin-left: 120px;   margin-top: 37px;" type="submit"
+                                        value="Submit">
+                                </div>
+
+
+                            </div>
+                        </form>
+                        <div class="loading">
+                            <svg class="chip" viewBox="0 0 100 100">
+                                <!-- Rectangular outline of the chip -->
+                                <rect x="10" y="10" width="80" height="80" />
+
+                                <!-- Vertical lines on the left and right sides -->
+                                <line x1="10" y1="30" x2="0" y2="30" />
+                                <line x1="10" y1="50" x2="0" y2="50" />
+                                <line x1="10" y1="70" x2="0" y2="70" />
+                                <line x1="90" y1="30" x2="100" y2="30" />
+                                <line x1="90" y1="50" x2="100" y2="50" />
+                                <line x1="90" y1="70" x2="100" y2="70" />
+
+                                <!-- Horizontal lines on the top and bottom sides -->
+                                <line x1="30" y1="10" x2="30" y2="0" />
+                                <line x1="50" y1="10" x2="50" y2="0" />
+                                <line x1="70" y1="10" x2="70" y2="0" />
+                                <line x1="30" y1="90" x2="30" y2="100" />
+                                <line x1="50" y1="90" x2="50" y2="100" />
+                                <line x1="70" y1="90" x2="70" y2="100" />
+
+                                <!-- Path representing a component or trace on the chip -->
+                                <path d="M20 20 H 80 V 80 H 20 Z" />
+                            </svg>
+                            <p style="font-weight: bold;">Processing...</p>
+                        </div>
+                        <div>
+                            <h2>Command Output:</h2>
+                            <pre style="overflow-y: auto; white-space: pre-wrap;" class="output" id="responseOutput">No output yet.
+                                
+                            </pre>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Smooth scrolling for anchor links -->
+    <script>
+        function openTab(event, tabId) {
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+        //serial
+        let customCommandTimeout;
+        function showChannelInput() {
+            var selectedCommand = document.getElementById("predefined_command").value;
+            var customCommandDiv = document.getElementById("customCommandDiv");
+            var logoutButton = document.getElementById("logoutCustom");
+
+            if (selectedCommand === "PingSensor") {
+                document.getElementById("channelInput").style.display = "block";
+                customCommandDiv.style.display = "none";
+                logoutButton.style.display = "none";
+                clearTimeout(customCommandTimeout);
+            } else if (selectedCommand === "") {
+                document.getElementById("channelInput").style.display = "none";
+                customCommandDiv.style.display = "none";
+                logoutButton.style.display = "none";
+                clearTimeout(customCommandTimeout);
+            } else if (selectedCommand === "Custom Command") {
+                // Show login form
+                const loginForm = `
+                <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; justify-content: center; align-items: center;">
+                    <div style="background: white; padding: 20px; border-radius: 5px;">
+                        <h3>Superuser Login Required</h3>
+                        <form id="superuserLoginForm" autocomplete="off">
+                            <div style="margin-bottom: 10px;">
+                                <label>Username:</label>
+                                <input type="text" id="superuserUsername" required style="width: 100%; padding: 5px;">
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <label>Password:</label>
+                                <input type="password" id="superuserPassword" required style="width: 100%; padding: 5px;">
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <button type="button" onclick="document.getElementById('predefined_command').value=''; this.parentNode.parentNode.parentNode.remove();">Cancel</button>
+                                <button type="submit">Login</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+                const loginDiv = document.createElement('div');
+                loginDiv.innerHTML = loginForm;
+                document.body.appendChild(loginDiv);
+
+                document.getElementById('superuserLoginForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const username = document.getElementById('superuserUsername').value;
+                    const password = document.getElementById('superuserPassword').value;
+
+                    fetch('/verify_superuser', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ username, password }),
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                loginDiv.remove();
+                                customCommandDiv.style.display = "block";
+                                logoutButton.style.display = "inline-block";
+
+                                // Set timeout for auto-logout after 10 minutes
+                                clearTimeout(customCommandTimeout);
+                                customCommandTimeout = setTimeout(function () {
+                                    customCommandDiv.style.display = "none";
+                                    logoutButton.style.display = "none";
+                                    document.getElementById("predefined_command").value = "";
+                                    alert("Custom command session expired. Please login again.");
+                                }, 10 * 60 * 1000); // 10 minutes
+                            } else {
+                                alert("Invalid username or password!");
+                            }
+                        });
+                });
+            } else {
+                document.getElementById("channelInput").style.display = "none";
+                customCommandDiv.style.display = "none";
+                logoutButton.style.display = "none";
+                clearTimeout(customCommandTimeout);
+            }
+        }
+        // Add logout button functionality
+        document.getElementById("logoutCustom").addEventListener("click", function () {
+            document.getElementById("customCommandDiv").style.display = "none";
+            this.style.display = "none";
+            document.getElementById("predefined_command").value = "";
+            clearTimeout(customCommandTimeout);
+        });
+        document.getElementById("testCenterForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            var form = event.target;
+            var formData = new FormData(form);
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", form.action, true);
+            xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === XMLHttpRequest.DONE) {
+                    document.querySelector(".loading").style.display = "none";
+                    if (xhr.status === 200) {
+                        var response = JSON.parse(xhr.responseText);
+                        document.getElementById("responseOutput").textContent = response.message;
+                        if (response.message.includes("Total number of sensors found")) {
+                            var lines = response.message.trim().split("\n");
+                            var lastTwoLines = lines.slice(-2).join("\n");
+                            // alert(lastTwoLines);
+                            setTimeout(function () {
+                                alert(lastTwoLines);
+                            }, 1000); // Show alert after 5 seconds
+                        }
+                    } else {
+                        document.getElementById("responseOutput").textContent = "An error occurred.";
+                    }
+                }
+            };
+
+            document.querySelector(".loading").style.display = "block";
+            xhr.send(formData);
+        });
+        //serial
+        //number
+        document.addEventListener('DOMContentLoaded', function () {
+            var numberInputs = document.querySelectorAll('.numberInput');
+            numberInputs.forEach(function (input) {
+                input.addEventListener('keypress', function (event) {
+                    var charCode = event.which ? event.which : event.keyCode;
+                    if (charCode < 48 || charCode > 57) {
+                        event.preventDefault();
+                    }
+                });
+            });
+
+            document.getElementById('testCenterForm').addEventListener('submit', function (event) {
+                var isValid = true;
+                numberInputs.forEach(function (input) {
+                    var errorMessage = input.nextElementSibling;
+                    if (input.value === '' || isNaN(input.value)) {
+                        event.preventDefault();
+                        errorMessage.style.display = 'inline';
+                        isValid = false;
+                    } else {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+                if (!isValid) {
+                    event.preventDefault();
+
+                }
+            });
+        });
+        //number
+        //show last line
+        function addOutput() {
+            const outputElement = document.getElementById('responseOutput');
+            // Simulate adding new content
+            outputElement.textContent += '\nNew output line ' + new Date().toLocaleTimeString();
+            // Scroll to the bottom
+            outputElement.scrollTop = outputElement.scrollHeight;
+        }
+        //show last line
+        //scroll to top
+        // Ensure the output element is initially scrolled to the bottom on page load
+        window.onload = function () {
+            const outputElement = document.getElementById('responseOutput');
+            outputElement.scrollTop = outputElement.scrollHeight;
+        }
+        //scroll to top
+    </script>
+</body>
+
+</html>

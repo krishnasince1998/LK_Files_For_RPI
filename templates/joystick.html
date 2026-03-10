@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>PTZ Camera Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #222;
+            color: white;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: auto;
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .joystick-container {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .joystick-container button {
+            width: 80px;
+            height: 80px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: 0.3s;
+            touch-action: manipulation;
+        }
+
+        .joystick-container button:active {
+            background-color: #0056b3;
+        }
+
+        .zoom-controls {
+            margin-top: 30px;
+        }
+
+        .zoom-controls button {
+            width: 120px;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+            touch-action: manipulation;
+        }
+
+        .zoom-controls button:active {
+            background-color: #218838;
+        }
+
+        #desktop-warning {
+            display: none;
+            color: red;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="desktop-warning">This page is only accessible on a mobile device.</div>
+
+    <div class="container">
+        <h2>PTZ Camera Control</h2>
+
+        <div class="input-group">
+            <label for="ipAddress">Camera IP Address:</label>
+            <input type="text" id="ipAddress" placeholder="Enter IP Address">
+        </div>
+
+        <div class="input-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" placeholder="Enter Username">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Enter Password">
+        </div>
+
+        <div class="joystick-container">
+            <button ontouchstart="moveCamera('up')" ontouchend="stopCamera()">↑</button>
+            <div></div>
+            <button ontouchstart="moveCamera('right')" ontouchend="stopCamera()">→</button>
+            <button ontouchstart="moveCamera('left')" ontouchend="stopCamera()">←</button>
+            <div></div>
+            <button ontouchstart="moveCamera('down')" ontouchend="stopCamera()">↓</button>
+        </div>
+
+        <div class="zoom-controls">
+            <button ontouchstart="zoomCamera('in')" ontouchend="stopCamera()">Zoom In</button>
+            <button ontouchstart="zoomCamera('out')" ontouchend="stopCamera()">Zoom Out</button>
+        </div>
+    </div>
+
+    <script>
+        /*
+        function checkDevice() {
+            if (window.innerWidth > 768) {
+                document.getElementById('desktop-warning').style.display = 'block';
+                document.querySelector('.container').style.display = 'none';
+            }
+        }
+
+        checkDevice(); */
+
+        function moveCamera(direction) {
+            if (navigator.vibrate) navigator.vibrate(100); // Haptic feedback
+            const ip = document.getElementById('ipAddress').value;
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (!ip || !user || !pass) {
+                alert("Please enter camera credentials.");
+                return;
+            }
+
+            console.log(`Moving camera: ${direction}`);
+            // Send PTZ control command (Replace with actual API request)
+        }
+
+        function zoomCamera(type) {
+            if (navigator.vibrate) navigator.vibrate(100); // Haptic feedback
+            const ip = document.getElementById('ipAddress').value;
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (!ip || !user || !pass) {
+                alert("Please enter camera credentials.");
+                return;
+            }
+
+            console.log(`Zooming ${type}`);
+            // Send zoom command (Replace with actual API request)
+        }
+
+        function stopCamera() {
+            console.log("Stopping camera movement");
+            // Send stop command to camera API if needed
+        }
+    </script>
+
+</body>
+
+</html>

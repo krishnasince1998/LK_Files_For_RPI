@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Get Browser Location</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input {
+            width: 200px;
+            padding: 8px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Get Your Location</h2>
+    <button onclick="getLocation()">Get Location</button><br><br>
+
+    <label for="lat">Latitude:</label><br>
+    <input type="text" id="latitude" readonly><br>
+
+    <label for="long">Longitude:</label><br>
+    <input type="text" id="longitude" readonly><br>
+
+    <button onclick="sendLocationToParent()" style="margin-top: 20px;">Save Location</button>
+
+    <script>
+     function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition, showError);
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+    }
+
+    function showPosition(position) {
+        const lat = position.coords.latitude;
+        const long = position.coords.longitude;
+        document.getElementById("latitude").value = lat;
+        document.getElementById("longitude").value = long;
+
+        // Send values back to the parent window
+        if (window.opener) {
+            window.opener.postMessage({ latitude: lat, longitude: long }, window.location.origin);
+            window.close(); // Optional: close popup after sending
+        }
+    }
+
+    function showError(error) {
+        switch(error.code) {
+            case error.PERMISSION_DENIED:
+                alert("User denied the request for Geolocation.");
+                break;
+            case error.POSITION_UNAVAILABLE:
+                alert("Location information is unavailable.");
+                break;
+            case error.TIMEOUT:
+                alert("The request to get user location timed out.");
+                break;
+            case error.UNKNOWN_ERROR:
+                alert("An unknown error occurred.");
+                break;
+        }
+    }
+    </script>
+
+</body>
+</html>

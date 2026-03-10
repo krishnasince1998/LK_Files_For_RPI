@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .wide-select {
+            width: 120px;
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .wide-select2 {
+            width: 130px;
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .column {
+            width: 48%;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            text-align: right;
+            margin: 10px;
+            width: 200px;
+            /* Increased width */
+            margin-right: 10px;
+        }
+
+        .form-group input {
+            flex: 1;
+            margin: 5px;
+            padding: 4px;
+            width: 45%;
+            margin-right: 6px;
+            margin-left: 7px;
+            /* margin-right: 10px; */
+            /* Reduced width */
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+            box-sizing: border-box;
+        }
+
+        .tagline {
+            border: 1px solid black;
+            background-color: lightgrey;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .groupbox-content {
+            display: none;
+            padding: 10px;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            /* Aligns the button to the right */
+            margin-right: 30px;
+            /* Adjust the margin as needed */
+        }
+
+
+
+        input[type="submit"] {
+            width: 50%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 10px;
+
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: background-color 0.3s ease;
+
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            border-bottom: 1px solid white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* temp for firmware tab */
+        .form-group input[type="text"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="button"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .output {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+
+        .sensor-range-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .sensor-range-container label,
+        .sensor-range-container input {
+            margin-right: 10px;
+        }
+
+        .sensor-range-container input {
+            width: 100px;
+        }
+
+        /* temp for firmware tab */
+        /* static/styles.css  for flash message*/
+        .flash-messages {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .flash-message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .flash-message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .flash-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* static/styles.css  for flash message*/
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+        /*ipaddress  */
+
+        .ip-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            height: 22px;
+            font-size: 14px;
+            margin-right: 1px;
+            max-width: 180px;
+            min-width: 180px;
+            width: 180px;
+
+        }
+
+        .ip-input {
+            width: 30px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .ip-input2 {
+            width: 30px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .dot {
+            font-size: 24px;
+        }
+
+        /*ipaddress  */
+        .texwidth {
+            max-width: 190px;
+        }
+
+        .texwidthadv {
+            max-width: 125px;
+        }
+
+        .texwidthadv2 {
+            max-width: 130px;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        .input-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .status-button {
+            padding: 10px 20px;
+            border: 2px solid black;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .on-button {
+            background-color: green;
+            color: white;
+        }
+
+        .off-button {
+            background-color: red;
+            color: white;
+        }
+
+        .toggle-btn {
+            padding: 10px 20px;
+            background-color: #ccc;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-btn.on {
+            background-color: green;
+            /* Green for "On" */
+        }
+
+        .toggle-btn.off {
+            background-color: #dc3545;
+            /* Red for "Off" */
+        }
+
+        /* button-2 */
+        .status2-button {
+            padding: 10px 20px;
+            border: 2px solid black;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .on2-button {
+            background-color: green;
+            color: white;
+        }
+
+        .off2-button {
+            background-color: red;
+            color: white;
+        }
+
+        .toggle2-btn {
+            padding: 10px 20px;
+            background-color: #ccc;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle2-btn.on {
+            background-color: #28a745;
+            /* Green for "On" */
+        }
+
+        .toggle2-btn.off {
+            background-color: #dc3545;
+            /* Red for "Off" */
+        }
+
+        /* button-2 */
+
+        /* redundant nonredundant off button */
+        .button-group {
+            /* border: 0.5px solid black; */
+            display: flex;
+            border-radius: 50px;
+            overflow: hidden;
+            background-color: #eaeaea;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            padding: 5px;
+        }
+
+        .status-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .status-btn:hover {
+            color: #6a0dad;
+        }
+
+        .status-btn.selected {
+            background-color: white;
+            color: #6a0dad;
+            border-radius: 50px;
+            box-shadow: 0 0 10px rgba(106, 13, 173, 0.5);
+        }
+
+        .button-group2 {
+            display: flex;
+            border-radius: 50px;
+            overflow: hidden;
+            background-color: #eaeaea;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            padding: 5px;
+        }
+
+        .status-btn2 {
+            flex: 1;
+            text-align: center;
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .status-btn2:hover {
+            color: #6a0dad;
+        }
+
+        .status-btn2.selected {
+            background-color: white;
+            color: #6a0dad;
+            border-radius: 50px;
+            box-shadow: 0 0 10px rgba(106, 13, 173, 0.5);
+        }
+
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            text-align: center;
+            padding-top: 20%;
+        }
+
+        .chip {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+        }
+
+        .chip rect {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .chip line {
+            stroke: black;
+            stroke-width: 2;
+        }
+
+        .chip path {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Animation */
+        .chip line,
+        .chip path {
+            animation: draw 3s ease-in-out infinite;
+        }
+
+        @keyframes draw {
+            0% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+
+            50% {
+                stroke-dasharray: 0 100;
+                stroke-dashoffset: -100;
+            }
+
+            100% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        label {
+            margin-bottom: 5px;
+        }
+
+
+
+        .label_margin {
+            margin-left: 10px;
+            margin-top: 10px;
+            margin: 10px;
+        }
+
+        /* loading */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            text-align: center;
+            padding-top: 20%;
+        }
+
+        .chip {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+        }
+
+        .chip rect,
+        .chip line,
+        .chip path {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* redundant nonredundant off button */
+        /* groupbox show and hide */
+        fieldset {
+            display: none;
+            /* Hide by default */
+            border: 1px solid #6a0dad;
+            margin-left: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(106, 13, 173, 0.5);
+        }
+
+        /* groupbox show and hide */
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+
+                <li><a href="/">Local Configuration </a></li>
+                <li class="local-config"><a href="/master">Channel Configuration </a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+            </ul>
+        </div>
+
+
+        <div class="right">
+            <div class="tab-container">
+                <div style="background-color: black ; color : white" class="tab active"
+                    onclick="openTab(event, 'tab1')">
+                    Channel
+                    Configuration</div>
+            </div>
+
+
+            <div id="tab1" class="tab-content active">
+                <form method="POST" id="masterForm" action="/master" autocomplete="off" onsubmit="showLoading()">
+                    <div class="loading" id="loading-animation">
+                        <svg class="chip" viewBox="0 0 100 100">
+                            <!-- Rectangular outline of the chip -->
+                            <rect x="10" y="10" width="80" height="80" />
+
+                            <!-- Vertical lines on the left and right sides -->
+                            <line x1="10" y1="30" x2="0" y2="30" />
+                            <line x1="10" y1="50" x2="0" y2="50" />
+                            <line x1="10" y1="70" x2="0" y2="70" />
+                            <line x1="90" y1="30" x2="100" y2="30" />
+                            <line x1="90" y1="50" x2="100" y2="50" />
+                            <line x1="90" y1="70" x2="100" y2="70" />
+
+                            <!-- Horizontal lines on the top and bottom sides -->
+                            <line x1="30" y1="10" x2="30" y2="0" />
+                            <line x1="50" y1="10" x2="50" y2="0" />
+                            <line x1="70" y1="10" x2="70" y2="0" />
+                            <line x1="30" y1="90" x2="30" y2="100" />
+                            <line x1="50" y1="90" x2="50" y2="100" />
+                            <line x1="70" y1="90" x2="70" y2="100" />
+
+                            <!-- Path representing a component or trace on the chip -->
+                            <path d="M20 20 H 80 V 80 H 20 Z" />
+                        </svg>
+                        <p style="font-weight: bold;">Processing...</p>
+                    </div>
+
+                    <div id="flash-message">
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                        <div class="flash-messages" id="flash-message">
+                            {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+
+                    <div class="form-container">
+                        <!-- CHANNEL-1 CONFIGURATION-->
+                        <div class="column" id="column_1">
+                            <div class="groupbox">
+                                <div class="groupbox-header">
+                                    <span>Channel 1-Basic
+                                    </span>
+                                    <div class="button-group">
+                                        <!-- Hidden input to indicate button click -->
+                                        <input type="hidden" id="button-clicked" name="button_clicked" value="">
+                                        <!-- Redundant button -->
+                                        <button type="button" id="redundant-btn" class="status-btn"
+                                            onclick="confirmAndUpdateStatus('redundant')">Redundant</button>
+                                        <!-- NonRedundant button -->
+                                        <button type="button" id="nonredundant-btn" class="status-btn"
+                                            onclick="confirmAndUpdateStatus('nonredundant')">NonRedundant</button>
+                                        <!-- Off button -->
+                                        <button type="button" id="off-btn" class="status-btn"
+                                            onclick="confirmAndUpdateStatus('off')">Off</button>
+                                    </div>
+
+                                    <input type="hidden" id="button-source" value="button-group">
+
+                                    <input type="hidden" id="channel_status" name="channel_status"
+                                        value="{{ channel_status }}">
+                                    <input type="hidden" id="redundant" name="redundant" value="{{ redundant }}">
+                                </div>
+
+                                <div class="form-group" style="display: none;">
+                                    <label for="channel_id">Channel ID:</label>
+                                    <input type="text" id="channel_id" name="channel_id"
+                                        value="{{ record[0] if record else '' }}" readonly required><br>
+                                </div>
+                                <div class="form-group" style="display: none;">
+                                    <label for="channel_status">Channel Status 1:</label>
+                                    <input type="text" id="channel_status" name="channel_status"
+                                        value="{{ record[11] if record else '' }}" readonly required><br>
+                                </div>
+
+                                <div id="controllerIdDiv" class="form-group" margin-top: 10px;"
+                                    style="margin-top: 10px; display: {{ 'block' if channel_status == 1 and redundant == 1 else 'none' }}">
+                                    <label style="margin-left: 93px;" for="id">Liminal Kore ID*:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Enter the ID of Liminal Kore connected to
+                                                Channel 1 of this Liminal Kore
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <input type="number" class="inputclass texwidth numberInput" id="id" name="id"
+                                        value="{{ record[1] if record else '' }}" pattern="[1-99][0-99]" min="0"
+                                        maxlength="2" max="99" required><br>
+                                </div>
+                                <!--group box-->
+                                <div
+                                    style="margin-left: 100px; display: {{ 'block' if channel_status == 1 and redundant == 1 else 'none' }}">
+                                    <input type="checkbox" id="toggleCheckbox">
+                                    <span>Scan the IP address of the Liminal Kore</span>
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">To find the Liminal Kore's IP address on the local
+                                            network, select the local IP range and retrieve the Liminal Kore's IP
+                                            address.</span>
+                                    </span>
+                                </div>
+                                <!--checkbox show and hide on label click-->
+                                <!--<label
+                                    style="margin-left: 100px; display: {{ 'block' if channel_status == 1 and redundant == 1 else 'none' }}">
+                                    <input type="checkbox" id="toggleCheckbox"> Scan the IP address of the field
+                                    controller
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">To find the field controller's IP address on the local
+                                            network, select the local IP range and retrieve the controller's IP address.
+                                        </span>
+                                    </span>
+                                </label>-->
+                                <!--checkbox show and hide on label click-->
+
+                                <div class="form-group" style="margin-top: 10px;">
+                                    <fieldset id="groupBox">
+                                        <!-- ipv4 local range-->
+                                        <div class="form-group"
+                                            style="display: {{ 'block' if channel_status == 1 and redundant == 1 else 'none' }}">
+                                            <label for="ip_address">Select the local IP range:</label>
+                                            <select id="ip_address_local_range" name="ip_address_local_range"
+                                                class="inputclass texwidth" style="margin-left: 40px;">
+                                                {% for ip in ipv4_addresses %}
+                                                <option value="{{ ip }}">
+                                                    {{ ip }}
+                                                </option>
+                                                {% endfor %}
+                                            </select>
+                                            <button type="button" onclick="scanForRaspberryPi()">Scan</button>
+                                        </div>
+                                        <!-- ipv4 local range -->
+                                        <!-- Raspberry Pi IP Address Selection -->
+                                        <div class="form-group"
+                                            style="display: {{ 'block' if channel_status == 1 and redundant == 1 else 'none' }}">
+                                            <label style="word-wrap: break-word;" for="scanned_ip_address">Detected
+                                                Liminal Kore IP Addresses:</label>
+                                            <select id="scanned_ip_address" name="scanned_ip_address"
+                                                class="inputclass texwidth">
+                                                <option value="">Select a scanned IP</option>
+                                            </select>
+                                        </div>
+                                        <!-- Raspberry Pi IP Address Selection -->
+                                    </fieldset>
+                                </div>
+                                <!--group box-->
+
+
+                                <div id="ipAddressDiv"
+                                    style="display: {{ 'block' if channel_status == 1 and redundant == 1 else 'none' }}">
+                                    <label for="ip_address"
+                                        style=" margin-left: 140px; text-align: center; white-space: nowrap;">IP
+                                        Address*:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">IP Address of that Liminal Kore
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <div class="ip-container texwidth"
+                                        style="border: 1px black solid; margin-left: 10px; text-align: right; margin-bottom: 10px;">
+                                        <input type="text" id="ipSegment1" class="ip-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ record[7].split('.')[0] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment2" class="ip-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ record[7].split('.')[1] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment3" class="ip-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ record[7].split('.')[2] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment4" class="ip-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ record[7].split('.')[3] }}" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="display: none;">
+                                    <input type="text" id="ip_address" name="ip_address"
+                                        value="{{ record[7] if record else '' }}"><br>
+                                </div>
+
+                            </div>
+
+                            <div class="groupbox">
+                                <div class="groupbox-header" onclick="toggleAdvancedSection()">
+                                    <span>Channel 1-Advanced</span>
+                                    <span id="toggle-icon">[+]</span>
+                                </div>
+                                <div id="advanced-section" class="groupbox-content">
+                                    <div class="form-group">
+                                        <label for="tcp_port">TCP Port:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">respected channel tcp server, default
+                                                    12346
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input type="text" id="tcp_port" name="tcp_port"
+                                            value="{{ record[8] if record else '' }}" class="numberInput texwidthadv2"
+                                            list="tcp_ports" required>
+                                        <datalist id="tcp_ports">
+                                            <option value="12346">
+                                        </datalist><br>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="mqtt_port">MQTT Port:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">MQTT port of Liminal Kore
+                                                    connected to
+                                                    that respected channel
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input type="text" id="mqtt_port" name="mqtt_port"
+                                            value="{{ record[9] if record else 1883 }}" class="numberInput texwidthadv2"
+                                            required><br>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bytesize">Relay Trigger:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">This will trigger the relay alarm for Channel
+                                                    1.
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <select id="relay_trigger" class="selectclass wide-select2" name="relay_trigger"
+                                            required>
+                                            <option value="3" {{ 'selected' if record and record[12]==3 else '' }}>Ch-3
+                                            </option>
+                                            <option value="4" {{ 'selected' if record and record[12]==4 else '' }}>Ch-4
+                                            </option>
+                                            <option value="5" {{ 'selected' if record and record[12]==5 else '' }}>Ch-5
+                                            </option>
+                                            <option value="6" {{ 'selected' if record and record[12]==6 else '' }}>Ch-6
+                                            </option>
+                                            <option value="7" {{ 'selected' if record and record[12]==7 else '' }}>Ch-7
+                                            </option>
+                                            <option value="8" {{ 'selected' if record and record[12]==8 else '' }}>Ch-8
+                                            </option>
+                                        </select><br>
+                                    </div>
+                                    <div class="groupbox">
+                                        <div class="groupbox-header" onclick="toggleNetworkSection()">
+                                            <span>Serial</span>
+                                            <span id="network-toggle-icon">[+]</span>
+                                        </div>
+                                        <div id="network-section" class="groupbox-content" style="display: none;">
+                                            <div class="form-group">
+                                                <label for="serial_port">Serial Port:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext"> serial port for serial
+                                                            communication
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <div class="input-container">
+                                                    <input type="text" id="serial_port" class="texwidthadv"
+                                                        name="serial_port" list="serial_ports"
+                                                        value="{{ record[2] if record else '' }}" required>
+                                                    <datalist id="serial_ports">
+                                                        <option value="/dev/ttyAMA3">
+                                                        <option value="/dev/ttyAMA4">
+                                                    </datalist><br>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="bytesize">Byte Size:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Determines the number of data
+                                                            bits
+                                                            in each character, default 8
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <select id="bytesize" class="selectclass wide-select" name="bytesize"
+                                                    required>
+                                                    <option value="8" {{ 'selected' if record and record[4]==8 else ''
+                                                        }}>8</option>
+                                                    <option value="5" {{ 'selected' if record and record[4]==5 else ''
+                                                        }}>5</option>
+                                                    <option value="6" {{ 'selected' if record and record[4]==6 else ''
+                                                        }}>6</option>
+                                                    <option value="7" {{ 'selected' if record and record[4]==7 else ''
+                                                        }}>7</option>
+                                                </select><br>
+
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="parity">Parity:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Provides error checking for
+                                                            data
+                                                            integrity, default N i.e. None
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <select id="parity" class="selectclass wide-select" name="parity"
+                                                    required>
+                                                    <option value="N" {{ 'selected' if record and record[5]=="N" else ''
+                                                        }}>None</option>
+                                                    <option value="Even" {{ 'selected' if record and record[5]=="Even"
+                                                        else '' }}>Even</option>
+                                                    <option value="Odd" {{ 'selected' if record and record[5]=="Odd"
+                                                        else '' }}>Odd</option>
+                                                </select><br>
+
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="stopbits">Stopbits:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Defines the end of a data
+                                                            packet,
+                                                            default 2
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <select id="stopbits" class="selectclass wide-select" name="stopbits"
+                                                    required>
+                                                    <option value="1" {{ 'selected' if record and record[6]==1 else ''
+                                                        }}>1</option>
+                                                    <option value="1.5" {{ 'selected' if record and record[6]==1.5
+                                                        else '' }}>1.5</option>
+                                                    <option value="2" {{ 'selected' if record and record[6]==2 else ''
+                                                        }}>2</option>
+                                                </select><br>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="baudrate">Baudrate:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Sets the speed of data
+                                                            transmission, default 115200
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <select id="baudrate" class="selectclass wide-select" name="baudrate"
+                                                    required>
+                                                    <option value="115200" {{ 'selected' if record and record[3]==115200
+                                                        else '' }}>115200</option>
+                                                    <option value="230400" {{ 'selected' if record and record[3]==230400
+                                                        else '' }}>230400</option>
+                                                    <option value="28800" {{ 'selected' if record and record[3]==28800
+                                                        else '' }}>28800</option>
+                                                    <option value="38400" {{ 'selected' if record and record[3]==38400
+                                                        else '' }}>38400</option>
+                                                    <option value="57600" {{ 'selected' if record and record[3]==57600
+                                                        else '' }}>57600</option>
+                                                    <option value="76800" {{ 'selected' if record and record[3]==76800
+                                                        else '' }}>76800</option>
+                                                </select><br>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label style="visibility: hidden;" for="ip_address">N:</label>
+                                    <label style="visibility: hidden;" for="n">n</label>
+                                    <label style="visibility: hidden;" for="n">n</label>
+                                    <button id="reset"
+                                        style="background-color: lightgrey; border: 2px solid black; color: black; font-weight: bold; padding: 10px; margin-top: 8px; margin-right: 15px; border-radius: 4px;"
+                                        type="button" onclick="confirmAndReset();" {% if channel_status==0 and
+                                        redundant==0 %}style="display: none;" {% endif %}>Reset</button>
+                                    <input type="submit" name="save_channel_1" id="buttonToClick"
+                                        style="width: 50px; margin-bottom: 18px; margin-right: 15px;" value="save" {% if
+                                        channel_status==0 and redundant==0 %}style="display: none;" {% endif %}>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                        <!-- CHANNEL-2 CONFIGURATION-->
+                        <div class="column" id="column_2">
+
+                            <div class="groupbox">
+                                <div class="groupbox-header">
+                                    <span>Channel 2-Basic
+                                    </span>
+                                    <!-- this will help for install service only when button is click-->
+                                    <input type="hidden" id="button-clicked2" name="button_clicked2" value="">
+                                    <!-- this will help for install service only when button is click-->
+                                    <div class="button-group2">
+
+                                        <!-- Redundant button -->
+                                        <button type="button" id="redundant-btn2" class="status-btn2"
+                                            onclick="confirmAndUpdateStatus2('redundant2')">Redundant</button>
+                                        <!-- NonRedundant button -->
+                                        <button type="button" id="nonredundant-btn2" class="status-btn2"
+                                            onclick="confirmAndUpdateStatus2('nonredundant2')">NonRedundant</button>
+
+                                        <!-- Off button -->
+                                        <button type="button" id="off-btn2" class="status-btn2"
+                                            onclick="confirmAndUpdateStatus2('off2')">Off</button>
+                                    </div>
+
+                                    <input type="hidden" id="channel_status2" name="channel_status2"
+                                        value="{{ channel_status2 }}">
+                                    <input type="hidden" id="redundant2" name="redundant2" value="{{ redundant2 }}">
+                                </div>
+
+                                <div class="form-group" style="display: none;">
+                                    <label for="channel_id">Channel ID:</label>
+                                    <input type="text" id="channel_id2" name="channel_id2"
+                                        value="{{ record2[0] if record2 else '' }}" readonly required><br>
+                                </div>
+                                <div class="form-group" style="display: none;">
+                                    <label for="channel_status2">Channel Status 2:</label>
+                                    <input type="text" id="channel_status2" name="channel_status2"
+                                        value="{{ record2[11] if record2 else '' }}" readonly required><br>
+                                </div>
+
+
+                                <div id="controllerIdDiv2" class="form-group" margin-top: 10px;"
+                                    style="margin-top: 10px;display: {{ 'block' if channel_status2 == 1 and redundant2 == 1 else 'none' }}">
+                                    <label style="margin-left: 93px;" for="id">Liminal Kore ID*:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Enter the ID of Liminal Kore connected to
+                                                Channel 1 of this Liminal Kore
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <input type="number" class="inputclass texwidth numberInput" id="id2" name="id2"
+                                        value="{{ record2[1] if record2 else '' }}" pattern="[1-99][0-99]" min="0"
+                                        maxlength="2" max="99" required><br>
+                                </div>
+                                <!--group box-->
+                                <div
+                                    style="margin-left: 100px; display: {{ 'block' if channel_status2 == 1 and redundant2 == 1 else 'none' }}">
+                                    <input type="checkbox" id="toggleCheckbox2">
+                                    <span>Scan the IP address of the Liminal Kore</span>
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">To find the Liminal Kore's IP address on the local
+                                            network, select the local IP range and retrieve the Liminal Kore's IP
+                                            address.</span>
+                                    </span>
+                                </div>
+
+
+                                <div class="form-group" style="margin-top: 10px;">
+                                    <fieldset id="groupBox2">
+                                        <!-- ipv4 local range-->
+                                        <div class="form-group"
+                                            style="display: {{ 'block' if channel_status2 == 1 and redundant2 == 1 else 'none' }}">
+                                            <label for="ip_address">Select the local IP range:</label>
+                                            <select id="ip_address_local_range2" name="ip_address_local_range2"
+                                                class="inputclass texwidth" style="margin-left: 40px;">
+                                                {% for ip in ipv4_addresses %}
+                                                <option value="{{ ip }}">
+                                                    {{ ip }}
+                                                </option>
+                                                {% endfor %}
+                                            </select>
+                                            <button type="button" onclick="scanForRaspberryPi2()">Scan</button>
+                                        </div>
+                                        <!-- ipv4 local range -->
+                                        <!-- Raspberry Pi IP Address Selection -->
+                                        <div class="form-group"
+                                            style="display: {{ 'block' if channel_status2 == 1 and redundant2 == 1 else 'none' }}">
+                                            <label style="word-wrap: break-word;" for="scanned_ip_address2">Detected
+                                                Liminal Kore IP Addresses:</label>
+                                            <select id="scanned_ip_address2" name="scanned_ip_address2"
+                                                class="inputclass texwidth">
+                                                <option value="">Select a scanned IP</option>
+                                            </select>
+                                        </div>
+                                        <!-- Raspberry Pi IP Address Selection -->
+                                    </fieldset>
+                                </div>
+                                <!--group box-->
+                                <div id="ipAddressDiv2"
+                                    style="display: {{ 'block' if channel_status2 == 1 and redundant2 == 1 else 'none' }}">
+
+                                    <label for="ip_address"
+                                        style="margin-left: 140px; text-align: center; white-space: nowrap;">IP
+                                        Address*:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">IP Address of that Liminal Kore
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <div class="ip-container texwidth"
+                                        style="border: 1px black solid; margin-left: 10px; text-align: right; margin-bottom: 10px;">
+                                        <input type="text" id="ipSegment12" class="ip-input2" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ record2[7].split('.')[0] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment22" class="ip-input2" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ record2[7].split('.')[1] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment32" class="ip-input2" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ record2[7].split('.')[2] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment42" class="ip-input2" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ record2[7].split('.')[3] }}" required>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group" style="display:  none;">
+                                    <input type="text" id="ip_address2" name="ip_address2"
+                                        value="{{ record2[7] if record2 else '' }}"><br>
+                                </div>
+
+                            </div>
+
+                            <div class="groupbox">
+                                <div class="groupbox-header" onclick="toggleAdvancedSection2()">
+                                    <span>Channel 2-Advanced</span>
+                                    <span id="toggle-icon2">[+]</span>
+                                </div>
+                                <div id="advanced-section2" class="groupbox-content">
+                                    <div class="form-group">
+                                        <label for="tcp_port">TCP Port:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">respected channel tcp server, default
+                                                    12345
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input type="text" id="tcp_port2" name="tcp_port2"
+                                            value="{{ record2[8] if record2 else '' }}" class="numberInput texwidthadv2"
+                                            list="tcp_ports">
+                                        <datalist id="tcp_ports">
+                                            <option value="12346">
+                                        </datalist><br>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="mqtt_port">MQTT Port:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">MQTT port of Liminal Kore
+                                                    connected to
+                                                    that respected channel
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input type="text" id="mqtt_port2" name="mqtt_port2"
+                                            value="{{ record2[9] if record2 else 1883 }}"
+                                            class="numberInput texwidthadv2" required><br>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bytesize">Relay Trigger:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">This will trigger the relay alarm for Channel
+                                                    2.
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <select id="relay_trigger2" class="selectclass wide-select2"
+                                            name="relay_trigger2" required>
+                                            <option value="3" {{ 'selected' if record2 and record2[12]==3 else '' }}>
+                                                Ch-3</option>
+                                            <option value="4" {{ 'selected' if record2 and record2[12]==4 else '' }}>
+                                                Ch-4</option>
+                                            <option value="5" {{ 'selected' if record2 and record2[12]==5 else '' }}>
+                                                Ch-5</option>
+                                            <option value="6" {{ 'selected' if record2 and record2[12]==6 else '' }}>
+                                                Ch-6</option>
+                                            <option value="7" {{ 'selected' if record2 and record2[12]==7 else '' }}>
+                                                Ch-7</option>
+                                            <option value="8" {{ 'selected' if record2 and record2[12]==8 else '' }}>
+                                                Ch-8</option>
+                                        </select><br>
+                                    </div>
+                                    <div class="groupbox">
+                                        <div class="groupbox-header" onclick="toggleNetworkSection2()">
+                                            <span>Serial</span>
+                                            <span id="network-toggle-icon2">[+]</span>
+                                        </div>
+                                        <div id="network-section2" class="groupbox-content" style="display: none;">
+                                            <div class="form-group">
+                                                <label for="serial_port">Serial Port:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext"> serial port for serial
+                                                            communication
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <div class="input-container">
+                                                    <input type="text" id="serial_port2" class="texwidthadv2"
+                                                        name="serial_port2" list="serial_ports2"
+                                                        value="{{ record2[2] if record2 else '' }}" required>
+                                                    <datalist id="serial_ports2">
+                                                        <option value="/dev/ttyAMA4">
+                                                        <option value="/dev/ttyAMA3">
+                                                    </datalist><br>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="bytesize">Byte Size:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Determines the number of data
+                                                            bits
+                                                            in each character, default 8
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <select id="bytesize2" class="selectclass wide-select" name="bytesize2"
+                                                    required>
+                                                    <option value="8" {{ 'selected' if record2 and record2[4]==8 else ''
+                                                        }}>8</option>
+                                                    <option value="5" {{ 'selected' if record2 and record2[4]==5 else ''
+                                                        }}>5</option>
+                                                    <option value="6" {{ 'selected' if record2 and record2[4]==6 else ''
+                                                        }}>6</option>
+                                                    <option value="7" {{ 'selected' if record2 and record2[4]==7 else ''
+                                                        }}>7</option>
+                                                </select><br>
+
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="parity">Parity:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Provides error checking for
+                                                            data
+                                                            integrity, default N i.e. None
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <select id="parity2" class="selectclass wide-select" name="parity2"
+                                                    required>
+                                                    <option value="N" {{ 'selected' if record2 and record2[5]=="N"
+                                                        else '' }}>None</option>
+                                                    <option value="Even" {{ 'selected' if record2 and record2[5]=="Even"
+                                                        else '' }}>Even</option>
+                                                    <option value="Odd" {{ 'selected' if record2 and record2[5]=="Odd"
+                                                        else '' }}>Odd</option>
+                                                </select><br>
+
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="stopbits">Stopbits:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Defines the end of a data
+                                                            packet,
+                                                            default 2
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <select id="stopbits2" class="selectclass wide-select" name="stopbits2"
+                                                    required>
+                                                    <option value="1" {{ 'selected' if record2 and record2[6]==1 else ''
+                                                        }}>1</option>
+                                                    <option value="1.5" {{ 'selected' if record2 and record2[6]==1.5
+                                                        else '' }}>1.5</option>
+                                                    <option value="2" {{ 'selected' if record2 and record2[6]==2 else ''
+                                                        }}>2</option>
+                                                </select><br>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="baudrate">Baudrate:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Sets the speed of data
+                                                            transmission, default 115200
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <select id="baudrate2" class="selectclass wide-select" name="baudrate2"
+                                                    required>
+                                                    <option value="115200" {{ 'selected' if record2 and
+                                                        record2[3]==115200 else '' }}>115200</option>
+                                                    <option value="230400" {{ 'selected' if record2 and
+                                                        record2[3]==230400 else '' }}>230400</option>
+                                                    <option value="28800" {{ 'selected' if record2 and record2[3]==28800
+                                                        else '' }}>28800</option>
+                                                    <option value="38400" {{ 'selected' if record2 and record2[3]==38400
+                                                        else '' }}>38400</option>
+                                                    <option value="57600" {{ 'selected' if record2 and record2[3]==57600
+                                                        else '' }}>57600</option>
+                                                    <option value="76800" {{ 'selected' if record2 and record2[3]==76800
+                                                        else '' }}>76800</option>
+                                                </select><br>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label style="visibility: hidden;" for="ip_address">N:</label>
+                                    <label style="visibility: hidden;" for="n">n</label>
+                                    <label style="visibility: hidden;" for="n">n</label>
+                                    <button id="reset2"
+                                        style="background-color: lightgrey; border: 2px solid black; color: black; font-weight: bold; padding: 10px; margin-top: 8px; margin-right: 15px; border-radius: 4px;"
+                                        type="button" onclick="confirmAndReset2();" {% if channel_status2==0 and
+                                        redundant2==0 %}style="display: none;" {% endif %}>Reset</button>
+                                    <input type="submit" name="save_channel_2" id="buttonToClick2"
+                                        style="width: 50px; margin-bottom: 18px;  margin-right: 15px;" value="save" {%
+                                        if channel_status2==0 and redundant2==0 %}style="display: none;" {% endif %}>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Smooth scrolling for anchor links -->
+    <script>
+        function toggleAdvancedSection() {
+            var section = document.getElementById('advanced-section');
+            var icon = document.getElementById('toggle-icon');
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                icon.textContent = '[-]';
+            } else {
+                section.style.display = 'none';
+                icon.textContent = '[+]';
+            }
+        }
+        function toggleNetworkSection() {
+            var section = document.getElementById('network-section');
+            var icon = document.getElementById('network-toggle-icon');
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                icon.textContent = '[-]';
+            } else {
+                section.style.display = 'none';
+                icon.textContent = '[+]';
+            }
+        }
+        function toggleAdvancedSection2() {
+            var section = document.getElementById('advanced-section2');
+            var icon = document.getElementById('toggle-icon2');
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                icon.textContent = '[-]';
+            } else {
+                section.style.display = 'none';
+                icon.textContent = '[+]';
+            }
+        }
+        function toggleNetworkSection2() {
+            var section = document.getElementById('network-section2');
+            var icon = document.getElementById('network-toggle-icon2');
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                icon.textContent = '[-]';
+            } else {
+                section.style.display = 'none';
+                icon.textContent = '[+]';
+            }
+        }
+
+
+        // Initially hide the advanced section
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('advanced-section').style.display = 'none';
+            document.getElementById('advanced-section2').style.display = 'none';
+            //number
+            var numberInputs = document.querySelectorAll('.numberInput');
+            numberInputs.forEach(function (input) {
+                input.addEventListener('keypress', function (event) {
+                    var charCode = event.which ? event.which : event.keyCode;
+                    if (charCode < 48 || charCode > 57) {
+                        event.preventDefault();
+                    }
+                });
+            });
+            document.getElementById('configForm').addEventListener('submit', function (event) {
+                var isValid = true;
+                numberInputs.forEach(function (input) {
+                    var errorMessage = input.nextElementSibling;
+                    if (input.value === '' || isNaN(input.value)) {
+                        event.preventDefault();
+                        errorMessage.style.display = 'inline';
+                        isValid = false;
+                    } else {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+            //number
+            //hide controoller id and ipaddress
+
+
+            //hide controller id and ipaddress
+
+        });
+
+
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+        //ipaddress
+        const ipSegments = document.querySelectorAll('.ip-input');
+        const combinedInput = document.getElementById('ip_address');
+
+        ipSegments.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < ipSegments.length - 1) {
+                        ipSegments[index + 1].focus();
+                    }
+                }
+                updateCombinedInput();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        ipSegments[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        ipSegments[index - 1].setSelectionRange(ipSegments[index - 1].value.length, ipSegments[index - 1].value.length);
+
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function updateCombinedInput() {
+            const ipSegmentsArray = Array.from(ipSegments).map(segment => segment.value);
+            combinedInput.value = ipSegmentsArray.join('.');
+        }
+        //ipaddress
+
+        //ipaddress2
+        const ipSegments2 = document.querySelectorAll('.ip-input2');
+        const combinedInput2 = document.getElementById('ip_address2');
+
+        ipSegments2.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < ipSegments2.length - 1) {
+                        ipSegments2[index + 1].focus();
+                    }
+                }
+                updateCombinedInput2();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        ipSegments2[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        ipSegments2[index - 1].setSelectionRange(ipSegments2[index - 1].value.length, ipSegments2[index - 1].value.length);
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function updateCombinedInput2() {
+            const ipSegmentsArray = Array.from(ipSegments2).map(segment => segment.value);
+            combinedInput2.value = ipSegmentsArray.join('.');
+        }
+        //ipaddress2
+        //flash messages
+        // Select all flash messages
+        const flashMessages = document.querySelectorAll('.flash-message');
+
+        // Set a timeout to remove flash messages after 5 seconds
+        setTimeout(() => {
+            flashMessages.forEach((message, index) => {
+                message.remove();
+                // Reload the page after the last message is removed
+                if (index === flashMessages.length - 1) {
+                    window.location.reload();
+                }
+            });
+        }, 1000);
+        //flash messages
+        //default value for channel - 1
+        function setDefaultValues() {
+            // Set default values for the form fields
+
+            document.getElementById('tcp_port').value = '12346'; // Set to default value
+            document.getElementById('mqtt_port').value = 1883; // Set to default value
+            document.getElementById('serial_port').value = '/dev/ttyAMA3'; // Set to default value
+            document.getElementById('bytesize').value = 8; // Set to default value
+            document.getElementById('parity').value = 'N'; // Set to default value
+            document.getElementById('stopbits').value = 2; // Set to default value
+            document.getElementById('baudrate').value = 115200; // Set to default value
+            document.getElementById('relay_trigger').value = 3; // Set to default value
+        }
+
+        function confirmAndReset() {
+            if (confirm("Do You Want to reset channel-1 default configuration?")) {
+                setDefaultValues();
+                document.getElementById('buttonToClick').click();
+            }
+        }
+
+        //default value for channel - 1
+        //default value for channel - 2
+        function setDefaultValues2() {
+            // Set default values for the form fields
+            document.getElementById('tcp_port2').value = '12345'; // Set to default value
+            document.getElementById('mqtt_port2').value = 1883; // Set to default value
+            document.getElementById('serial_port2').value = '/dev/ttyAMA4'; // Set to default value
+            document.getElementById('bytesize2').value = 8; // Set to default value
+            document.getElementById('parity2').value = 'N'; // Set to default value
+            document.getElementById('stopbits2').value = 2; // Set to default value
+            document.getElementById('baudrate2').value = 115200; // Set to default value
+            document.getElementById('relay_trigger2').value = 3; // Set to default value
+        }
+
+        function confirmAndReset2() {
+            if (confirm("Do you want to reset channel-2 default configuration?")) {
+                setDefaultValues2();
+                document.getElementById('buttonToClick2').click();
+            }
+        }
+        //default value for channel - 2
+
+        //Clear ipaddres textbox
+        function clearTextbox() {
+            // Get the textbox element by its ID and set its value to an empty string
+            document.getElementById('ipSegment1').value = '';
+            document.getElementById('ipSegment2').value = '';
+            document.getElementById('ipSegment3').value = '';
+            document.getElementById('ipSegment4').value = '';
+            document.getElementById('ip_address').value = '';
+        }
+        function clearTextbox2() {
+            // Get the textbox element by its ID and set its value to an empty string
+            document.getElementById('ipSegment12').value = '';
+            document.getElementById('ipSegment22').value = '';
+            document.getElementById('ipSegment32').value = '';
+            document.getElementById('ipSegment42').value = '';
+            document.getElementById('ip_address2').value = '';
+        }
+
+        // update combobox for redundant mdoe for channel-1
+        // Function to update the status dynamically based on the button clicked
+        //confirm from user to change systemmode for channel-1
+        let userConfirmed = false; // Variable to track if user has confirmed
+
+        function confirmAndUpdateStatus(buttonType) {
+            // Check if user has already confirmed
+            if (!userConfirmed) {
+                const userResponse = confirm("Do you want to change System Mode?");
+                if (userResponse) {
+                    userConfirmed = true; // Set confirmation to true
+                    document.getElementById('button-clicked').value = buttonType;
+                } else {
+                    return; // Exit function if user clicks "No"
+                }
+            }
+            // Proceed with the status update
+            updateStatus(buttonType);
+        }
+
+        //confirm from user to change systemmode for channel-1
+        //confirm from user to change systemmode for channel-2
+        let userConfirmed2 = false; // Variable to track if user has confirmed
+
+        function confirmAndUpdateStatus2(buttonType2) {
+            // Check if user has already confirmed
+            if (!userConfirmed2) {
+                const userResponse2 = confirm("Do you want to change System Mode?");
+                if (userResponse2) {
+                    userConfirmed2 = true; // Set confirmation to true
+                } else {
+                    return; // Exit function if user clicks "No"
+                }
+            }
+            // Set the hidden input value to the button clicked type
+            document.getElementById('button-clicked2').value = buttonType2;
+            // Proceed with the status update
+            updateStatus2(buttonType2);
+
+        }
+
+        // //confirm from user to change systemmode for channel-2
+        function updateStatus(buttonType) {
+            // Get the current values of channel_status and redundant from hidden inputs
+            const channelStatus = parseInt(document.getElementById('channel_status').value);
+            const redundant = parseInt(document.getElementById('redundant').value);
+            // Reset all buttons to their default state
+            const buttons = document.querySelectorAll('.status-btn');
+            buttons.forEach(button => button.classList.remove('selected'));
+            // Highlight the clicked button and update status based on buttonType
+            if (buttonType === 'redundant') {
+                document.getElementById('redundant-btn').classList.add('selected');
+                document.getElementById('nonredundant-btn').classList.remove('selected');
+                document.getElementById('off-btn').classList.remove('selected');
+
+                // Update hidden fields accordingly
+                document.getElementById('channel_status').value = 1;
+                document.getElementById('redundant').value = 1;
+
+                // Show the reset and save buttons
+                document.getElementById('reset').style.display = 'block';
+                document.getElementById('buttonToClick').style.display = 'inline-block';
+
+                // Trigger the "save_channel_1" submit button click programmatically
+                document.getElementById('buttonToClick').click();
+
+            } else if (buttonType === 'nonredundant') {
+                document.getElementById('nonredundant-btn').classList.add('selected');
+                document.getElementById('redundant-btn').classList.remove('selected');
+                document.getElementById('off-btn').classList.remove('selected');
+
+                // Update hidden fields accordingly
+                document.getElementById('channel_status').value = 1;
+                document.getElementById('redundant').value = 0;
+
+                // Show the reset and save buttons
+                document.getElementById('reset').style.display = 'block';
+                document.getElementById('buttonToClick').style.display = 'inline-block';
+
+                // Trigger the "save_channel_1" submit button click programmatically
+                document.getElementById('buttonToClick').click();
+
+
+            } else if (buttonType === 'off') {
+                document.getElementById('off-btn').classList.add('selected');
+                document.getElementById('redundant-btn').classList.remove('selected');
+                document.getElementById('nonredundant-btn').classList.remove('selected');
+
+                // Update hidden fields accordingly
+                document.getElementById('channel_status').value = 0;
+                document.getElementById('redundant').value = 0;
+
+                // Hide the reset and save buttons
+                document.getElementById('reset').style.display = 'none';
+                document.getElementById('buttonToClick').style.display = 'none';
+
+                // Trigger the "save_channel_1" submit button click programmatically
+                document.getElementById('buttonToClick').click();
+
+            }
+        }
+        // Function to update the status dynamically based on the button clicked
+
+        // Initialize the status buttons based on the current values of channel_status and redundant
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get current values of channel_status and redundant
+            const channelStatus = parseInt(document.getElementById('channel_status').value);
+            const redundant = parseInt(document.getElementById('redundant').value);
+
+            // Highlight the correct button based on the conditions
+            if (channelStatus === 1 && redundant === 1) {
+                document.getElementById('redundant-btn').classList.add('selected');
+            } else if (channelStatus === 1 && redundant === 0) {
+                document.getElementById('nonredundant-btn').classList.add('selected');
+            } else if (channelStatus === 0 && redundant === 0) {
+                document.getElementById('off-btn').classList.add('selected');
+                document.getElementById('reset').style.display = 'none';
+                document.getElementById('buttonToClick').style.display = 'none';
+            }
+        });
+        // Initialize the status buttons based on the current values of channel_status and redundant
+
+        //update combobox for redundant mdoe for channel-1
+
+        //update combobox for redundant mdoe for channel-2
+        // Function to update the status dynamically based on the button clicked
+        function updateStatus2(buttonType2) {
+            // Get the current values of channel_status and redundant from hidden inputs
+            const channelStatus2 = parseInt(document.getElementById('channel_status2').value);
+            const redundant2 = parseInt(document.getElementById('redundant2').value);
+            // Reset all buttons to their default state
+            const buttons2 = document.querySelectorAll('.status-btn2');
+            buttons2.forEach(button => button.classList.remove('selected'));
+            // Highlight the clicked button and update status based on buttonType
+            if (buttonType2 === 'redundant2') {
+                document.getElementById('redundant-btn2').classList.add('selected');
+                document.getElementById('nonredundant-btn2').classList.remove('selected');
+                document.getElementById('off-btn2').classList.remove('selected');
+                // Update hidden fields accordingly
+                document.getElementById('channel_status2').value = 1;
+                document.getElementById('redundant2').value = 1;
+                // Show the reset and save buttons
+                document.getElementById('reset2').style.display = 'block';
+                document.getElementById('buttonToClick2').style.display = 'inline-block';
+                // Trigger the "save_channel_1" submit button click programmatically
+                document.getElementById('buttonToClick2').click();
+
+            } else if (buttonType2 === 'nonredundant2') {
+                document.getElementById('nonredundant-btn2').classList.add('selected');
+                document.getElementById('redundant-btn2').classList.remove('selected');
+                document.getElementById('off-btn2').classList.remove('selected');
+
+                // Update hidden fields accordingly
+                document.getElementById('channel_status2').value = 1;
+                document.getElementById('redundant2').value = 0;
+
+                // Show the reset and save buttons
+                document.getElementById('reset2').style.display = 'block';
+                document.getElementById('buttonToClick2').style.display = 'inline-block';
+
+                // Trigger the "save_channel_1" submit button click programmatically
+                document.getElementById('buttonToClick2').click();
+
+            } else if (buttonType2 === 'off2') {
+                document.getElementById('off-btn2').classList.add('selected');
+                document.getElementById('redundant-btn2').classList.remove('selected');
+                document.getElementById('nonredundant-btn2').classList.remove('selected');
+
+                // Update hidden fields accordingly
+                document.getElementById('channel_status2').value = 0;
+                document.getElementById('redundant2').value = 0;
+
+                // Hide the reset and save buttons
+                document.getElementById('reset2').style.display = 'none';
+                document.getElementById('buttonToClick2').style.display = 'none';
+
+                // Trigger the "save_channel_1" submit button click programmatically
+                document.getElementById('buttonToClick2').click();
+
+            }
+
+        }
+        // Function to update the status dynamically based on the button clicked
+        // Initialize the status buttons based on the current values of channel_status and redundant
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get current values of channel_status and redundant
+            const channelStatus2 = parseInt(document.getElementById('channel_status2').value);
+            const redundant2 = parseInt(document.getElementById('redundant2').value);
+
+            // Highlight the correct button based on the conditions
+            if (channelStatus2 === 1 && redundant2 === 1) {
+                document.getElementById('redundant-btn2').classList.add('selected');
+            } else if (channelStatus2 === 1 && redundant2 === 0) {
+                document.getElementById('nonredundant-btn2').classList.add('selected');
+            } else if (channelStatus2 === 0 && redundant2 === 0) {
+                document.getElementById('off-btn2').classList.add('selected');
+                document.getElementById('reset2').style.display = 'none';
+                document.getElementById('buttonToClick2').style.display = 'none';
+            }
+        });
+        // Initialize the status buttons based on the current values of channel_status and redundant
+        //update combobox for redundant mdoe for channel-2
+        function showLoading() {
+            document.getElementById("loading-animation").style.display = "block";
+        }
+
+        //rpi ipaddress
+        function scanForRaspberryPi() {
+            var selectedIp = document.getElementById("ip_address_local_range").value;
+            var ipParts = selectedIp.split('.');
+            ipParts[3] = '0'; // Set last octet to 0 for subnet
+            var ipRange = ipParts.join('.') + '/24'; // Convert to CIDR notation
+
+            if (!ipRange) {
+                alert("Please select an IP range.");
+                return;
+            }
+
+            console.log("Sending scan request for IP range:", ipRange); // Debugging
+            // Show loading animation
+            document.getElementById("loading-animation").style.display = "block";
+
+            fetch('/scan_raspberry_pi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'ip_range=' + encodeURIComponent(ipRange)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Received response:", data); // Debugging
+
+                    var selectBox = document.getElementById("scanned_ip_address");
+                    selectBox.innerHTML = '<option value="">Select a scanned IP</option>'; // Reset
+                    // Hide loading animation
+                    document.getElementById("loading-animation").style.display = "none";
+                    if (data.raspberry_pi_ips && data.raspberry_pi_ips.length > 0) {
+                        data.raspberry_pi_ips.forEach(ip => {
+                            var option = document.createElement("option");
+                            option.value = ip;
+                            option.textContent = ip;
+                            selectBox.appendChild(option);
+                        });
+                        alert("✅IP addresses have been found. Please select an IP address from the list below.✅");
+                    } else {
+                        alert("⚠️No Raspberry Pi devices found.⚠️");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("❌Error scanning Raspberry Pi. Check console for details.❌");
+
+                });
+        }
+        //rpi ipaddress
+        //rpi ipaddress2
+        function scanForRaspberryPi2() {
+            var selectedIp = document.getElementById("ip_address_local_range2").value;
+            var ipParts = selectedIp.split('.');
+            ipParts[3] = '0'; // Set last octet to 0 for subnet
+            var ipRange = ipParts.join('.') + '/24'; // Convert to CIDR notation
+
+            if (!ipRange) {
+                alert("Please select an IP range.");
+                return;
+            }
+
+            console.log("Sending scan request for IP range:", ipRange); // Debugging
+            // Show loading animation
+            document.getElementById("loading-animation").style.display = "block";
+
+            fetch('/scan_raspberry_pi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'ip_range=' + encodeURIComponent(ipRange)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Received response:", data); // Debugging
+
+                    var selectBox = document.getElementById("scanned_ip_address2");
+                    selectBox.innerHTML = '<option value="">Select a scanned IP</option>'; // Reset
+                    // Hide loading animation
+                    document.getElementById("loading-animation").style.display = "none";
+                    if (data.raspberry_pi_ips && data.raspberry_pi_ips.length > 0) {
+                        data.raspberry_pi_ips.forEach(ip => {
+                            var option = document.createElement("option");
+                            option.value = ip;
+                            option.textContent = ip;
+                            selectBox.appendChild(option);
+                        });
+                        alert("✅IP addresses have been found. Please select an IP address from the list below.✅");
+                    } else {
+                        alert("⚠️No Raspberry Pi devices found.⚠️");
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert("❌Error scanning Raspberry Pi. Check console for details.❌");
+
+                });
+        }
+        //rpi ipaddress2
+        //groupbox show and hide
+        document.getElementById("toggleCheckbox").addEventListener("change", function () {
+            document.getElementById("groupBox").style.display = this.checked ? "block" : "none";
+        });
+        //groupbox show and hide
+        document.getElementById("toggleCheckbox2").addEventListener("change", function () {
+            document.getElementById("groupBox2").style.display = this.checked ? "block" : "none";
+        });
+        //groupbox show and hide
+        //rpi selected ip address show in ipaddress segment textbox
+        document.getElementById('scanned_ip_address').addEventListener('change', function () {
+            let selectedIP = this.value.trim();
+
+            // Validate IP format using regex (only numeric and dots allowed)
+            let ipPattern = /^(?:\d{1,3}\.){3}\d{1,3}$/;
+
+            if (selectedIP && selectedIP !== "" && selectedIP !== "Select a scanned IP" && ipPattern.test(selectedIP)) {
+                let segments = selectedIP.split('.');
+
+                // Ensure each segment is a valid number (0-255)
+                if (segments.every(segment => Number(segment) >= 0 && Number(segment) <= 255)) {
+                    document.getElementById('ipSegment1').value = segments[0];
+                    document.getElementById('ipSegment2').value = segments[1];
+                    document.getElementById('ipSegment3').value = segments[2];
+                    document.getElementById('ipSegment4').value = segments[3];
+
+                    // Also update the ip_address field
+                    document.getElementById('ip_address').value = selectedIP;
+                    return;
+                }
+            }
+
+            // If validation fails, clear the input fields
+            document.getElementById('ipSegment1').value = '';
+            document.getElementById('ipSegment2').value = '';
+            document.getElementById('ipSegment3').value = '';
+            document.getElementById('ipSegment4').value = '';
+            document.getElementById('ip_address').value = '';
+        });
+        document.getElementById('scanned_ip_address2').addEventListener('change', function () {
+            let selectedIP = this.value.trim();
+
+            // Validate IP format using regex (only numeric and dots allowed)
+            let ipPattern = /^(?:\d{1,3}\.){3}\d{1,3}$/;
+
+            if (selectedIP && selectedIP !== "" && selectedIP !== "Select a scanned IP" && ipPattern.test(selectedIP)) {
+                let segments = selectedIP.split('.');
+
+                // Ensure each segment is a valid number (0-255)
+                if (segments.every(segment => Number(segment) >= 0 && Number(segment) <= 255)) {
+                    document.getElementById('ipSegment12').value = segments[0];
+                    document.getElementById('ipSegment22').value = segments[1];
+                    document.getElementById('ipSegment32').value = segments[2];
+                    document.getElementById('ipSegment42').value = segments[3];
+                    // Also update the ip_address field
+                    document.getElementById('ip_address2').value = selectedIP;
+                    return;
+                }
+            }
+
+            // If validation fails, clear the input fields
+            document.getElementById('ipSegment12').value = '';
+            document.getElementById('ipSegment22').value = '';
+            document.getElementById('ipSegment32').value = '';
+            document.getElementById('ipSegment42').value = '';
+            document.getElementById('ip_address2').value = '';
+        });
+
+        //rpi selected ip address show in ipaddress segment textbox
+        //flash message
+        function showFlashMessage(message, category) {
+            var flashMessageDiv = document.createElement("div");
+            flashMessageDiv.className = "flash-message " + category;
+            flashMessageDiv.textContent = message;
+
+            var flashContainer = document.getElementById("flash-message");
+            flashContainer.appendChild(flashMessageDiv);
+
+            // Remove message after 3 seconds
+            setTimeout(() => {
+                flashMessageDiv.remove();
+            }, 3000);
+        }
+        //flash message
+        // channel id not repeat
+        document.addEventListener('DOMContentLoaded', function () {
+            const saveChannel1Btn = document.getElementById('buttonToClick');
+            const saveChannel2Btn = document.getElementById('buttonToClick2');
+            function validateIdsAndIPs() {
+                const id1 = document.getElementById('id').value;
+                const id2 = document.getElementById('id2').value;
+                const ip1 = document.getElementById('ip_address').value;
+                const ip2 = document.getElementById('ip_address2').value;
+
+                if (id1 === id2 && id1 !== '0') {
+                    alert("🚫Error: Channel 1 and Channel 2 IDs cannot be the same.🚫");
+                    location.reload(); // Reload the page after displaying the alert
+                    return false;
+                }
+
+                // Check if IP addresses are the same
+                if (ip1 === ip2 && ip1 !== "" && ip2 !== "") {
+                    alert("🚫 Error: IP Address 1 and IP Address 2 cannot be the same. 🚫");
+                    location.reload();
+                    return false;
+                }
+                return true;
+            }
+
+            if (saveChannel1Btn) {
+                saveChannel1Btn.addEventListener('click', function (e) {
+                    if (!validateIdsAndIPs()) e.preventDefault();
+                });
+            }
+
+            if (saveChannel2Btn) {
+                saveChannel2Btn.addEventListener('click', function (e) {
+                    if (!validateIdsAndIPs()) e.preventDefault();
+                });
+            }
+        });
+        // channel id not repeat
+
+    </script>
+</body>
+
+</html>

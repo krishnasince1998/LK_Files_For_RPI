@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .wide-select {
+            width: 120px;
+            /* You can set the desired width */
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .wide-select2 {
+            width: 90px;
+            /* You can set the desired width */
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+
+
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .column {
+            width: 48%;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            text-align: right;
+            margin: 10px;
+            width: 300px;
+            /* Increased width */
+            margin-right: 10px;
+
+        }
+
+        .form-group input {
+            flex: 1;
+            margin: 5px;
+            margin-right: 0px;
+            margin-left: 8px;
+            padding: 4px;
+            /*  width: 150px; */
+            width: 45%;
+            /* Reduced width */
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+            box-sizing: border-box;
+        }
+
+        .tagline {
+            border: 1px solid black;
+            background-color: lightgray;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .groupbox-content {
+            padding: 10px;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+        input[type="submit"] {
+            width: 50%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* temp for firmware tab */
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group input[type="button"] {
+            /* width: 100%; */
+            width: 45%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="button"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .output {
+            margin-top: 20px;
+            border: 1px solid black;
+            padding: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+
+        .sensor-range-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .sensor-range-container label,
+        .sensor-range-container input {
+            margin-right: 10px;
+        }
+
+        .sensor-range-container input {
+            width: 100px;
+        }
+
+        /* temp for firmware tab */
+        /* static/styles.css  for flash message*/
+        .flash-messages {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .flash-message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .flash-message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .flash-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* static/styles.css  for flash message*/
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+
+        /*tooltip */
+
+        /*ipaddress  */
+
+        .ip-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ccc;
+            padding: 4px;
+            margin-right: 0px;
+            font-size: 14px;
+            width: 165px;
+            height: 22px;
+            max-width: 165px;
+            min-width: 165px;
+
+        }
+
+        .ip-input {
+
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .vms-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .dot {
+            font-size: 24px;
+        }
+
+        /*ipaddress  */
+        .texwidth {
+            max-width: 175px;
+        }
+
+        .texwidthadv {
+            max-width: 90px;
+        }
+
+        .texwidthadv2 {
+            max-width: 120px;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        /*custom combobox */
+
+
+        /*custom combobox */
+    </style>
+</head>
+
+<body>
+
+
+
+    <div class="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+                <li><a href="/">Local Configuration</a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li class="local-config"><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+            </ul>
+        </div>
+        <div class="right">
+            <div class="tab-container">
+                <div class="tab active">IO Board Configuration</div>
+                <div id="IoserviceTab" class="tab" onclick="openTab(event, 'tab1')">IO Operations</div>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <form action="/ioboard" method="POST" autocomplete="off">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+                    <div class="form-container">
+                        <div class="column">
+                            <div class="groupbox">
+                                <div class="groupbox-header">
+                                    <span>Basic</span>
+                                </div>
+                                <div class="form-group" style="display: none;">
+                                    <label for="serial_id">Serial ID:</label>
+                                    <input type="text" id="serial_id" name="serial_id"
+                                        value="{{ record[1] if record else '' }}" readonly required><br>
+                                </div>
+                                <div class="form-group">
+                                    <label for="id_value">ID*:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">ID assigned for IO board</span>
+                                        </span>
+                                    </label>
+                                    <input type="number" id="id" name="id" class="inputclass texwidthadv numberInput"
+                                        value="{{ record[0] if record else '' }}" pattern="[1-99][0-99]" min="1"
+                                        maxlength="2" max="99" required><br><br>
+                                </div>
+                                <div class="form-group">
+                                    <label for="power_down_time">Power-Down Time(Seconds):
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Duration of power down time, default: 5
+                                                seconds.
+                                                Change count to seconds
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <input class="inputclass texwidthadv numberInput" type="number" id="power_down_time"
+                                        name="power_down_time" min="0" max="30"
+                                        value="{{ record[7] if record else 2 }}"><br><br>
+
+                                </div>
+                                <div class="form-group">
+                                    <label for="power_up_time">Power UP Time(Seconds):
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Duration of power up time, default: 7
+                                                seconds.
+                                                Change count to seconds
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <input class="inputclass texwidthadv numberInput" type="number" id="power_up_time"
+                                        name="power_up_time" min="0" max="30"
+                                        value="{{ record[8] if record else 7 }}"><br><br>
+                                </div>
+                                <div class="form-group">
+                                    <label for="parity">Digital Input:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">The decision for this event will be based on the
+                                                relay input, determining whether the received input is accepted or not.
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <select id="input_relay" name="input_relay" class="selectclass wide-select2">
+                                        <option value="False" {% if record and record[25]=='False' %}selected{% endif
+                                            %}>
+                                            Disable
+                                        </option>
+                                        <option value="True" {% if record and record[25]=='True' %}selected{% endif %}>
+                                            Enable
+                                        </option>
+                                    </select><br><br>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="column">
+                            <div class="groupbox">
+                                <div class="groupbox-header" onclick="toggleAdvancedSection()">
+                                    <span>Advanced</span>
+                                    <span id="toggle-icon">[+]</span>
+                                </div>
+                                <div id="advanced-section" class="groupbox-content">
+                                    <div class="form-group">
+                                        <label for="serial_port">Serial Port:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext"> serial port for serial
+                                                    communication
+                                                </span>
+                                            </span>
+                                        </label>
+
+                                        <input type="text" id="serial_port" class="inputclass texwidthadv2 numberInput"
+                                            name="serial_port" list="serial_ports"
+                                            value="{{ record[2] if record else '' }}" required
+                                            onfocus="clearAndShowOptions(this)" onmouseover="clearAndShowOptions(this)"
+                                            onmouseout="restoreOriginalValue(this)">
+                                        <datalist id="serial_ports">
+                                            <option value="/dev/ttyAMA5">
+                                            <option value="/dev/ttyAMA3">
+                                            <option value="/dev/ttyAMA4">
+                                        </datalist><br>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="baudrate">Baudrate:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Sets the speed of data
+                                                    transmission, default 9600
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <select id="baudrate" class="selectclass wide-select" name="baudrate" required>
+                                            <option value="9600" {{ 'selected' if record and record[3]==9600 else '' }}>
+                                                9600</option>
+                                            <option value="115200" {{ 'selected' if record and record[3]==115200 else ''
+                                                }}>115200</option>
+                                            <option value="28800" {{ 'selected' if record and record[3]==28800 else ''
+                                                }}>28800</option>
+                                            <option value="38400" {{ 'selected' if record and record[3]==38400 else ''
+                                                }}>38400</option>
+                                            <option value="57600" {{ 'selected' if record and record[3]==57600 else ''
+                                                }}>57600</option>
+                                            <option value="76800" {{ 'selected' if record and record[3]==76800 else ''
+                                                }}>76800</option>
+                                        </select><br>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bytesize">Byte Size:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Determines the number of data
+                                                    bits
+                                                    in each character, default 8
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <select id="bytesize" class="selectclass wide-select" name="bytesize" required>
+                                            <option value="8" {{ 'selected' if record and record[4]==8 else '' }}>8
+                                            </option>
+                                            <option value="5" {{ 'selected' if record and record[4]==5 else '' }}>5
+                                            </option>
+                                            <option value="6" {{ 'selected' if record and record[4]==6 else '' }}>6
+                                            </option>
+                                            <option value="7" {{ 'selected' if record and record[4]==7 else '' }}>7
+                                            </option>
+                                        </select><br>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="parity">Parity:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Provides error checking for
+                                                    data
+                                                    integrity, default N i.e. None
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <select id="parity" name="parity" class="selectclass wide-select">
+                                            <option value="N" {% if record and record[5]=='N' %}selected{% endif %}>None
+                                            </option>
+                                            <option value="E" {% if record and record[5]=='E' %}selected{% endif %}>Even
+                                            </option>
+                                            <option value="O" {% if record and record[5]=='O' %}selected{% endif %}>Odd
+                                            </option>
+                                        </select><br><br>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="stopbits">Stopbits:
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Defines the end of a data
+                                                    packet,
+                                                    default 2
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <select id="stopbits" class="selectclass wide-select" name="stopbits" required>
+                                            <option value="1" {{ 'selected' if record and record[6]=='1' else '' }}>1
+                                            </option>
+                                            <option value="1.5" {{ 'selected' if record and record[6]=='1.5' else '' }}>
+                                                1.5</option>
+                                            <option value="2" {{ 'selected' if record and record[6]=='2' else '' }}>2
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="form-group">
+                                <label style="visibility: hidden;" for="n">n</label>
+                                <label style="visibility: hidden;" for="n">n</label>
+                                <button
+                                    style="background-color: lightgrey; border: 2px solid black; color: black; font-weight: bold; padding: 10px; margin-top: 20px; border-radius: 4px; "
+                                    onclick="confirmAndSetDefaultValues()">Reset</button>
+                                <input style="width: 50px;" type="submit" id="submitBtn" value="Save">
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div id="tab2" class="tab-content">
+                <h2>Tab 2 Content</h2>
+                <p>This is the content of Tab 2.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript function to populate form fields for editing -->
+    <script>
+        document.getElementById("IoserviceTab").onclick = function () {
+            window.location.href = "/ioservice";
+        };
+        //default value
+
+        function confirmAndSetDefaultValues() {
+            if (confirm("Do you want to update configuration?")) {
+                setDefaultValues();
+            }
+        }
+
+
+        function setDefaultValues() {
+            document.getElementById("serial_ports").value = '/dev/tty/AMA5';
+            document.getElementById("baudrate").value = 9600;
+            document.getElementById("bytesize").value = 8;
+            document.getElementById("parity").value = 'N';
+            document.getElementById("stopbits").value = 2;
+            document.getElementById("power_down_time").value = 5;
+            document.getElementById("power_up_time").value = 7;
+        }
+        //default value
+        function openTab(event, tabId) {
+            // Get all tab-content elements and hide them
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            // Get all tab elements and remove the active class
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            // Show the current tab and add the active class to the tab and its content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function toggleAdvancedSection() {
+            var section = document.getElementById('advanced-section');
+            var icon = document.getElementById('toggle-icon');
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                icon.textContent = '[-]';
+            } else {
+                section.style.display = 'none';
+                icon.textContent = '[+]';
+            }
+        }
+
+
+        // Initially hide the advanced section
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('advanced-section').style.display = 'none';
+            //number
+            var numberInputs = document.querySelectorAll('.numberInput');
+            numberInputs.forEach(function (input) {
+                input.addEventListener('keypress', function (event) {
+                    var charCode = event.which ? event.which : event.keyCode;
+                    if (charCode < 48 || charCode > 57) {
+                        event.preventDefault();
+                    }
+                });
+            });
+            document.getElementById('configForm').addEventListener('submit', function (event) {
+                var isValid = true;
+                numberInputs.forEach(function (input) {
+                    var errorMessage = input.nextElementSibling;
+                    if (input.value === '' || isNaN(input.value)) {
+                        event.preventDefault();
+                        errorMessage.style.display = 'inline';
+                        isValid = false;
+                    } else {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+            //number
+        });
+        //flash messages
+        // Select all flash messages
+        const flashMessages = document.querySelectorAll('.flash-message');
+
+        // Set a timeout to remove flash messages after 5 seconds
+        setTimeout(() => {
+            flashMessages.forEach((message, index) => {
+                message.remove();
+                // Reload the page after the last message is removed
+                if (index === flashMessages.length - 1) {
+                    window.location.reload();
+                }
+            });
+        }, 2000);
+        //flash messages
+
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+        //combo box
+        function clearAndShowOptions(input) {
+            // Clear the input value to show all options
+            input.value = '';
+        }
+
+        function restoreOriginalValue(input) {
+            // Restore the original value if the input is empty
+            if (!input.value) {
+                input.value = '{{ record[2] if record else '' }}';
+            }
+        }
+        //combo box
+
+
+
+    </script>
+
+</body>
+
+</html>

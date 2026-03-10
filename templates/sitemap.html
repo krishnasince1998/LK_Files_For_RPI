@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="/icons/a1fence.ico" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border-radius: 20px;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .folder::before {
+            content: "▶";
+            margin-right: 5px;
+            transition: transform 0.3s ease-out;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .folder.expanded::before {
+            content: "▼";
+            transform: rotate(360deg);
+        }
+
+        .file::before {
+            content: "📄";
+            margin-right: 5px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul ul {
+            margin-left: 20px;
+            padding-left: 20px;
+            border-left: 1px dotted #ccc;
+        }
+
+        ul.collapsed {
+            display: none;
+        }
+
+        ul.expanded {
+            display: block;
+        }
+
+        /*sitemap */
+    </style>
+</head>
+
+<body onload="showAlert('{{ message }}')">
+
+    <div class="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+
+                <li><a href="/">Local Configuration </a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li class="local-config"><a href="/sitemap">Site Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+
+            </ul>
+        </div>
+        <div class="right">
+            <div class="tab-container">
+                <div style="background-color: black; color: white;" class="tab active" onclick="openTab(event, 'tab1')">
+                    Site Configuration
+                    Overview</div>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <div class="form-contents">
+                    <div id="tab1">
+                        <div class="form-contents">
+                            <h2>Configuration</h2>
+                            <ul>
+                                <li class="folder" style="margin: 5px;">
+                                    Master
+                                    <ul class="collapsed">
+                                        <li class="file">ID: {{ data['master'][0] }}</li>
+                                        <li class="file">IP Address: {{ data['master'][1] }}</li>
+                                    </ul>
+                                </li>
+                                <li class="folder" style="margin: 5px;">Channel 1
+                                    <ul class="collapsed">
+                                        <li class="file">ID: {{ data['channel_1']['id'] }}</li>
+                                        <li class="file">IP Address: {{ data['channel_1']['ip_address'] }}</li>
+                                        <li class="folder" style="margin: 5px;">Sensors
+                                            <ul class="collapsed">
+                                                {% for sensor in data['channel_1']['sensors'] %}
+                                                <!-- <li class="file">Sensor ID: {{ sensor }}</li> -->
+                                                <li class="file"> {{ sensor }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="folder" style="margin: 5px;">Channel 2
+                                    <ul class="collapsed">
+                                        <li class="file">ID: {{ data['channel_2']['id'] }}</li>
+                                        <li class="file">IP Address: {{ data['channel_2']['ip_address'] }}</li>
+                                        <li class="folder" style="margin: 5px;">Sensors
+                                            <ul class="collapsed">
+                                                {% for sensor in data['channel_2']['sensors'] %}
+                                                <!-- <li class="file">Sensor ID: {{ sensor }}</li> -->
+                                                <li class="file"> {{ sensor }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript function to populate form fields for editing -->
+    <script>
+        document.querySelectorAll('.folder').forEach(function (folder) {
+            folder.addEventListener('click', function () {
+                const sublist = folder.querySelector('ul');
+                const isCollapsed = sublist.classList.contains('collapsed');
+
+                if (isCollapsed) {
+                    sublist.classList.remove('collapsed');
+                    sublist.classList.add('expanded');
+                } else {
+                    sublist.classList.remove('expanded');
+                    sublist.classList.add('collapsed');
+                }
+
+                folder.classList.toggle('expanded');
+
+            });
+        });
+
+    </script>
+
+
+
+</body>
+
+</html>

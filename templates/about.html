@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+            overflow-x: hidden;
+        }
+
+        #container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .rightDiv {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            background-color: whitesmoke;
+            border-collapse: collapse;
+            border: 2px solid black;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            transition: background-color 0.3s ease;
+        }
+
+        th {
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-contents {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            gap: 1rem;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .button-contents {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            gap: 1rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: calc(100% - 16px);
+            padding: 8px;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            background-color: whitesmoke;
+            border: 2px solid black;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 26px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .call-btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .call-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .button-container {
+            display: flex;
+            align-items: center;
+        }
+
+
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .function-btn {
+            display: inline-block;
+            background-color: white;
+            color: black;
+            padding: 10px;
+            margin: 1px;
+            font-weight: bold;
+            border: 2px solid darkgray;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .function-btn:hover {
+            background-color: white;
+            color: #676969;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .thDiv {
+            background-color: black;
+            color: white;
+        }
+
+        .inputclass {
+            margin-top: 10px;
+            border-color: black;
+            border-width: 5px;
+            background-color: white;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+
+        .selected-row {
+            background-color: lightgray;
+        }
+
+        .button-container {
+            text-align: right;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            border-bottom: 1px solid white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group input[type="button"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="button"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .output {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            background-color: white;
+        }
+
+        .service {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .service-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-buttons button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .service-buttons .running {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .service-buttons .stopped {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .service-buttons .unknown {
+            background-color: #9e9e9e;
+            color: white;
+        }
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+
+        /*  service */
+        /* color show in label
+        .running {
+            background-color: green;
+            color: white;
+        }
+
+        .stopped {
+            background-color: red;
+            color: white;
+        }
+
+        .unknown {
+            background-color: gray;
+            color: white;
+        } 
+           colos show in label */
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* service */
+        .service-container {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-name {
+            flex: 1;
+        }
+
+        .service-status {
+            flex: 4;
+        }
+
+        .service-buttons {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .toggle-button {
+            width: 50px;
+            height: 25px;
+            background-color: #9e9e9e;
+            border-radius: 25px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .toggle-button .toggle-knob {
+            width: 23px;
+            height: 23px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            transition: left 0.3s;
+        }
+
+        .toggle-button.running {
+            background-color: #4CAF50;
+        }
+
+        .toggle-button.running .toggle-knob {
+            left: 26px;
+        }
+
+        .toggle-button.stopped {
+            background-color: #f44336;
+        }
+
+        .toggle-button.stopped .toggle-knob {
+            left: 1px;
+        }
+
+        .action-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgb(54, 120, 161);
+            color: white;
+            border: 2px solid black;
+            cursor: pointer;
+        }
+
+        /* service */
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        .output {
+            margin-left: 5px;
+            background-color: black;
+            color: white;
+            border: 1px solid black;
+            padding: 10px;
+            height: 450px;
+
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* file view table */
+        .table-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .table-container table {
+            width: 100%;
+        }
+
+        .table-container thead {
+            position: sticky;
+            top: 0;
+            background-color: #f2f2f2;
+            z-index: 1;
+        }
+
+        /* file vew table */
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+                <li><a href="/">Local Configuration</a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li class="local-config"><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out</a></li>
+            </ul>
+        </div>
+        <div id="right" class="right">
+            <div class="tab-container">
+                <div style="background-color: black; color: white;" class="tab active" onclick="openTab(event, 'tab1')">
+                    About</div>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <div class="about-container">
+                    <div class="about-content">
+                        <div class="about-header">
+                            <!--  <img src="icons/a1-fence-logo.jpg" alt="A1Fence logo" />  -->
+                            <h1>Liminal-K 3.0 Configurator </h1>
+                            <form id="viewFilesForm" action="{{ url_for('view_files') }}" method="get">
+
+                                <div class="form-group">
+                                    <input type="submit" id="viewFilesBtn" style="display: none;" value="View Files"
+                                        onclick="checkPassword(event)">
+                                </div>
+                            </form>
+
+                        </div>
+                        <div class="about-text">
+                            <p>Liminal-K 3.0 Configurator is a web-based software that allows users to configure their
+                                Field Controllers and Sensors.</p>
+                            <p>It is user-friendly and intuitive, making it easy for users to configure their devices.
+                            </p>
+                        </div>
+
+                        <div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Last Configuration
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext"> show date & time of last updated
+                                                    configuration
+                                                </span>
+                                            </span>
+                                        </th>
+                                        <th>App Version
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext"> show app version for configurator
+
+                                                </span>
+                                            </span>
+
+                                        </th>
+                                        <th>Uptime
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext"> show uptime of field controller from
+                                                    current time</span>
+                                            </span>
+                                        </th>
+                                        <th>MAC Address
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Show MAC address of the device</span>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in others_data %}
+                                    <tr>
+
+                                        <td>{{ row[1] }}</td>
+                                        <td>{{ row[2] }}</td>
+                                        <td>{{ row[3] }}</td>
+                                        <td>{{ mac_address }}</td><!-- MAC Address -->
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- File List Table -->
+                        <div id="fileListTable" class="hidden">
+                            {% if file_list %}
+                            <h3>Files in Directory:</h3>
+                            <div class="table-container" style="max-height: 300px; overflow-y: auto;">
+                                <table style="width: 100%;">
+                                    <thead style="position: sticky; top: 0; background-color: #f2f2f2; z-index: 1;">
+                                        <tr>
+                                            <th>Filename</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for file in file_list %}
+                                        <tr>
+                                            <td>{{ file }}</td>
+                                            <td>
+                                                <form action="{{ url_for('edit_file', filename=file) }}" method="get"
+                                                    style="display: inline;">
+                                                    <button type="submit">Edit</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {% endif %}
+                        </div>
+                        <button id="logoutBtn" class="hidden visibility:hidden" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                //3 times
+                // Triple click functionality
+                let h1ClickCount = 0;
+                let h1ClickTimeout;
+
+                function setupH1ClickListener() {
+                    const h1Element = document.querySelector('.about-header h1');
+                    if (h1Element) {
+                        h1Element.addEventListener('click', function () {
+                            // Clear any existing timeout
+                            clearTimeout(h1ClickTimeout);
+
+                            // Increment counter
+                            h1ClickCount++;
+
+                            // Set a timeout to reset the counter after 1 second
+                            h1ClickTimeout = setTimeout(() => {
+                                h1ClickCount = 0;
+                            }, 1000);
+
+                            if (h1ClickCount >= 7) {
+                                // Reset counter immediately
+                                h1ClickCount = 0;
+                                // Trigger the button click
+                                document.getElementById('viewFilesBtn').click();
+                            }
+                        });
+                    }
+                }
+
+                // Call this function when the window loads
+                window.addEventListener('DOMContentLoaded', setupH1ClickListener);
+                //3 times
+                function openTab(evt, tabName) {
+                    var i, tabcontent, tablinks;
+                    tabcontent = document.getElementsByClassName("tab-content");
+                    for (i = 0; i < tabcontent.length; i++) {
+                        tabcontent[i].style.display = "none";
+                    }
+                    tablinks = document.getElementsByClassName("tab");
+                    for (i = 0; i < tablinks.length; i++) {
+                        tablinks[i].className = tablinks[i].className.replace(" active", "");
+                    }
+                    document.getElementById(tabName).style.display = "block";
+                    evt.currentTarget.className += " active";
+                }
+
+
+
+                function confirmAndSubmit(selectElement, formId) {
+                    if (confirm("Do you want to update byteoption?")) {
+                        document.getElementById('form-' + formId).submit();
+                    }
+                }
+                //password check function
+                function confirmLogout(event) {
+                    event.preventDefault(); // Prevent the default link behavior
+                    if (confirm("Do you want to logout? The service will start automatically.")) {
+                        window.location.href = "/logout";
+                    }
+                }
+                //loading
+                function showLoading() {
+                    document.getElementById('loading').style.display = 'block';
+                }
+
+                // To handle the hiding of the loading screen after file upload, use AJAX to handle form submission
+                document.querySelector('form').addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    var formData = new FormData(this);
+
+                    fetch(this.action, {
+                        method: 'POST',
+                        body: formData
+                    })
+                        .then(response => response.text())
+                        .then(data => {
+                            document.getElementById('loading').style.display = 'none';
+                            document.open();
+                            document.write(data);
+                            document.close();
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            document.getElementById('loading').style.display = 'none';
+                            alert('An error occurred during file upload.');
+                        });
+                });
+                //loading
+
+                //expire password after 10 minutes
+                function setCookie(name, value, minutes) {
+                    var expires = "";
+                    if (minutes) {
+                        var date = new Date();
+                        date.setTime(date.getTime() + (minutes * 60 * 1000));
+                        expires = "; expires=" + date.toUTCString();
+                    }
+                    document.cookie = name + "=" + (value || "") + expires + "; path=/";
+                }
+
+                function getCookie(name) {
+                    var nameEQ = name + "=";
+                    var ca = document.cookie.split(';');
+                    for (var i = 0; i < ca.length; i++) {
+                        var c = ca[i];
+                        while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+                        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+                    }
+                    return null;
+                }
+
+                function eraseCookie(name) {
+                    document.cookie = name + '=; Max-Age=-99999999;';
+                }
+
+                function checkPassword(event) {
+                    event.preventDefault();
+
+                    var lastAuth = getCookie("lastAuth");
+                    var now = new Date().getTime();
+
+                    if (lastAuth && (now - lastAuth) < 10 * 60 * 1000) {
+                        document.getElementById("fileListTable").classList.remove("hidden");
+                        document.getElementById("logoutBtn").classList.remove("hidden");
+                        document.getElementById("viewFilesForm").submit();
+                    } else {
+                        // Show a login form instead of just password prompt
+                        var username = prompt("Enter your username:");
+                        if (username === "superuser") {
+                            var password = prompt("Enter your password:");
+
+                            // Send credentials to server for verification
+                            fetch('/verify_superuser', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    username: username,
+                                    password: password
+                                }),
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        setCookie("lastAuth", now, 10);
+                                        document.getElementById("fileListTable").classList.remove("hidden");
+                                        document.getElementById("logoutBtn").classList.remove("hidden");
+                                        document.getElementById("viewFilesForm").submit();
+                                    } else {
+                                        alert("Invalid credentials. Access denied.");
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                    alert("An error occurred during authentication.");
+                                });
+                        } else {
+                            alert("Only superuser can access this feature.");
+                        }
+                    }
+                }
+
+                function logout() {
+                    eraseCookie("lastAuth");
+                    alert("You have been logged out.");
+                    document.getElementById("fileListTable").classList.add("hidden");
+                    document.getElementById("logoutBtn").classList.add("hidden");
+                }
+
+                window.onload = function () {
+                    var lastAuth = getCookie("lastAuth");
+                    var now = new Date().getTime();
+                    if (lastAuth && (now - lastAuth) < 10 * 60 * 1000) {
+                        document.getElementById("fileListTable").classList.remove("hidden");
+                        document.getElementById("logoutBtn").classList.remove("hidden");
+                    }
+                }
+                //password check function
+            </script>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Controller Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px;
+            background: black;
+            color: white;
+        }
+
+        .controllers {
+            display: flex;
+            justify-content: flex-start;
+            margin: 20px 0;
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .controller-box {
+            width: 250px;
+            margin: auto;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
+            cursor: move;
+            /* Makes the element look draggable */
+        }
+
+        .controller-box .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .controller-box .row label {
+            margin-right: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .controller-box .row input {
+            width: calc(50% - 10px);
+            padding: 6px;
+            font-size: 12px;
+        }
+
+        .controller-box input[type="text"],
+        select,
+        button {
+            width: calc(100% - 10px);
+            padding: 6px;
+            /* Reduced padding */
+            font-size: 12px;
+            /* Smaller font size */
+            margin-bottom: 10px;
+            /* Reduced gap */
+        }
+
+        .channels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .channel-box {
+            width: 46%;
+            background: #f9f9f9;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .channel-box label {
+            font-size: 12px;
+            /* Smaller font size */
+            margin-bottom: 3px;
+            /* Reduced gap */
+        }
+
+        .channel-box div {
+            margin-bottom: 3px;
+            /* Reduced gap */
+        }
+
+        .buttons button {
+            width: 48%;
+            padding: 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+
+        .scan {
+            background-color: #6c757d;
+            color: #fff;
+        }
+
+        .save {
+            background-color: #28a745;
+            color: #fff;
+        }
+
+        .scan:hover {
+            background-color: #5a6268;
+        }
+
+        .save:hover {
+            background-color: #218838;
+        }
+
+
+
+        .status-dot {
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-green {
+            background-color: green;
+        }
+
+        .status-gray {
+            background-color: gray;
+        }
+
+        .finish-button {
+            margin: 20px auto;
+            display: block;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .finish-button:hover {
+            background: #218838;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            text-align: center;
+            padding: 4px;
+            /* Reduced padding */
+            font-size: 14px;
+            /* Optional: Adjust font size for compact rows */
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            background-color: #f2f2f2;
+            /* Keep the header visible while scrolling */
+            z-index: 1;
+        }
+
+        .table-container {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 100%;
+            max-height: 200px;
+            /* Reduced height */
+            overflow-y: auto;
+            /* Enable vertical scrolling */
+            border: 1px solid #ccc;
+            /* Optional: Add a border to the scrollable container */
+        }
+
+        table select {
+            width: 80px;
+            /* Set the desired width */
+            font-size: 12px;
+            /* Adjust font size if needed */
+            padding: 4px;
+            /* Adjust padding for a compact look */
+        }
+
+        #fc {
+            width: 20px;
+            /* Adjust width as needed */
+            height: 15px;
+            /* Adjust height as needed */
+            font-size: 12px;
+            /* Smaller font size */
+            padding: 4px;
+            /* Adjust padding */
+            margin-right: 10px;
+            margin-top: 2px;
+        }
+
+        /* Additional styling to help visually indicate the drag zone */
+        .controller-box.dragging {
+            opacity: 0.5;
+        }
+
+        .controller-box.selected {
+            border: 2px solid #007bff;
+            box-shadow: 0px 4px 8px rgba(0, 0, 255, 0.2);
+        }
+
+        .control-btn {
+            display: inline-block;
+            width: 100px;
+            /* Reduced width */
+            padding: 8px 10px;
+            /* Adjusted padding */
+            font-size: 12px;
+            /* Reduced font size */
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+            /* Spacing between buttons */
+            text-align: center;
+            /* Center text within buttons */
+        }
+
+        .control-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: flex-start;
+            /* Align buttons to the left */
+            align-items: center;
+            gap: 10px;
+            /* Space between buttons */
+            margin-top: 20px;
+        }
+
+        .button-container {
+            display: none;
+            /* Hide the buttons by default */
+            justify-content: flex-start;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .sensor-list {
+            max-height: 100px;
+            /* Set a fixed height */
+            overflow-y: auto;
+            /* Enable vertical scrolling */
+            padding: 4px;
+            /* Reduced padding */
+            font-size: 12px;
+            /* Smaller font size */
+            border: 1px solid #ddd;
+            /* Optional: Add a border for better visibility */
+            border-radius: 4px;
+            /* Optional: Add rounded corners */
+
+            /* Optional: Match the background color of channel-box */
+            transition: background-color 0.3s ease;
+        }
+
+        .sensor-list div {
+            padding: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .sensor-list div.selected {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .sensor-list div:hover {
+            color: white;
+            background-color: gray;
+        }
+
+        .sensor-list[style*="pointer-events: none"] {
+            opacity: 0.5;
+            /* Visually indicate the list is disabled */
+            cursor: not-allowed;
+        }
+
+        .sensor-item.selected {
+            background-color: green;
+            color: white;
+        }
+
+        /* loading animation */
+        .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* loading animation */
+    </style>
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Loading animation container -->
+        <div id="loading-overlay"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1000;">
+            <div
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 20px;">
+                <div class="spinner"></div>
+                <p>Loading, please wait...</p>
+            </div>
+        </div>
+        <div class="header">
+            Field Controller Configuration
+        </div>
+        <div class="controllers">
+            <div class="controllers" id="controllers">
+                {% for i in range(liminal_k_count) %}
+                <div class="controller-box" draggable="true" id="box-{{ i }}">
+                    <div class="row">
+                        <label for="fc-{{ i }}">Kore ID:</label>
+                        <input id="fc-{{ i }}" type="text" value="{{ i + 1 }}"
+                            style="width: 20px; height: 15px; padding: 4px; font-size: 12px; margin-right: 10px; margin-top: 2px" />
+                        <label for="masterip-{{ i }}">IP Address:</label>
+                        <select id="masterip-{{ i }}" name="masterip-{{ i }}" style="width: 115px;">
+                            {% if scanned_devices %}
+                            {% for device in scanned_devices %}
+                            <option value="{{ device['ip'] }}">{{ device['ip'] }} - {{ device['mac'] }}</option>
+                            {% endfor %}
+                            {% else %}
+                            <option value="">No Scanned Devices Found</option>
+                            {% endif %}
+                        </select>
+                    </div>
+                    <div class="row">
+                        <label for="mac-{{ i }}">MAC:</label>
+                        <input type="text" id="mac-{{ i }}" readonly>
+                    </div>
+
+                    <div class="channels">
+                        <div class="channel-box">
+                            <div>
+                                <input type="checkbox" id="ch1-{{ i }}" class="channel-checkbox"
+                                    onclick="toggleChannel('ch1-{{ i }}', 'ch2-{{ i }}')">
+                                <label for="ch1-{{ i }}">Channel-1</label>
+                            </div>
+                            <div class="sensor-list" id="sensor-list-1-{{ i }}">
+                                {% for sensor in predefined_sensors %}
+                                <div class="sensor-item" onclick="addSensorToInput('1', '{{ i }}', { sensor })">{{
+                                    sensor }}</div>
+                                {% endfor %}
+                            </div>
+                            <!-- Input box to display presented sensor list -->
+                            <input type="text" id="sensor-input-1-{{ i }}" readonly
+                                style="width: 100%; margin-top: 10px; margin-right: 10px;"
+                                placeholder="Detected sensors for Channel-1">
+                        </div>
+                        <div class="channel-box">
+                            <div>
+                                <input type="checkbox" id="ch2-{{ i }}" class="channel-checkbox"
+                                    onclick="toggleChannel('ch2-{{ i }}', 'ch1-{{ i }}')">
+                                <label for="ch2-{{ i }}">Channel-2</label>
+                            </div>
+                            <div class="sensor-list" id="sensor-list-2-{{ i }}">
+                                {% for sensor in predefined_sensors %}
+                                <div class="sensor-item" onclick="addSensorToInput('2', '{{ i }}', { sensor })">{{
+                                    sensor }}</div>
+                                {% endfor %}
+                            </div>
+                            <!-- Input box to display presented sensor list -->
+                            <input type="text" id="sensor-input-2-{{ i }}" readonly
+                                style="width: 100%; margin-top: 10px;" placeholder="Detected sensors for Channel-2">
+                        </div>
+                    </div>
+
+                    <!-- <button class="scan-button">Scan Sensor</button>-->
+                    <div class="buttons">
+                        <!--  <button class="scan">Scan</button>-->
+                        <button class="scan">Scan</button>
+                        <button class="save">Save</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button id="move-right" class="control-btn">Right 👉🏻</button>
+            <button id="move-left" class="control-btn">Left👈🏻</button>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th>IP Address</th>
+                        <th>Status</th>
+                        <th>Channel 1 Sensors</th>
+                        <th>Channel 2 Sensors</th>
+                        <th>Channel-1 FC</th>
+                        <th>Channel-2 FC</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>192.168.5.101</td>
+                        <td><span class="status-dot status-green"></span></td>
+                        <td>5</td>
+                        <td>5</td>
+                        <td>
+                            <select>
+                                <option value="192.168.5.105">192.168.5.105</option>
+                                <option value="192.168.5.102">192.168.5.102</option>
+                                <option value="192.168.5.103">192.168.5.103</option>
+                                <option value="192.168.5.104">192.168.5.104</option>
+                                <option>None</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select>
+                                <option value="192.168.5.102">192.168.5.102</option>
+                                <option value="192.168.5.102">192.168.5.102</option>
+                                <option value="192.168.5.103">192.168.5.103</option>
+                                <option value="192.168.5.104">192.168.5.104</option>
+                                <option>None</option>
+                            </select>
+                        </td>
+                        <td><button class="save-button">Save</button></td>
+                    </tr>
+                    <!-- Additional rows can be added similarly -->
+                </tbody>
+            </table>
+        </div>
+        <button class="finish-button">Finish</button>
+    </div>
+    <script>
+
+        // JavaScript code for handling 'Save' button click
+        document.querySelectorAll('.save-button').forEach(button => {
+            button.addEventListener('click', function () {
+                const row = button.closest('tr');
+                const channel1FC = row.querySelector('select:nth-child(6)').value;
+                const channel2FC = row.querySelector('select:nth-child(7)').value;
+                console.log('Saved values:', channel1FC, channel2FC);
+
+                // Here you can handle saving the values, e.g., send them to a server or update the UI.
+            });
+        });
+        // JavaScript code for handling 'Save' button click
+
+        //mac address
+        document.addEventListener("DOMContentLoaded", function () {
+            const controllerBoxes = document.querySelectorAll(".controller-box");
+
+            controllerBoxes.forEach((box) => {
+                const ipSelect = box.querySelector("select");
+                const macInput = box.querySelector("input[type='text'][id^='mac-']");
+
+                ipSelect.addEventListener("change", function () {
+                    const selectedOption = ipSelect.options[ipSelect.selectedIndex];
+                    const macAddress = selectedOption.textContent.split(" - ")[1];
+                    macInput.value = macAddress || "No MAC Found";
+                });
+            });
+        });
+        //mac address
+
+        // drag and drop controller box
+        const controllerBoxes = document.querySelectorAll('.controller-box');
+        const controllersContainer = document.getElementById('controllers');
+
+        let draggedElement = null;
+
+        controllerBoxes.forEach((box) => {
+            box.addEventListener('dragstart', (e) => {
+                draggedElement = box;
+                box.classList.add('dragging');
+            });
+
+            box.addEventListener('dragend', () => {
+                draggedElement.classList.remove('dragging');
+                draggedElement = null;
+            });
+
+            box.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                const afterElement = getDragAfterElement(controllersContainer, e.clientY);
+                if (afterElement == null) {
+                    controllersContainer.appendChild(draggedElement);
+                } else {
+                    controllersContainer.insertBefore(draggedElement, afterElement);
+                }
+            });
+        });
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.controller-box:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+        // drag and drop controller box
+
+        // drag and drop controller box with left and right button
+        document.addEventListener('DOMContentLoaded', () => {
+            let selectedBox = null;
+
+            // Function to select a controller box
+            document.querySelectorAll('.controller-box').forEach(box => {
+                box.addEventListener('click', () => {
+                    // Clear previous selection
+                    document.querySelectorAll('.controller-box').forEach(b => b.classList.remove('selected'));
+                    // Mark the clicked box as selected
+                    box.classList.add('selected');
+                    selectedBox = box;
+
+                    // Show the move buttons when a box is selected
+                    document.querySelector('.button-container').style.display = 'flex';
+                });
+            });
+
+            // Function to move the selected box to the left
+            document.getElementById('move-left').addEventListener('click', () => {
+                if (selectedBox) {
+                    const prevSibling = selectedBox.previousElementSibling;
+                    if (prevSibling && prevSibling.classList.contains('controller-box')) {
+                        selectedBox.parentNode.insertBefore(selectedBox, prevSibling);
+                    }
+                }
+            });
+
+            // Function to move the selected box to the right
+            document.getElementById('move-right').addEventListener('click', () => {
+                if (selectedBox) {
+                    const nextSibling = selectedBox.nextElementSibling;
+                    if (nextSibling && nextSibling.classList.contains('controller-box')) {
+                        selectedBox.parentNode.insertBefore(nextSibling, selectedBox);
+                    }
+                }
+            });
+
+            // Hide the move buttons if no box is selected
+            document.querySelectorAll('.controller-box').forEach(box => {
+                box.addEventListener('blur', () => {
+                    if (!selectedBox) {
+                        document.querySelector('.button-container').style.display = 'none';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.sensor-list .sensor-item').forEach(sensorItem => {
+                sensorItem.addEventListener('click', () => {
+                    const sensorId = parseInt(sensorItem.textContent, 10); // Extract sensor ID
+                    const listId = sensorItem.closest('.sensor-list').id; // Find the list ID
+                    const match = listId.match(/sensor-list-(\d)-(\d+)/); // Extract channel and controller ID
+
+                    if (match) {
+                        const channel = match[1];
+                        const controllerId = match[2];
+                        addSensorToInput(channel, controllerId, sensorId);
+                    }
+                });
+            });
+        });
+        // drag and drop controller box with left and right button
+
+        //sensors list
+        function populateSensorList(listId, start, end) {
+            showLoading();
+            const sensorListDiv = document.getElementById(listId);
+            if (!sensorListDiv) return; // Skip if the element doesn't exist
+            sensorListDiv.innerHTML = ''; // Clear existing items
+            // Create sensor items for the given range
+            for (let i = start; i <= end; i++) {
+                const sensorDiv = document.createElement('div');
+                sensorDiv.textContent = `${i}`; // Display the sensor ID
+                sensorDiv.setAttribute('data-sensor-id', i); // Add data attribute
+                sensorDiv.classList.add('sensor-item'); // Add class for styling
+
+                // Add toggle functionality on click
+                sensorDiv.addEventListener('click', function () {
+                    if (isChannelSelected(listId)) {
+                        toggleSelection(sensorDiv);
+                    } else {
+                        alert("Please select the corresponding channel checkbox first.");
+                    }
+                });
+                sensorListDiv.appendChild(sensorDiv); // Append to the list
+            }
+            hideLoading();
+        }
+
+        function toggleSelection(sensorDiv) {
+            sensorDiv.classList.toggle('selected'); // Highlight the selected item
+        }
+        // Populate sensor lists for all controllers on page load
+        window.onload = function () {
+            const liminalKCount = parseInt("{{ liminal_k_count }}");
+            // Iterate over each controller box and populate sensor lists
+            for (let i = 0; i < liminalKCount; i++) {
+                populateSensorList(`sensor-list-1-${i}`, 1, 100); // First list (1 to 100)
+                populateSensorList(`sensor-list-2-${i}`, 1, 100); // Second list (101 to 200)
+            }
+        };
+
+        //sensors list
+
+        //channel select
+        function toggleChannel(selectedId, otherId) {
+            const selected = document.getElementById(selectedId);
+            const other = document.getElementById(otherId);
+            const controllerIndex = selectedId.match(/ch\d-(\d+)/)[1]; // Extract the controller index
+
+            // Select sensor lists for both channels
+            const selectedSensorListId = `sensor-list-${selectedId.match(/ch(\d)/)[1]}-${controllerIndex}`; // Sensor list for the selected channel
+            const otherSensorListId = `sensor-list-${otherId.match(/ch(\d)/)[1]}-${controllerIndex}`; // Sensor list for the other channel
+
+            // Select input fields for both channels
+            const selectedSensorInputId = `sensor-input-${selectedId.match(/ch(\d)/)[1]}-${controllerIndex}`;
+            const otherSensorInputId = `sensor-input-${otherId.match(/ch(\d)/)[1]}-${controllerIndex}`;
+
+            // If the selected checkbox is checked
+            if (selected.checked) {
+                other.checked = false; // Uncheck the other channel
+                clearSensorList(otherSensorListId, otherSensorInputId); // Clear sensor selections for the other channel
+            } else {
+                // If the selected checkbox is unchecked, clear its own sensor list
+                clearSensorList(selectedSensorListId, selectedSensorInputId);
+            }
+        }
+
+
+        //channel select
+        // if channel id is not selected then does not allow to select sensor from sensor list
+        function isChannelSelected(listId) {
+            // Extract the controller index from the list ID
+            const match = listId.match(/sensor-list-(\d)-(\d+)/);
+            if (!match) return false;
+
+            const channel = match[1];
+            const controllerIndex = match[2];
+            const channelCheckbox = document.getElementById(`ch${channel}-${controllerIndex}`);
+
+            return channelCheckbox && channelCheckbox.checked;
+        }
+        //if channel id is not selected then does not allow to select sensor from sensor list
+
+        //clear sensor list if checkbox is unchecked
+
+        function clearSensorList(sensorListId, sensorInputId) {
+            // Clear the sensor list in the div
+            const sensorListDiv = document.getElementById(sensorListId);
+            //const sensorInput = document.getElementById(sensorInputId);
+            const sensorInput = document.getElementById(`sensor-input-${channel}-${controllerId}`);
+            sensorInput.value = ''; // Clear the input box
+            sensorListDiv.querySelectorAll('.sensor-item').forEach(sensorDiv => {
+                sensorDiv.style.backgroundColor = ''; // Reset background color for each sensor item
+                sensorDiv.style.color = ''; // Reset text color for each sensor item
+            });
+
+            // Clear the input box for the sensor list
+            sensorInput.value = ''; // Clear the selected sensor input box
+        }
+        //clear sensor list if checkbox is unchecked
+        //sensor list show in green
+        document.querySelectorAll('.scan').forEach(button => {
+            button.addEventListener('click', () => {
+                const controllerId = button.closest('.controller-box').id.split('-')[1];
+                const ch1Checkbox = document.getElementById(`ch1-${controllerId}`);
+                const ch2Checkbox = document.getElementById(`ch2-${controllerId}`);
+
+                // Get the IP address from the selected option in the dropdown
+                const ipAddress = document.getElementById(`masterip-${controllerId}`).value;
+
+                if (!ipAddress) {
+                    alert('Please select a device.');
+                    return;
+                }
+
+                let command = null;
+                if (ch1Checkbox.checked) {
+                    command = `python PingSensor.py 1 L`;
+                } else if (ch2Checkbox.checked) {
+                    command = `python PingSensor.py 2 L`;
+                }
+
+                if (command) {
+                    showLoading();
+                    fetch(`http://192.168.5.135:54322/execute_scan`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ ip_address: ipAddress, command })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            hideLoading();
+                            if (data.message === "No sensors found") {
+                                alert("No sensors found");
+                                return;
+                            }
+                            updateSensorList(controllerId, data.channel, data.sensors);
+                        })
+                        .catch(error => {
+                            hideLoading();
+                            console.error('Error:', error);
+                        });
+                } else {
+                    alert('Please select a channel to scan.');
+                }
+            });
+        });
+
+        function updateSensorList(controllerId, channel, sensors) {
+            const sensorListDiv = document.getElementById(`sensor-list-${channel}-${controllerId}`);
+            const sensorInput = document.getElementById(`sensor-input-${channel}-${controllerId}`);
+            const currentSensors = sensorListDiv.querySelectorAll('div');
+            const detectedSensors = []; // To collect sensors being presented
+
+            currentSensors.forEach(sensorDiv => {
+                const sensorId = parseInt(sensorDiv.textContent, 10);
+                if (sensors.includes(sensorId)) {
+                    sensorDiv.style.backgroundColor = 'green';
+                    sensorDiv.style.color = 'white';
+                    detectedSensors.push(sensorId); // Add to detected list
+                } else {
+                    sensorDiv.style.backgroundColor = ''; // Reset color if not matched
+                    sensorDiv.style.color = '';
+                }
+            });
+
+            // Combine detected sensors and existing selected ones
+            const selectedSensors = sensorInput.value.split(',').map(Number).filter(Boolean);
+            const combinedSensors = Array.from(new Set([...detectedSensors, ...selectedSensors]));
+
+            // Update the input box
+            sensorInput.value = combinedSensors.join(', ');
+        }
+        function addSensorToInput(channel, controllerId, sensorId) {
+            const sensorInput = document.getElementById(`sensor-input-${channel}-${controllerId}`);
+            const currentSensors = sensorInput.value.split(',').map(Number).filter(Boolean);
+
+            if (!currentSensors.includes(sensorId)) {
+                currentSensors.push(sensorId);
+
+            }
+            sensorInput.value = currentSensors.join(', ');
+        }
+        function clearSensorList(sensorListId, sensorInputId) {
+            // Clear the sensor list in the div
+            const sensorListDiv = document.getElementById(sensorListId);
+            //const sensorInput = document.getElementById(sensorInputId);
+            const sensorInput = document.getElementById(`sensor-input-${channel}-${controllerId}`);
+            sensorInput.value = ''; // Clear the input box
+            sensorListDiv.querySelectorAll('.sensor-item').forEach(sensorDiv => {
+                sensorDiv.style.backgroundColor = ''; // Reset background color for each sensor item
+                sensorDiv.style.color = ''; // Reset text color for each sensor item
+            });
+
+            // Clear the input box for the sensor list
+            sensorInput.value = ''; // Clear the selected sensor input box
+        }
+        //sensor list show in green
+
+        // loading screen
+        function showLoading() {
+            document.getElementById('loading-overlay').style.display = 'block';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+        // loading screen
+    </script>
+</body>
+
+</html>

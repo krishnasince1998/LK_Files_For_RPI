@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="/icons/a1fence.ico" type="image/x-icon">
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .wide-select {
+            width: 70px;
+            /* You can set the desired width */
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .form-container {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 10px;
+            /* Adjust the gap between elements as needed */
+        }
+
+        .column {
+            width: 48%;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            /* Remove margin-bottom to ensure tight alignment */
+        }
+
+        .form-group label {
+            margin-right: 5px;
+            /* Adjust the spacing between label and input */
+        }
+
+        .form-group input {
+            flex: 1;
+            margin: 5px;
+            margin-right: 0px;
+            margin-left: 8px;
+            padding: 4px;
+            /*  width: 150px; */
+            width: 45%;
+            /* Reduced width */
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+            box-sizing: border-box;
+        }
+
+        .tagline {
+            border: 1px solid black;
+            background-color: lightgray;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .groupbox-content {
+            padding: 10px;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .output {
+            margin-top: 20px;
+            border: 1px solid black;
+            padding: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+
+        /*  cam ui*/
+
+        .ptzuicontainer {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 10px;
+
+        }
+
+        .panel {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            text-align: center;
+        }
+
+        .form-container {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 10px;
+            /* Adjust the gap between elements as needed */
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            /* Remove margin-bottom to ensure tight alignment */
+        }
+
+        .form-group2 {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            /* Remove margin-bottom to ensure tight alignment */
+        }
+
+        .form-group label {
+            margin-right: 5px;
+            /* Adjust the spacing between label and input */
+        }
+
+        .form-group2 label {
+            margin-right: 5px;
+            /* Adjust the spacing between label and input */
+        }
+
+        .form-group input {
+            flex: 1;
+            margin: 5px;
+            margin-right: 0px;
+            margin-left: 8px;
+            padding: 4px;
+            width: 45%;
+            /* Reduced width */
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+            box-sizing: border-box;
+        }
+
+        .form-group2 input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .form-group button {
+            white-space: nowrap;
+            /* Ensure button text doesn't wrap */
+            margin-left: 10px;
+            /* Adds spacing between buttons */
+        }
+
+        .texwidth {
+            width: 100px;
+            /* Adjust the width of the input fields as needed */
+        }
+
+        .ip-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ccc;
+            padding: 4px;
+            margin-right: 0px;
+            font-size: 14px;
+            width: 165px;
+            height: 22px;
+            max-width: 165px;
+            min-width: 165px;
+        }
+
+        .ip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        /* from alignment */
+        .texwidth {
+            width: 100px;
+            /* Adjust the width of the input fields as needed */
+        }
+
+        .ip-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .ip-input {
+            width: 30px;
+            /* Adjust the width of each IP segment input */
+            text-align: center;
+        }
+
+        button {
+            white-space: nowrap;
+            /* Ensure button text doesn't wrap */
+        }
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+        /*tooltip2 */
+        .tooltip2 {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip2 .tooltiptext2 {
+            visibility: hidden;
+            width: 420px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip2:hover .tooltiptext2 {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip2 */
+
+
+        /* button tooltip */
+        .button::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 5px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+
+        .button:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* button tooltip */
+
+
+        .action-buttons i {
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        .horizontal-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+
+        .camera-controls,
+        .set-preset {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            min-height: 220px;
+            /* Set a minimum height */
+            height: auto;
+            /* Ensures flexibility */
+            max-width: 30%;
+            overflow: hidden;
+        }
+
+
+        .camera-controls *,
+        .set-preset * {
+            font-size: 12px;
+            /* Reduced font size for all elements */
+            line-height: 1.2;
+            /* Adjusted line spacing */
+            margin: 5px 0;
+            /* Reduced margin for better spacing */
+        }
+
+        .camera-controls input,
+        .set-preset input {
+            font-size: 12px;
+            /* Smaller input text */
+            padding: 5px;
+            /* Reduced input padding */
+            height: 30px;
+            /* Smaller input height */
+        }
+
+        .camera-controls button,
+        .set-preset button {
+            font-size: 12px;
+            /* Smaller button text */
+            padding: 5px 10px;
+            /* Reduced button padding */
+            height: 30px;
+            /* Smaller button height */
+        }
+
+        .camera-controls label,
+        .set-preset label {
+            font-size: 12px;
+            /* Smaller labels */
+            font-weight: normal;
+            /* Adjusted font weight for better readability */
+        }
+
+        .set-preset .form-group label,
+        .set-preset select {
+            display: block;
+            /* This forces the label and select to be on separate lines */
+            width: 100%;
+            /* Make sure they occupy full width */
+        }
+
+        .set-preset .form-group {
+            margin-bottom: 15px;
+            /* Space between label and combobox */
+        }
+
+        /* .test-preset {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 8px;
+            background-color: #f9f9f9;
+            height: auto;
+            width: 30%;
+            max-width: 30%;
+            overflow: hidden;
+            margin-bottom: 10px;
+        } */
+        .test-preset {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            min-height: 220px;
+            /* Set a minimum height */
+            height: auto;
+            /* Ensures flexibility */
+            max-width: 30%;
+            overflow: hidden;
+        }
+
+        .test-preset .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            /* Adjust the bottom margin */
+            gap: 10px;
+            /* Space between label and input */
+        }
+
+        .test-preset label {
+            width: 50px;
+            /* Adjust width of label */
+            text-align: left;
+        }
+
+        .test-preset input {
+            flex: 1;
+            /* Make the input take remaining space */
+            max-width: 100px;
+            /* Optionally limit the width */
+            margin-top: 10px;
+        }
+
+        .test-preset button {
+            font-size: 12px;
+            padding: 5px 8px;
+            height: 30px;
+            border: 2px solid black;
+            background-color: lightgray;
+            color: black;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: auto;
+        }
+
+        .test-preset button:hover {
+            background-color: gray;
+            color: white;
+        }
+
+        /* table design */
+
+        table {
+            width: 100%;
+            background-color: whitesmoke;
+            border-collapse: collapse;
+            border: 2px solid black;
+            table-layout: fixed;
+            overflow-x: auto;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #b3b3b3;
+        }
+
+        /* Change background color when a row is selected (clicked or focused) */
+
+        thead {
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        tbody {
+            /* max-height: 300px;
+            overflow-y: auto;*/
+            /* Ensure proper alignment */
+            /*  display: table-row-group; */
+
+            display: block;
+            max-height: 300px;
+            overflow-y: scroll;
+            width: 100%;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            transition: background-color 0.3s ease;
+            width: auto;
+            /* Let table layout define width */
+            white-space: normal;
+            /* Allow text to wrap */
+            overflow: visible;
+            /* Show full text */
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .thDiv {
+            text-align: left;
+            background-color: black;
+            color: white;
+            padding: 10px;
+        }
+
+        /* Ensure table rows align properly */
+        thead,
+        tbody tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        /* table design */
+        /* cam ui*/
+        .ip-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ccc;
+            padding: 4px;
+            margin-right: 0px;
+            font-size: 14px;
+            width: 165px;
+            height: 22px;
+            max-width: 165px;
+            min-width: 165px;
+        }
+
+        .ip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .texwidthptz {
+            max-width: 100px;
+        }
+
+        .column {
+            width: 48%;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .selected-row {
+            background-color: #d3e0ff !important;
+            /* Light blue highlight */
+            font-weight: bold;
+        }
+
+        .joystick-container {
+            display: grid;
+            /* grid-template-columns: repeat(3, 60px);
+                grid-template-rows: repeat(3, 60px); 
+                gap: 10px; */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button {
+            width: 40px;
+            height: 40px;
+            background-color: black;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .button:active {
+            background-color: #666;
+        }
+
+        .up {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .center {
+            grid-column: 2;
+            grid-row: 2;
+            background-color: transparent;
+        }
+
+        .right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .down {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        .zoom-in {
+            grid-column: 1;
+            grid-row: 4;
+        }
+
+        .zoom-out {
+
+            grid-column: 3;
+            grid-row: 4;
+        }
+
+        #add-camera {
+            height: 34px;
+            /* Match the height of the textbox */
+            width: 175px;
+            padding: 5px 10px;
+            margin-left: 10px;
+            /* Adds spacing */
+
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+
+            background-color: #4CAF50;
+            color: black;
+            border: 2px solid black;
+            border-radius: 4px;
+        }
+
+        #add-camera:hover {
+            background-color: #45a049;
+        }
+
+        #update-button {
+            height: 34px;
+            /* Match the height of the textbox */
+            width: 175px;
+            padding: 5px 10px;
+            margin-left: 10px;
+            /* Adds spacing */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #1a75ff;
+            color: white;
+            border: 2px solid black;
+            border-radius: 4px;
+        }
+
+        #update-button:hover {
+            background-color: #0066ff;
+        }
+
+        #save-login-info {
+            height: 34px;
+            /* Match the height of the textbox */
+            width: 175px;
+            padding: 5px 10px;
+            margin-left: 10px;
+            /* Adds spacing */
+
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: lightgray;
+            color: black;
+            border: 2px solid black;
+            border-radius: 4px;
+        }
+
+        /* Enhanced Camera Design */
+        /* Loading Screen Background */
+        #loading-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            text-align: center;
+            z-index: 9999;
+        }
+
+        /* Loading Circle Animation */
+        .loading-circle {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #fff;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: rotate 1.5s linear infinite;
+            margin: 0 auto;
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Rotate Animation */
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Text Below Loading Circle */
+        .loading-text {
+            color: white;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        #video-stream {
+            margin-top: 20px;
+        }
+
+        .ptz-btn {
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            background-color: transparent;
+            padding: 12px;
+            /* Increased padding for bigger button size */
+            font-size: 20px;
+            /* Increased font size for bigger icons/text */
+            cursor: pointer;
+            /* Add cursor pointer for better UX */
+        }
+
+        .ptz-btn:hover {
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            background-color: lightslategray;
+            padding: 12px;
+            /* Increased padding for bigger button size */
+            font-size: 20px;
+            /* Increased font size for bigger icons/text */
+            cursor: pointer;
+            /* Add cursor pointer for better UX */
+        }
+
+        .zoom-btn {
+            width: 50px;
+            /* Set fixed width */
+            height: 50px;
+            /* Set fixed height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .live-btn:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+
+        .ptz-button {
+            margin: 5px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #liveStream {
+            border: 1px solid #000;
+        }
+
+
+        /* hide and show table */
+        /* Modal Styles */
+        .modal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Stay in place */
+            z-index: 1000;
+            /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Black with opacity */
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            /* 10% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 10px;
+            width: 80%;
+            /* Adjust width as needed */
+            max-width: 800px;
+            /* Maximum width */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Close Button */
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        /* hide and show table */
+        .animated-btn {
+            background-color: #007BFF;
+            color: white;
+            border: 1.5px solid black;
+            padding: 5px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .animated-btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .animated-btn:active {
+            transform: scale(0.95);
+        }
+
+        .live-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            font-size: 14px;
+            border: 1.5px solid black;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .live-btn:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .live-btn:active {
+            transform: scale(0.95);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 100px 100px 100px;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+
+        /* show test preset list */
+        /* Style for test preset list */
+        .test-preset-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+            margin-top: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .test-preset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            margin-bottom: 3px;
+            background-color: white;
+            border-radius: 3px;
+        }
+
+        .test-preset-btn {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 2px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .test-preset-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* show test preset list */
+    </style>
+</head>
+
+<body onload="showAlert('{{ message }}')">
+
+    <div class="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+                <li><a href="/">Local Configuration </a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li class="local-config"><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+            </ul>
+        </div>
+        <div class="right">
+            <!--loading screen-->
+            <!-- Loading screen overlay -->
+            <div id="ptz-loading-overlay"
+                style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center;">
+                <div style="background-color: white; padding: 20px; border-radius: 5px; text-align: center;">
+                    <div class="spinner"
+                        style="border: 5px solid #f3f3f3; border-top: 5px solid #3498db; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 15px;">
+                    </div>
+                    <p style="font-size: 18px; margin: 0;">Moving camera to position...</p>
+                </div>
+            </div>
+
+            <style>
+                @keyframes spin {
+                    0% {
+                        transform: rotate(0deg);
+                    }
+
+                    100% {
+                        transform: rotate(360deg);
+                    }
+                }
+            </style>
+            <!--loading screen-->
+            <div class="tab-container">
+
+                <div id="vmconfigurationTab" style="display: none;" class="tab" onclick="openTab(event, 'tab3')">VMS
+                    Configuration</div>
+                <div class="tab active">PTZ Camera Configuration</div>
+            </div>
+            <div id="tab1" class="tab-content">
+                <h1>Tab 1 Content</h1>
+                <p>This is the content of Tab 1.</p>
+            </div>
+            <div id="tab3" class="tab-content active">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="disconnect-alarm">Disconnect Alarm:
+                            <span class="tooltip">i
+                                <span class="tooltiptext">Enable to receive camera disconnect notifications</span>
+                            </span>
+                        </label>
+                        <input type="checkbox" id="disconnect-alarm" style="width: auto; margin-left: 10px;">
+                    </div>
+                    <div class="form-group" style="margin-left: 90px;">
+                        <label for="temperature-alarm">Temperature Alarm:
+                            <span class="tooltip">i
+                                <span class="tooltiptext">Enable to receive temperature alarm notifications</span>
+                            </span>
+                        </label>
+                        <input type="checkbox" id="temperature-alarm" style="width: auto; margin-left: 10px;">
+                    </div>
+                </div>
+
+                <div class="form-container" style="margin-top: 10px;">
+                    <div class="form-group">
+                        <label for="camera-id">Camera Name*:
+                            <span class="tooltip">i
+                                <span class="tooltiptext">Name for the camera</span>
+                            </span>
+                        </label>
+                        <input type="text" class="texwidth" id="camera-id" autocomplete="off" required>
+                    </div>
+                    <div class="form-group2">
+                        <label for="ip_address" style="white-space: nowrap;">IP
+                            Address*:
+                            <span class="tooltip2">i
+                                <span class="tooltiptext2">IPv4 address used to access the camera (e.g.,
+                                    192.168.1.100)</span>
+                            </span>
+                        </label>
+                        <div class="ip-container texwidth">
+                            <input type="text" id="ipSegment1" class="ip-input" maxlength="3" pattern="\d{1,3}"
+                                autocomplete="off" required>
+                            <span class="dot">.</span>
+                            <input type="text" id="ipSegment2" class="ip-input" maxlength="3" pattern="\d{1,3}"
+                                autocomplete="off" required>
+                            <span class="dot">.</span>
+                            <input type="text" id="ipSegment3" class="ip-input" maxlength="3" pattern="\d{1,3}"
+                                autocomplete="off" required>
+                            <span class="dot">.</span>
+                            <input type="text" id="ipSegment4" class="ip-input" maxlength="3" pattern="\d{1,3}"
+                                autocomplete="off" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="display:  none;">
+                        <label for="ip_address" style="white-space: nowrap;">IP
+                            Address*:
+                        </label>
+                        <input type="text" class="texwidth" id="ipaddress" name="ipaddress" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="username">User Name*:
+                            <span class="tooltip">i
+                                <span class="tooltiptext">Login username for camera access</span>
+                            </span>
+                        </label>
+                        <input type="text" class="texwidth" id="username" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password*:
+                            <span class="tooltip">i
+                                <span class="tooltiptext">Enter the password associated with the camera</span>
+                            </span>
+                        </label>
+                        <input type="password" class="texwidth" id="password">
+                    </div>
+
+                    <div class="form-group">
+                        <button id="add-camera" onclick="addCamera()">Add
+                            Camera</button>
+                    </div>
+                    <!-- Update Camera Button (Initially Hidden) -->
+                    <div class="form-group">
+                        <button id="update-button" onclick="updateCamera()" style="display: none;">Update
+                            Camera</button>
+                    </div>
+                    <!-- Save Login Info Button -->
+                    <div class="form-group" style="display: none;">
+                        <button id="save-login-info" onclick="saveLoginInfo()">Save
+                            Login Info</button>
+                    </div>
+                </div>
+
+
+                <div style="margin-top: 10px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="thDiv">ID</th>
+                                <th class="thDiv">IP Address</th>
+                                <th class="thDiv">User Name</th>
+                                <th class="thDiv">Password</th>
+                                <th class="thDiv">Disconnect Alarm</th>
+                                <th class="thDiv">Temprature Alarm</th>
+                                <th class="thDiv">Edit Camera</th>
+                                <th class="thDiv">Delete Camera</th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="camera-list">
+                            {% for camera in camera_data %}
+                            <tr
+                                onclick="populateFields('{{ camera[0] }}', '{{ camera[1] }}', '{{ camera[2] }}', '{{ camera[3] }}',{{ camera[4] }},{{ camera[5] }})">
+                                <td style="text-align: left;">{{ camera[0] }}</td>
+                                <td style="text-align: left;">{{ camera[1] }}</td>
+                                <td style="text-align: left">{{ camera[2] }}</td>
+                                <td style="text-align: left;">{{ camera[3] }}</td>
+                                <td>{{ '✅' if camera[5] else '❌' }}</td>
+                                <td>{{ '✅' if camera[4] else '❌' }}</td>
+
+                                <td>
+                                    <button
+                                        style="background-color: white; border: black solid 1.5px; margin-left: 30px;"
+                                        onclick="populateFields('{{ camera[0] }}', '{{ camera[1] }}', '{{ camera[2] }}', '{{ camera[3] }}',{{ camera[4] }}, {{ camera[5] }})">✏️</button>
+                                </td>
+                                <td>
+                                    <button style="background-color: white; border: black solid 1.5px;"
+                                        onclick="confirmDelete('{{ camera[0] }}')" class="delete-btn">🗑️</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <!-- Loading Screen with PTZ Camera Animation -->
+                    <div id="loading-screen">
+                        <div class="loading-circle"></div>
+                        <p class="loading-text">Retrieving Camera PTZ Preset, please wait...</p>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="form-group">
+                        <h2 style="word-wrap: normal;">Live Stream</h2>
+                    </div>
+                    <div style="display: flex; align-items: flex-start;">
+                        <!-- Buttons on the left -->
+                        <div style="display: flex; flex-direction: column; gap: 10px; margin-right: 10px;">
+                            <button class="live-btn" onclick="startStream()">Live Stream</button>
+                            <button id="show-table-btn" class="animated-btn" onclick="openModal()">Preset >></button>
+                            <!-- Test Preset List -->
+                            <!-- Test Preset List -->
+                            <div style="margin-top: 10px; width: 150%; border: black 2px solid;">
+                                <div style="font-weight: bold; margin-bottom: 5px;">Test Presets:</div>
+                                <div id="test-presets-container" style="max-height: 300px; overflow-y: auto;">
+                                    <div id="test-presets-list"
+                                        style="display: flex; flex-direction: column; gap: 5px;">
+                                        {% for preset in test_presets %}
+                                        <div style="display: flex; justify-content: space-between; align-items: center; 
+                                                    padding: 5px; background-color: #f0f0f0; border-radius: 4px;">
+                                            <span>Ch-ID:{{ preset.channel_id }} S-ID:{{ preset.sensor_id }} ({{
+                                                preset.cam_id }})</span>
+                                            <button
+                                                style="background-color: white; border: black solid 1.5px; padding: 2px 5px;"
+                                                onclick="testPreset('{{ preset.pan }}', '{{ preset.tilt }}', '{{ preset.zoom }}')">
+                                                Test
+                                            </button>
+                                        </div>
+                                        {% else %}
+                                        <div style="padding: 5px; color: #666;">No presets available</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 10px; width: 150%;">
+                                <label style="font-weight: bold; margin-bottom: 5px;">
+                                    Liminal-K 3.0 supports ONVIF integration with cameras that have Profile S and
+                                    Profile T.
+                                    To check if your camera is supported, scan this QR code and follow the link.
+                                </label>
+                                <br>
+                                <img src="{{ url_for('static', filename='onvif_qr.png') }}" alt="ONVIF QR Code"
+                                    style="width: 150px; height: 150px; margin-top: 10px;">
+                            </div>
+                            <!-- Test Preset List -->
+                        </div>
+
+                        <div style="position: relative; display: inline-block; margin-left: 75px;">
+                            <!-- <img id="liveStream" width="800" height="600" style="border: 2px solid black;">-->
+                            <img id="liveStream" width="800" height="600" style="border: 2px solid black;">
+                            <!-- PTZ Control Buttons -->
+                            <div style="position: absolute; top: 50px; left: 50%; transform: translateX(-50%);">
+                                <button class="ptz-btn" onmousedown="moveCamera('up')"
+                                    onmouseup="stopCamera()">▲</button>
+                            </div>
+                            <div style="position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%);">
+                                <button class="ptz-btn" onmousedown="moveCamera('down')"
+                                    onmouseup="stopCamera()">▼</button>
+                            </div>
+                            <div style="position: absolute; top: 50%; left: 50px; transform: translateY(-50%);">
+                                <button class="ptz-btn" onmousedown="moveCamera('left')"
+                                    onmouseup="stopCamera()">◄</button>
+                            </div>
+                            <div style="position: absolute; top: 50%; right: 50px; transform: translateY(-50%);">
+                                <button class="ptz-btn" onmousedown="moveCamera('right')"
+                                    onmouseup="stopCamera()">►</button>
+                            </div>
+                            <div style="position: absolute; top: 50px; left: 20px;">
+                                <label style="color: #00ff00;">Zoom:</label>
+                            </div>
+                            <div style="position: absolute; top: 50px; left: 70px;">
+                                <button class="ptz-btn zoom-btn" onmousedown="moveCamera('zoom_in')"
+                                    onmouseup="stopCamera()">＋</button>
+                            </div>
+                            <div style="position: absolute; top: 50px; left: 140px;">
+                                <button class="ptz-btn zoom-btn" onmousedown="moveCamera('zoom_out')"
+                                    onmouseup="stopCamera()">−</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Modal for the table -->
+
+
+                <!-- The Modal -->
+                <div id="modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeModal()">&times;</span>
+                        <!-- Selected Rows Label -->
+                        <div id="selected-rows-label" style="display: none; font-weight: bold; margin-bottom: 10px;">
+                            Selected Rows: <span id="selected-count">0</span>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="thDiv">Save Preset In Range</th> <!-- New column for Save Range -->
+                                    <th class="thDiv">Channel ID</th>
+                                    <th class="thDiv">Sensor ID</th>
+                                    <th class="thDiv">Camera ID</th>
+                                    <th class="thDiv">Pan</th>
+                                    <th class="thDiv">Tilt</th>
+                                    <th class="thDiv">Zoom</th>
+                                    <th class="thDiv">Save Preset</th>
+                                    <th class="thDiv">Delete Preset</th> <!-- New column for Delete button -->
+                                    <th class="thDiv">Test Preset</th>
+                                    <!-- New column for Test Preset button -->
+                                </tr>
+                            </thead>
+                            <tbody id="preset-list">
+                                {% for row in sensor_config_data %}
+                                <tr onclick="populatePTZFields('{{row[2]}}')">
+                                <tr onclick="populatePTZFields('{{row[2]}}')">
+                                    <td><input type="checkbox" class="range-checkbox" data-index="{{ loop.index0 }}"
+                                            onchange="updateSelectedCount()">
+                                    </td> <!-- Checkbox for Save Range -->
+                                    <td>{{ row[1] }}</td> <!-- channel_id -->
+                                    <td>{{ row[0] }}</td> <!-- sensor_id -->
+                                    <td>{{ row[2] }}</td> <!-- cam_id -->
+                                    <td>{{ row[3] }}</td> <!-- cam_pan -->
+                                    <td>{{ row[4] }}</td> <!-- cam_tilt -->
+                                    <td>{{ row[5] }}</td> <!-- cam_zoom -->
+                                    <td>
+                                        <!-- <button id="set-preset"
+                                            style="background-color: white; border: 2px solid black; color: white';"
+                                            onclick="getPTZPosition() ">💾</button> -->
+                                        <button id="set-preset"
+                                            style="background-color: white; border: 2px solid black; color: white';"
+                                            onclick="getPTZPosition(event)">💾</button>
+
+                                    </td>
+                                    <td>
+                                        <!--
+                                        {% if row[3] and row[4] and row[5] %}
+                                        <button style="background-color: white; border: black solid 1.5px;"
+                                            onclick="deletePreset('{{ row[1] }}', '{{ row[0] }}', '{{ row[2] }}')"
+                                            class="delete-btn">🗑️</button>
+                                        {% endif %}
+                                        -->
+                                        {% if row[3] is not none and row[4] is not none and row[5] is not none
+                                        and row[3]|string|length > 0 and row[4]|string|length > 0 and
+                                        row[5]|string|length > 0 %}
+                                        <button style="background-color: white; border: black solid 1.5px;"
+                                            onclick="deletePreset('{{ row[1] }}', '{{ row[0] }}', '{{ row[2] }}')"
+                                            class="delete-btn">🗑️</button>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if row[3] is not none and row[4] is not none and row[5] is not none
+                                        and row[3]|string|length > 0 and row[4]|string|length > 0 and
+                                        row[5]|string|length > 0 %}
+                                        <button style="background-color: white; border: black solid 1.5px; color: ;"
+                                            onclick="testPreset('{{ row[3] }}', '{{ row[4] }}', '{{ row[5] }}')"
+                                            class="test-preset-btn">
+                                            ✔️
+                                        </button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.getElementById("vmconfigurationTab").onclick = function () {
+            window.location.href = "/vmsconfiguration";
+        };
+        function openTab(event, tabId) {
+            // Get all tab-content elements and hide them
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            // Get all tab elements and remove the active class
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            // Show the current tab and add the active class to the tab and its content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+
+        // ipaddress
+
+        const changeipSegments = document.querySelectorAll('.ip-input');
+        const changecombinedInput = document.getElementById('ipaddress');
+
+        changeipSegments.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < changeipSegments.length - 1) {
+                        changeipSegments[index + 1].focus();
+                    }
+                }
+                changeupdateCombinedInput();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        changeipSegments[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        changeipSegments[index - 1].setSelectionRange(changeipSegments[index - 1].value.length, changeipSegments[index - 1].value.length);
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function changeupdateCombinedInput() {
+            const changeipSegmentsArray = Array.from(changeipSegments).map(segment => segment.value);
+            changecombinedInput.value = changeipSegmentsArray.join('.');
+        }
+        // ipaddress
+        //add camera
+        function addCamera() {
+            const cameraId = document.getElementById('camera-id').value;
+            const ipAddress = document.getElementById('ipaddress').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            const temperatureAlarm = document.getElementById('temperature-alarm').checked ? 1 : 0;
+            const disconnectAlarm = document.getElementById('disconnect-alarm').checked ? 1 : 0;
+
+            if (!cameraId || !ipAddress || !username || !password) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            fetch('/add-camera', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    camera_id: cameraId,
+                    ip_address: ipAddress,
+                    username: username,
+                    password: password,
+                    temperature_alarm: temperatureAlarm,
+                    disconnect_alarm: disconnectAlarm
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Camera added successfully!');
+                        location.reload(); // Reload the page to update the table
+                    } else {
+                        alert('Error: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    alert('An error occurred: ' + error.message);
+                });
+            document.getElementById("save-login-info").click();
+        }
+        //add camera
+        //number validation
+        function validateNumberInput(event) {
+            const input = event.target;
+            const errorMessageId = `error-message${input.id.slice(-1)}`;
+            const errorMessage = document.getElementById(errorMessageId);
+
+            // Regular expression to allow only digits and no decimal points
+            const regex = /^\d*$/;
+            const value = input.value;
+
+            // Check if the value is an integer and does not contain invalid characters
+            if (!regex.test(value)) {
+                errorMessage.textContent = 'Please enter a valid integer.';
+                input.value = '';
+            } else {
+                errorMessage.textContent = '';
+            }
+        }
+
+        function validateForm(event) {
+            const inputs = document.querySelectorAll('.validate');
+            let valid = true;
+
+            inputs.forEach(input => {
+                const value = input.value;
+                const errorMessageId = `error-message${input.id.slice(-1)}`;
+                const errorMessage = document.getElementById(errorMessageId);
+
+                // Check if the value is an integer and does not contain invalid characters
+                if (!/^\d*$/.test(value)) {
+                    errorMessage.textContent = 'Please enter a valid integer.';
+                    valid = false;
+                }
+            });
+
+            if (!valid) {
+                event.preventDefault();
+            }
+        }
+
+        document.querySelectorAll('.validate').forEach(input => {
+            input.addEventListener('input', validateNumberInput);
+        });
+
+        document.getElementById('configForm').addEventListener('submit', validateForm);
+        //number validation
+        //populate camera configuration in textbox
+        function populateFields(id, ip, username, password) {
+            document.getElementById('camera-id').value = id;
+            document.getElementById('ipaddress').value = ip;
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+
+            // Split IP address and populate segmented input fields
+            let ipSegments = ip.split('.');
+            if (ipSegments.length === 4) {
+                document.getElementById('ipSegment1').value = ipSegments[0];
+                document.getElementById('ipSegment2').value = ipSegments[1];
+                document.getElementById('ipSegment3').value = ipSegments[2];
+                document.getElementById('ipSegment4').value = ipSegments[3];
+            }
+        }
+        //populate camera configuration in textbox
+        //populate ptz table data in textbox
+        function populatePTZFields(camera_id) {
+            if (camera_id !== "None") {
+
+                // document.getElementById('camera-id').value = camera_id;
+            }
+        }
+        //populate ptz table data in textbox
+        //show selected combobox in channel id label and sensor id label
+        function updateLabels() {
+            var selectedValue = document.getElementById("preset-select").value;
+            var values = selectedValue.split("-");
+            document.getElementById("channel-id").textContent = values[0]; // Set Channel ID
+            document.getElementById("sensor-id").textContent = values[1];  // Set Sensor ID
+        }
+        // Update labels when the page loads to show the first option's values
+        window.onload = function () {
+            updateLabels();
+        };
+        //show selected combobox in channel id label and sensor id label
+
+
+        //get ptz position
+        function getPTZPosition(event) {
+            event = event || window.event;
+
+            const selectedRows = getSelectedRows();
+            const cameraId = document.getElementById('camera-id').value; // Get camera ID from input fie
+            // Check if any checkboxes are selected
+            if (selectedRows.length > 0) {
+                if (!validateRangeSelection()) {
+                    return; // Stop execution if validation fails
+                }
+            }
+            const ipSegment1 = document.getElementById("ipSegment1").value.trim();
+            const ipSegment2 = document.getElementById("ipSegment2").value.trim();
+            const ipSegment3 = document.getElementById("ipSegment3").value.trim();
+            const ipSegment4 = document.getElementById("ipSegment4").value.trim();
+            const ip = document.getElementById('ipaddress').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!cameraId || !ipSegment1 || !ipSegment2 || !ipSegment3 || !ipSegment4 || !username || !password) {
+                alert("Please enter camera credentials.");
+                return;
+            }
+
+            document.getElementById('loading-screen').style.display = 'block';
+
+            fetch('/get_ptz_position', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ ip: ip, username: username, password: password })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.pan && data.tilt && data.zoom) {
+                        const pan = data.pan;
+                        const tilt = data.tilt;
+                        const zoom = data.zoom;
+
+                        if (selectedRows.length > 0) {
+                            // Save PTZ for all selected rows (range)
+                            savePresetRange(pan, tilt, zoom, selectedRows, cameraId);
+                        } else {
+                            // Save PTZ for the single row (no checkboxes selected)
+                            const selectedRow = event.target.closest('tr');
+                            if (selectedRow) {
+                                const channel_id = selectedRow.querySelector('td:nth-child(2)').innerText;
+                                const sensor_id = selectedRow.querySelector('td:nth-child(3)').innerText;
+                                const cam_id = selectedRow.querySelector('td:nth-child(4)').innerText;
+                                savePreset(pan, tilt, zoom, channel_id, sensor_id, cam_id)
+                                    .then(() => {
+                                        alert('Preset saved successfully!');
+                                        fetchUpdatedSensorData();
+                                    })
+                                    .catch(error => {
+                                        alert('Error: ' + error.message);
+                                    });
+                            } else {
+                                alert('Error: Could not find the selected row.');
+                            }
+                        }
+                    } else {
+                        alert('Error: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .then(() => {
+                    document.getElementById('loading-screen').style.display = 'none';
+                })
+                .catch(error => {
+                    alert('Error: ' + error);
+                    document.getElementById('loading-screen').style.display = 'none';
+                });
+        }
+        //get ptz position
+        //save preset in range
+        //range
+        function getSelectedRows() {
+            const checkboxes = document.querySelectorAll('.range-checkbox:checked');
+            const selectedRows = Array.from(checkboxes).map(checkbox => {
+                return {
+                    index: parseInt(checkbox.getAttribute('data-index')),
+                    channel_id: checkbox.closest('tr').querySelector('td:nth-child(2)').innerText,
+                    sensor_id: checkbox.closest('tr').querySelector('td:nth-child(3)').innerText,
+                    cam_id: checkbox.closest('tr').querySelector('td:nth-child(4)').innerText
+                };
+            });
+            return selectedRows;
+        }
+
+        function validateRangeSelection() {
+            const selectedRows = getSelectedRows();
+            if (selectedRows.length < 2) {
+                alert('Please select at least two rows for saving the range.');
+                return false;
+            }
+            if (selectedRows.length > 10) {
+                alert('You cannot select more than ten rows.');
+                return false;
+            }
+            return true;
+        }
+        //range
+        //save preset in range
+        //save ptz information in database
+        function savePreset(pan, tilt, zoom, channel_id, sensor_id, cam_id) {
+            pan = parseFloat(pan).toFixed(6);
+            tilt = parseFloat(tilt).toFixed(6);
+            zoom = parseFloat(zoom).toFixed(6);
+            cam_id = document.getElementById('camera-id').value;
+            return fetch('/save_preset', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    cam_id: cam_id,
+                    cam_pan: pan,
+                    cam_tilt: tilt,
+                    cam_zoom: zoom,
+                    channel_id: channel_id,
+                    sensor_id: sensor_id
+
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success) {
+                        throw new Error(data.error || 'Unknown error');
+                    }
+                    refreshTestPresets(); // Refresh the test presets list
+                    return data;
+                });
+        }
+
+        // Function to save multiple presets in a range
+        function savePresetRange(pan, tilt, zoom, selectedRows, cameraId) {
+            const savePromises = selectedRows.map(row => {
+                return savePreset(pan, tilt, zoom, row.channel_id, row.sensor_id, cameraId);
+            });
+
+            Promise.all(savePromises)
+                .then(() => {
+                    alert('Presets saved successfully!');
+                    fetchUpdatedSensorData(); // Refresh the table
+                    refreshTestPresets(); // Refresh the test presets list
+                })
+                .catch(error => {
+                    alert('Error: ' + error.message);
+                });
+        }
+        //save ptz information in database
+        //refresh table after save preset 
+        function fetchUpdatedSensorData() {
+            fetch('/get_sensor_config')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.getElementById('preset-list');
+                    tableBody.innerHTML = ''; // Clear existing rows
+
+                    data.forEach((row, index) => {
+                        const hasValidValues =
+                            row.cam_pan !== null && row.cam_tilt !== null && row.cam_zoom !== null &&
+                            row.cam_pan !== "" && row.cam_tilt !== "" && row.cam_zoom !== "" &&
+                            !isNaN(parseFloat(row.cam_pan)) && !isNaN(parseFloat(row.cam_tilt)) && !isNaN(parseFloat(row.cam_zoom));
+
+                        const newRow = document.createElement('tr');
+                        newRow.innerHTML = `
+                    <td><input type="checkbox" class="range-checkbox" data-index="${index}"></td> <!-- Checkbox for Save Range -->
+                    <td>${row.channel_id}</td>
+                    <td>${row.sensor_id}</td>
+                    <td>${row.cam_id}</td>
+                    <td>${row.cam_pan}</td>
+                    <td>${row.cam_tilt}</td>
+                    <td>${row.cam_zoom}</td>
+                    <td>
+                        <button id="set-preset"
+                            style="background-color: white; border: 2px solid black; color: white';"
+                            onclick="getPTZPosition()">💾</button>
+                    </td>
+                    <td>
+                        ${hasValidValues ? `<button style="background-color: white; border: black solid 1.5px;"
+                            onclick="deletePreset('${row.channel_id}', '${row.sensor_id}', '${row.cam_id}')"
+                            class="delete-btn">🗑️</button>` : ""}
+                    </td>
+                    <td>
+                        ${hasValidValues ? `
+                            <button style="background-color: white; border: black solid 1.5px;"
+                                onclick="testPreset('${row.cam_pan}', '${row.cam_tilt}', '${row.cam_zoom}')"
+                                class="test-preset-btn">✔️</button>
+                        ` : ""}
+                    </td>
+                `;
+
+                        newRow.onclick = function () {
+                            // Optional: Add functionality for row click if needed
+                        };
+
+                        tableBody.appendChild(newRow);
+                    });
+                })
+                .catch(error => console.error('Error fetching updated sensor data:', error));
+        }
+        //refresh table after save preset 
+
+        //move to ptz position
+        function testPreset(pan, tilt, zoom) {
+            // Show loading screen
+            document.getElementById('ptz-loading-overlay').style.display = 'flex';
+            // Call the movePTZ function with the values from the table row
+            movePTZ(pan, tilt, zoom);
+            closeModal();
+        }
+        // Updated movePTZ function
+        function movePTZ(pan, tilt, zoom) {
+            const cameraId = document.getElementById("camera-id").value.trim();
+            const ipSegment1 = document.getElementById("ipSegment1").value.trim();
+            const ipSegment2 = document.getElementById("ipSegment2").value.trim();
+            const ipSegment3 = document.getElementById("ipSegment3").value.trim();
+            const ipSegment4 = document.getElementById("ipSegment4").value.trim();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            // Construct the camera IP from individual input segments
+            const cameraIp = `${ipSegment1}.${ipSegment2}.${ipSegment3}.${ipSegment4}`;
+
+            // Check if any required field is empty
+            if (!cameraId || !ipSegment1 || !ipSegment2 || !ipSegment3 || !ipSegment4 || !username || !password) {
+                alert("Please enter camera credentials.");
+                // Hide loading screen if validation fails
+                document.getElementById('ptz-loading-overlay').style.display = 'none';
+                return;
+            }
+
+            console.log("Sending data to backend:", {
+                camera_ip: cameraIp,
+                username: username,
+                password: password,
+                pan: pan,
+                tilt: tilt,
+                zoom: zoom
+            });
+
+            // Send the data to the Flask backend to trigger the Python script
+            fetch('/move_ptz', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    camera_ip: cameraIp,
+                    username: username,
+                    password: password,
+                    pan: pan,
+                    tilt: tilt,
+                    zoom: zoom
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    // Hide loading screen when done
+                    document.getElementById('ptz-loading-overlay').style.display = 'none';
+                    if (data.status === 'success') {
+                        // alert('Camera moved successfully!');
+                        closeModal();  // Close modal on success
+                    } else {
+                        alert('Error moving the camera.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Hide loading screen when done
+                    document.getElementById('ptz-loading-overlay').style.display = 'none';
+                    alert('Error occurred while moving the camera.');
+                });
+        }
+        //move to ptz position
+
+        //move camera
+        function moveCamera(direction) {
+            fetch('/move', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ direction: direction })
+            });
+        }
+
+        function stopCamera() {
+            fetch('/stop', { method: 'POST' });
+        }
+
+        //move camera
+        //delete camera
+        function confirmDelete(camera_id) {
+            if (confirm("Do you want to delete this camera?")) {
+                deleteCamera(camera_id);
+            }
+        }
+
+        function deleteCamera(camera_id) {
+            fetch('/delete-camera', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ camera_id: camera_id })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Camera deleted successfully!");
+                        location.reload(); // Refresh the page to update the table
+                    } else {
+                        alert("Error: " + data.error);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        //delete camera
+        //delete preset
+        function deletePreset(channel_id, sensor_id, cam_id) {
+            if (!confirm("Do you want to delete this preset?")) {
+                return;
+            }
+
+            fetch('/delete_preset', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    channel_id: channel_id,
+                    sensor_id: sensor_id
+
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Preset deleted successfully.");
+                        fetchUpdatedSensorData();
+                        refreshTestPresets(); // Refresh the test presets list
+                        //  location.reload(); // Refresh the page to update the table
+                    } else {
+                        alert("Error: " + data.error);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+        //delete preset
+        //encrypt and decrypt camera credential
+        // XOR Encryption & Decryption Function
+        function xorEncryptDecrypt(data, key) {
+            let result = '';
+            for (let i = 0; i < data.length; i++) {
+                result += String.fromCharCode(data.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+            }
+            return result;
+        }
+
+        // Save Login Info in sessionStorage
+        function saveLoginInfo() {
+            const ipSegment1 = document.getElementById("ipSegment1").value.trim();
+            const ipSegment2 = document.getElementById("ipSegment2").value.trim();
+            const ipSegment3 = document.getElementById("ipSegment3").value.trim();
+            const ipSegment4 = document.getElementById("ipSegment4").value.trim();
+
+            const cameraId = document.getElementById("camera-id").value;
+            const ipaddress = document.getElementById("ipaddress").value;
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            // Validate required fields
+            if (!cameraId || !username || !password || !ipSegment1 || !ipSegment2 || !ipSegment3 || !ipSegment4) {
+                alert("All fields are required!");
+                return;
+            }
+            // Use camera-id as the secret key for encryption
+            const encryptionKey = cameraId;
+            // Store data in sessionStorage (encrypt except camera ID)
+            sessionStorage.setItem("cameraId", cameraId);
+            sessionStorage.setItem("ipaddress", xorEncryptDecrypt(ipaddress, encryptionKey));
+            sessionStorage.setItem("username", xorEncryptDecrypt(username, encryptionKey));
+            sessionStorage.setItem("password", xorEncryptDecrypt(password, encryptionKey));
+            alert("Login info saved successfully!");
+        }
+
+        // Load and decrypt credentials on page load
+        window.onload = function () {
+            if (sessionStorage.getItem("cameraId")) {
+                const cameraId = sessionStorage.getItem("cameraId");
+                document.getElementById("camera-id").value = cameraId;
+
+                // Use camera-id as the decryption key for other fields
+                const encryptionKey = cameraId;
+
+                // Decrypt and populate respective textboxes
+                if (sessionStorage.getItem("ipaddress")) {
+                    document.getElementById("ipaddress").value = xorEncryptDecrypt(sessionStorage.getItem("ipaddress"), encryptionKey);
+                }
+                if (sessionStorage.getItem("username")) {
+                    document.getElementById("username").value = xorEncryptDecrypt(sessionStorage.getItem("username"), encryptionKey);
+                }
+                if (sessionStorage.getItem("password")) {
+                    document.getElementById("password").value = xorEncryptDecrypt(sessionStorage.getItem("password"), encryptionKey);
+                }
+            }
+        };
+        //encrypt and decrypt camera credential
+        //update camera credential
+        function populateFields(id, ip, username, password, temperatureAlarm = 0, disconnectAlarm = 0) {
+            document.getElementById("camera-id").value = id;
+            document.getElementById("ipSegment1").value = ip.split('.')[0];
+            document.getElementById("ipSegment2").value = ip.split('.')[1];
+            document.getElementById("ipSegment3").value = ip.split('.')[2];
+            document.getElementById("ipSegment4").value = ip.split('.')[3];
+            document.getElementById("username").value = username;
+            document.getElementById("password").value = password;
+            document.getElementById("ipaddress").value = ip;
+            document.getElementById('temperature-alarm').checked = temperatureAlarm === 1;
+            document.getElementById('disconnect-alarm').checked = disconnectAlarm === 1;
+
+            // Show the update button and hide the add camera button
+            document.getElementById("update-button").style.display = "block";
+            document.getElementById("add-camera").style.display = "none";
+        }
+
+
+        // Function to handle update camera operation
+        function updateCamera() {
+            const cameraId = document.getElementById("camera-id").value;
+            const ipAddress = `${document.getElementById("ipSegment1").value}.${document.getElementById("ipSegment2").value}.${document.getElementById("ipSegment3").value}.${document.getElementById("ipSegment4").value}`;
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            const temperatureAlarm = document.getElementById('temperature-alarm').checked ? 1 : 0;
+            const disconnectAlarm = document.getElementById('disconnect-alarm').checked ? 1 : 0;
+
+            const data = {
+                camera_id: cameraId,
+                ip_address: ipAddress,
+                username: username,
+                password: password,
+                temperature_alarm: temperatureAlarm,
+                disconnect_alarm: disconnectAlarm
+            };
+
+            fetch('/update-camera', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Camera updated successfully!');
+                        // Hide update button, show add button, then reload
+                        document.getElementById("update-button").style.display = "none";
+                        document.getElementById("add-camera").style.display = "block";
+                        location.reload(); // Refresh to show updated data
+                    } else {
+                        alert('Error: ' + data.error);
+                    }
+                })
+                .catch(error => alert('Error: ' + error));
+        }
+        //update camera credential
+        //number validation
+        //number
+
+        //number
+        //number validation
+        //camera stream
+        function startStream() {
+            var ip = document.getElementById("ipaddress").value;
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            if (!ip || !username || !password) {
+                alert("Please enter all camera credentials.");
+                return;
+            }
+
+            // Check if the stream is already running
+            fetch("/check_stream_status?ip=" + encodeURIComponent(ip))
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === "active") {
+                        alert("Camera stream is already running. Please close the running stream before starting a new one.");
+                    } else {
+                        var streamUrl = "/video_feed?ip=" + encodeURIComponent(ip) +
+                            "&username=" + encodeURIComponent(username) +
+                            "&password=" + encodeURIComponent(password);
+                        document.getElementById("liveStream").src = streamUrl;
+                    }
+                })
+                .catch(error => console.error("Error checking stream status:", error));
+        }
+        //camera stream
+        //hide and show table
+        // Open the modal
+        function openModal() {
+            const cameraId = document.getElementById('camera-id').value.trim();
+            const ipSegment1 = document.getElementById('ipSegment1').value.trim();
+            const ipSegment2 = document.getElementById('ipSegment2').value.trim();
+            const ipSegment3 = document.getElementById('ipSegment3').value.trim();
+            const ipSegment4 = document.getElementById('ipSegment4').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const modal = document.getElementById('modal');
+            const btn = document.getElementById('show-table-btn');
+
+
+            if (!cameraId || !ipSegment1 || !ipSegment2 || !ipSegment3 || !ipSegment4 || !username || !password) {
+                alert("Please enter all camera credentials");
+                return;
+            }
+
+            // Toggle modal visibility
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+                btn.innerHTML = 'Preset >>'; // Change button text when modal is closed
+            } else {
+                modal.style.display = 'block';
+                btn.innerHTML = '<< Preset'; // Change button text when modal is open
+            }
+        }
+
+        // Close the modal
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('show-table-btn').innerHTML = 'Preset >>'; // Reset button text
+        }
+
+        // Close the modal if the user clicks outside of it
+        window.onclick = function (event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                btn.innerHTML = 'Preset >>'; // Reset button text when clicking outside
+            }
+        };
+        //hide and show table
+        //show selected row count in table
+        function updateSelectedCount() {
+            let checkboxes = document.querySelectorAll('.range-checkbox');
+            let selectedCount = Array.from(checkboxes).filter(checkbox => checkbox.checked).length;
+            let label = document.getElementById('selected-rows-label');
+            let countSpan = document.getElementById('selected-count');
+
+            countSpan.textContent = selectedCount;
+            label.style.display = selectedCount > 0 ? 'block' : 'none';
+        }
+        //show selected row count in table
+        //test preset list
+        function refreshTestPresets() {
+            fetch('/get_test_presets')
+                .then(response => response.json())
+                .then(presets => {
+                    const container = document.getElementById('test-presets-list');
+                    container.innerHTML = ''; // Clear current content
+
+                    if (presets.length === 0) {
+                        container.innerHTML = '<div style="padding: 5px; color: #666;">No presets available</div>';
+                        return;
+                    }
+
+                    presets.forEach(preset => {
+                        const presetElement = document.createElement('div');
+                        presetElement.style.display = 'flex';
+                        presetElement.style.justifyContent = 'space-between';
+                        presetElement.style.alignItems = 'center';
+                        presetElement.style.padding = '5px';
+                        presetElement.style.backgroundColor = '#f0f0f0';
+                        presetElement.style.borderRadius = '4px';
+
+                        const textSpan = document.createElement('span');
+                        textSpan.textContent = `Ch-ID:${preset.channel_id} S-ID:${preset.sensor_id} (${preset.cam_id})`;
+
+                        const testButton = document.createElement('button');
+                        testButton.style.backgroundColor = 'white';
+                        testButton.style.border = 'black solid 1.5px';
+                        testButton.style.padding = '2px 5px';
+                        testButton.textContent = 'Test';
+                        testButton.onclick = function () {
+                            testPreset(preset.pan, preset.tilt, preset.zoom);
+                        };
+
+                        presetElement.appendChild(textSpan);
+                        presetElement.appendChild(testButton);
+                        container.appendChild(presetElement);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching test presets:', error);
+                });
+        }
+        //test preset list
+    </script>
+</body>
+
+</html>

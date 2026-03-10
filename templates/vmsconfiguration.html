@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="/icons/a1fence.ico" type="image/x-icon">
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .wide-select {
+            width: 70px;
+            /* You can set the desired width */
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+
+
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .column {
+            width: 48%;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            text-align: right;
+            margin: 10px;
+            width: 200px;
+            /* Increased width */
+            margin-right: 10px;
+        }
+
+        .form-group input {
+            flex: 1;
+            margin: 5px;
+            margin-right: 0px;
+            margin-left: 8px;
+            padding: 4px;
+            /*  width: 150px; */
+            width: 45%;
+            /* Reduced width */
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+            box-sizing: border-box;
+        }
+
+        .tagline {
+            border: 1px solid black;
+            background-color: lightgray;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .groupbox-content {
+            padding: 10px;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+        input[type="submit"] {
+            width: 50%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* temp for firmware tab */
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group input[type="button"] {
+            /* width: 100%; */
+            width: 45%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="button"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .output {
+            margin-top: 20px;
+            border: 1px solid black;
+            padding: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+
+        .sensor-range-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .sensor-range-container label,
+        .sensor-range-container input {
+            margin-right: 10px;
+        }
+
+        .sensor-range-container input {
+            width: 100px;
+        }
+
+        /* temp for firmware tab */
+        /* static/styles.css  for flash message*/
+        .flash-messages {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .flash-message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .flash-message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .flash-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* static/styles.css  for flash message*/
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 170px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+
+        /*tooltip */
+
+        /*ipaddress  */
+
+        .ip-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ccc;
+            padding: 4px;
+            margin-right: 0px;
+            font-size: 14px;
+            width: 165px;
+            height: 22px;
+            max-width: 165px;
+            min-width: 165px;
+
+        }
+
+        .ip-input {
+
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .vms-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .changeip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .netmaskip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .gatewayip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .dot {
+            font-size: 24px;
+        }
+
+        /*ipaddress  */
+        .texwidth {
+            max-width: 175px;
+        }
+
+        .texwidthadv {
+            max-width: 80px;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        /* The Modal (background) */
+        .modal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Stay in place */
+            z-index: 1;
+            /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* Full width */
+            height: 100%;
+            /* Full height */
+            overflow: auto;
+            /* Enable scroll if needed */
+            background-color: rgb(0, 0, 0);
+            /* Fallback color */
+            background-color: rgba(0, 0, 0, 0.4);
+            /* Black w/ opacity */
+        }
+
+        /* Modal Content/Box */
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            /* Could be more or less, depending on screen size */
+            max-width: 500px;
+
+        }
+
+        /* The Close Button */
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .ip-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ccc;
+            padding: 4px;
+            margin-right: 0px;
+            font-size: 14px;
+            width: 165px;
+            height: 22px;
+            max-width: 165px;
+            min-width: 165px;
+
+        }
+
+        .texwidth {
+            max-width: 190px;
+        }
+
+        .texwidthadv {
+            max-width: 155px;
+        }
+
+        .texwidthadv2 {
+            max-width: 170px;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .wide-select {
+            width: 175px;
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .texwidthadv2 {
+            max-width: 175px;
+        }
+
+        .service {
+            display: flex;
+            justify-content: space-between;
+            align-items: left;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .service-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+        }
+
+        .service-buttons button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .service-buttons .running {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .service-buttons .stopped {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .service-buttons .unknown {
+            background-color: #9e9e9e;
+            color: white;
+        }
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: left;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+
+        /*  service */
+        /* color show in label
+        .running {
+            background-color: green;
+            color: white;
+        }
+
+        .stopped {
+            background-color: red;
+            color: white;
+        }
+
+        .unknown {
+            background-color: gray;
+            color: white;
+        } 
+           colos show in label */
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 125px;
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+        }
+
+        /* service */
+        .service-container {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: left;
+        }
+
+        .service-name {
+            flex: 1;
+        }
+
+        .service-status {
+            margin-left: 30px;
+            flex: 4;
+        }
+
+        .service-buttons {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Container for the toggle button */
+        .toggle-button {
+            width: 60px;
+            height: 30px;
+            background-color: #ddd;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-button.running {
+            background-color: #4caf50;
+            /* Green for running */
+        }
+
+        .toggle-button.stopped {
+            background-color: #f44336;
+            /* Red for stopped */
+        }
+
+        /* Knob inside the toggle button */
+        .toggle-knob {
+            width: 24px;
+            height: 24px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-button.running .toggle-knob {
+            transform: translateX(30px);
+            /* Move knob to the right */
+        }
+
+        .toggle-button.stopped .toggle-knob {
+            transform: translateX(0);
+            /* Move knob to the left */
+        }
+
+        /* Optional: Add some style for service status display */
+        .service-status.running {
+            color: #4caf50;
+        }
+
+        .service-status.stopped {
+            color: #f44336;
+        }
+
+        .action-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgb(54, 120, 161);
+            color: white;
+            border: 2px solid black;
+            cursor: pointer;
+        }
+
+        /* service */
+        .service-heading {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            padding: 10px;
+            border: 1px solid black;
+            margin-bottom: 20px;
+            background-color: #f1f1f1;
+        }
+
+        .service-name-heading,
+        .service-status-heading,
+        .service-control-heading {
+            flex: 1;
+            text-align: left;
+        }
+
+        .service-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+        }
+
+        .service-name,
+        .service-status,
+        .service-buttons {
+            flex: 1;
+            text-align: left;
+        }
+
+        .tablebutton {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tabletooltip {
+            visibility: hidden;
+            width: 60px;
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the button */
+            left: 50%;
+            margin-left: -30px;
+            /* Center the tooltip */
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tablebutton:hover .tabletooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .updatebutton {
+            padding: 8px 16px;
+            color: white;
+            border: 1.5px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .disabled-field {
+            background-color: lightgray !important;
+            /* Force light gray for disabled fields */
+            color: #000;
+            /* Optional: Ensure text is readable */
+        }
+
+        input:disabled {
+            background-color: lightgray;
+            /* Style for disabled fields */
+            color: #000;
+            /* Optional: Ensure text is readable */
+        }
+
+        .checkbox-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .checkbox-input {
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+
+<body onload="showAlert('{{ message }}')">
+    <div class="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+                <li><a href="/">Local Configuration </a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li class="local-config"><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+            </ul>
+        </div>
+        <div class="right">
+            <div class="tab-container">
+                <div id="masterTab" class="tab" style="display: none;" onclick="openTab(event, 'tab1')">Field Controller
+                    Configuration</div>
+                <div id="masterfirmware" style="display: none;" class="tab" onclick="openTab(event, 'tab2')">Software
+                </div>
+                <div class="tab active" onclick="openTab(event, 'tab3')">VMS Configuration</div>
+                <div id="PTZTab" class="tab" style="display:  none;" onclick="openTab(event, 'tab1')">PTZ Camera
+                    Configuration</div>
+            </div>
+            <div id="tab1" class="tab-content">
+                <h1>Tab 1 Content</h1>
+                <p>This is the content of Tab 1.</p>
+            </div>
+            <div id="tab3" class="tab-content active">
+                <div style="text-align: right;">
+                    <button id="openModalBtn"
+                        style="background-color: #45a049; border: 2px solid black; color: black; font-weight: bold; padding: 10px; margin-top: 20px; margin-bottom: 20px; border-radius: 4px; ">Add
+                        Configuration</button>
+                </div>
+
+                <div class="service-heading">
+                    <div class="service-name">Name</div>
+                    <div class="service-status-heading">Status</div>
+                    <div class="service-control-heading">On/Off</div>
+                    <div class="service-status-heading">Action</div>
+                </div>
+                {% for display_name, service_name in services.items() %}
+                <div class="service-container" id="{{ service_name }}">
+                    <!--  <div class="service-name">{{ display_name }}</div>-->
+                    <div class="service-name">{{ display_name.replace('.service', '') }}</div>
+                    <div class="service-name {{ service_statuses[display_name].split(' ')[0] }}">
+                        <!--  {{ display_name }} is {{ service_statuses[display_name] }}-->
+                        {{ service_statuses[display_name] }}
+                    </div>
+                    <div class="service-status">
+                        <div class="toggle-button {{ service_statuses[display_name].split(' ')[0] }}"
+                            data-status="{{ service_statuses[display_name].split(' ')[0] }}"
+                            onclick="toggleService('{{ service_name }}', '{{ display_name }}')">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                    <div class="service-name">
+                        <button class="tablebutton updatebutton" onclick="editService('{{ service_name }}')">
+                            <span class="tabletooltip">Edit</span>✏️
+                        </button>
+                        <!--  <button class="delete-button" onclick="deleteService('{{ service_name }}')">Delete</button> -->
+                        <button class="tablebutton updatebutton" onclick="deleteService('{{ service_name }}')">
+                            <span class="tabletooltip">Delete</span>🗑️
+                        </button>
+                    </div>
+
+                </div>
+                {% endfor %}
+
+
+                <div id="networkModal" class="modal">
+                    <!-- Modal content -->
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2 style="text-align: center;">VMS Configuration</h2>
+
+                        <form id="ipForm" action="/vmsconfiguration" method="POST" autocomplete="off">
+
+                            <div class="form-group">
+                                <label for="integration">Integration*:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">Select Integration type
+                                        </span>
+                                    </span>
+                                </label>
+                                <select class="selectclass wide-select" id="integration" name="integration" required>
+                                    <option value="geutebruck.service">geutebruck</option>
+                                    <option value="milestone.service">milestone</option>
+                                    <!--  <option value="publish_stats.service">Publish</option>-->
+                                </select>
+                            </div>
+                            <div id="ipAddressDiv">
+                                <label for="ip_address"
+                                    style="margin-left: 118px; text-align: center; white-space: nowrap;">IP
+                                    Address*:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">IP address of VMS system
+                                        </span>
+                                    </span>
+                                </label>
+                                <div class="ip-container texwidth"
+                                    style="margin-left: 10px; text-align: right; margin-bottom: 10px; border: 1px black solid;">
+                                    <input type="text" id="ipSegment1" class="ip-input" maxlength="3" pattern="\d{1,3}"
+                                        required>
+                                    <span class="dot">.</span>
+                                    <input type="text" id="ipSegment2" class="ip-input" maxlength="3" pattern="\d{1,3}"
+                                        required>
+                                    <span class="dot">.</span>
+                                    <input type="text" id="ipSegment3" class="ip-input" maxlength="3" pattern="\d{1,3}"
+                                        required>
+                                    <span class="dot">.</span>
+                                    <input type="text" id="ipSegment4" class="ip-input" maxlength="3" pattern="\d{1,3}"
+                                        required>
+                                </div>
+
+                            </div>
+                            <div class="form-group" style="display: none;">
+                                <input type="text" id="ip_address" name="ip_address" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="username">Username*:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">Enter username
+                                        </span>
+                                    </span>
+                                </label>
+                                <input type="text" id="username" name="username" maxlength="20" class="texwidthadv2"
+                                    required><br>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password*:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">Enter password
+                                        </span>
+                                    </span>
+                                </label>
+                                <div style="position: relative;">
+                                    <input type="password" id="password" maxlength="20" name="password" required>
+                                    <span onclick="togglePassword()">
+                                        👁️
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="port">Port*:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">Enter port
+                                        </span>
+                                    </span>
+                                </label>
+                                <input type="text" id="port" name="port" maxlength="10" class="numberInput texwidthadv2"
+                                    required><br>
+                            </div>
+                            <div class="form-group">
+                                <label for="apikey">API Key:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">Enter API key
+                                        </span>
+                                    </span>
+                                </label>
+                                <input type="text" id="apikey" name="apikey" class="texwidthadv2"><br>
+                            </div>
+                            <!-- Add this before the submit button in your form -->
+
+                            <div class="form-group checkbox-container">
+                                <div class="checkbox-group">
+                                    <label for="temperature_alarm" class="checkbox-label">
+                                        Temperature Alarm
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Enable the checkbox to receive temperature data
+                                                and send temperature alarms.</span>
+                                        </span>
+
+                                    </label>
+                                    <input type="checkbox" id="temperature_alarm" name="temperature_alarm" value="1"
+                                        class="checkbox-input">
+                                </div>
+                            </div>
+
+                            <div class="form-group checkbox-container">
+                                <div class="checkbox-group">
+                                    <label for="disconnect_alarm" class="checkbox-label">
+                                        Disconnect Alarm
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Enable the checkbox to receive disconnect alarm
+                                                notifications.</span>
+                                        </span>
+
+                                    </label>
+                                    <input type="checkbox" id="disconnect_alarm" name="disconnect_alarm" value="1"
+                                        class="checkbox-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Save">
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript function to populate form fields for editing -->
+    <script>
+        document.getElementById("PTZTab").onclick = function () {
+            window.location.href = "/ptzconfiguration";
+        };
+        function toggleService(serviceName, displayName) {
+            const serviceContainer = document.getElementById(serviceName);
+            const toggleButton = serviceContainer.querySelector('.toggle-button');
+            const currentStatus = toggleButton.getAttribute('data-status');
+            const action = currentStatus === 'running' ? 'stop_service2' : 'start_service2';
+            window.location.reload();
+            fetch(`/${action}/${serviceName}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === (currentStatus === 'running' ? 'stopped' : 'running')) {
+                        const newStatus = currentStatus === 'running' ? 'stopped' : 'running';
+                        updateServiceStatus(displayName, newStatus);
+                        toggleButton.setAttribute('data-status', newStatus);
+                        toggleButton.className = `toggle-button ${newStatus}`;
+                        window.location.reload();
+                    } else {
+                        alert(data.error);
+                        window.location.reload();
+                    }
+                });
+            window.location.reload();
+        }
+
+        function updateServiceStatus(displayName, status) {
+            window.location.reload();
+            const serviceContainer = document.getElementById(displayName);
+            const statusDiv = serviceContainer.querySelector('.service-status');
+            // statusDiv.textContent = `${displayName} is ${status}`;
+            statusDiv.textContent = status;
+            statusDiv.className = `service-status ${status}`;
+            window.location.reload();
+        }
+
+        function deleteService(serviceName) {
+            if (confirm(`Are you sure you want to delete ${serviceName}?`)) {
+                fetch(`/delete_service/${serviceName}`, {
+                    method: 'POST'
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.message === "Integration deleted successfully.") {
+                            // Remove the service from the DOM
+                            const serviceContainer = document.getElementById(serviceName);
+                            serviceContainer.remove();
+                            alert("Service deleted successfully.");
+                        } else {
+                            alert(data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert("An error occurred while deleting the service.");
+                    });
+            }
+        }
+        function editService(serviceName) {
+            fetch(`/get_configuration/${serviceName}`)
+                .then(response => response.json())
+                .then(data => {
+                    // Populate the modal fields with fetched data
+                    document.getElementById('integration').value = data.integration;
+                    document.getElementById('ip_address').value = data.ip_address;
+                    document.getElementById('username').value = data.username;
+                    document.getElementById('password').value = data.password;
+                    document.getElementById('port').value = data.port;
+                    document.getElementById('apikey').value = data.apikey;
+                    // Set checkbox values
+                    document.getElementById('temperature_alarm').checked = data.temperature_alarm === 1;
+                    document.getElementById('disconnect_alarm').checked = data.disconnect_alarm === 1;
+                    // Populate IP address segments
+                    const ipSegments = data.ip_address.split('.');
+                    document.getElementById('ipSegment1').value = ipSegments[0] || '';
+                    document.getElementById('ipSegment2').value = ipSegments[1] || '';
+                    document.getElementById('ipSegment3').value = ipSegments[2] || '';
+                    document.getElementById('ipSegment4').value = ipSegments[3] || '';
+
+                    // Show the modal
+                    document.getElementById('networkModal').style.display = 'block';
+                })
+                .catch(error => {
+                    console.error('Error fetching configuration:', error);
+                    alert('An error occurred while retrieving the configuration data.');
+                });
+        }
+        document.getElementById("masterTab").onclick = function () {
+            window.location.href = "/";
+        };
+
+        document.getElementById("masterfirmware").onclick = function () {
+            window.location.href = "/masterfirmware";
+        };
+
+
+        function openTab(event, tabId) {
+            // Get all tab-content elements and hide them
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            // Get all tab elements and remove the active class
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            // Show the current tab and add the active class to the tab and its content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+
+        // ipaddress
+
+        const changeipSegments = document.querySelectorAll('.ip-input');
+        const changecombinedInput = document.getElementById('ip_address');
+
+        changeipSegments.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < changeipSegments.length - 1) {
+                        changeipSegments[index + 1].focus();
+                    }
+                }
+                changeupdateCombinedInput();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        changeipSegments[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        changeipSegments[index - 1].setSelectionRange(changeipSegments[index - 1].value.length, changeipSegments[index - 1].value.length);
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function changeupdateCombinedInput() {
+            const changeipSegmentsArray = Array.from(changeipSegments).map(segment => segment.value);
+            changecombinedInput.value = changeipSegmentsArray.join('.');
+        }
+        // ipaddress
+
+
+
+        //for change ipaddress js
+        // Get the modal
+        var modal = document.getElementById("networkModal");
+
+        // Get the button that opens the modal
+        var btn = document.getElementById("openModalBtn");
+
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+
+
+        // Function to clear input fields
+        function clearInputs() {
+            document.getElementById("ipSegment1").value = "";
+            document.getElementById("ipSegment2").value = "";
+            document.getElementById("ipSegment3").value = "";
+            document.getElementById("ipSegment4").value = "";
+            document.getElementById("ip_address").value = "";
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+            document.getElementById("port").value = "";
+            document.getElementById("apikey").value = "";
+        }
+
+        // When the user clicks the button, open the modal 
+        btn.onclick = function () {
+            modal.style.display = "block";
+            clearInputs();
+        }
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function (event) {
+            message = "";
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+        // Show alert if there is a message from the server
+        window.onload = function () {
+
+            var message = "{{ message }}";
+            if (message) {
+                alert(message);
+                message = "";
+            }
+            sessionStorage.setItem("messageDisplayed", "true");
+            message = "";
+        };
+        // Check sessionStorage and reset message if page is reloaded
+        if (sessionStorage.getItem("messageDisplayed")) {
+            sessionStorage.removeItem("messageDisplayed");
+        }
+        //for change ipaddress js
+
+        //number validation
+        document.addEventListener('DOMContentLoaded', function () {
+
+            //number
+            var numberInputs = document.querySelectorAll('.numberInput');
+            numberInputs.forEach(function (input) {
+                input.addEventListener('keypress', function (event) {
+                    var charCode = event.which ? event.which : event.keyCode;
+                    if (charCode < 48 || charCode > 57) {
+                        event.preventDefault();
+                    }
+                });
+            });
+            document.getElementById('ipForm').addEventListener('submit', function (event) {
+                var isValid = true;
+                numberInputs.forEach(function (input) {
+                    var errorMessage = input.nextElementSibling;
+                    if (input.value === '' || isNaN(input.value)) {
+                        event.preventDefault();
+                        errorMessage.style.display = 'inline';
+                        isValid = false;
+                    } else {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+            //number
+            //milestone integration
+            const integrationSelect = document.getElementById('integration');
+            const usernameField = document.getElementById('username');
+            const passwordField = document.getElementById('password');
+            const apikeyField = document.getElementById('apikey');
+
+            function updateFieldsBasedOnIntegration() {
+                const selectedIntegration = integrationSelect.value;
+
+                if (selectedIntegration === 'milestone.service') {
+                    // Disable fields and set value to "Not Applicable"
+                    usernameField.value = 'Not Applicable';
+                    passwordField.value = 'Not Applicable';
+                    apikeyField.value = 'Not Applicable';
+
+                    // usernameField.disabled = true;
+                    //passwordField.disabled = true;
+                    //apikeyField.disabled = true;
+
+                    // usernameField.classList.add('disabled-field');
+                    //passwordField.classList.add('disabled-field');
+                    //apikeyField.classList.add('disabled-field');
+
+
+                    usernameField.setAttribute('readonly', 'true');
+                    passwordField.setAttribute('readonly', 'true');
+                    apikeyField.setAttribute('readonly', 'true');
+                } else {
+                    // Enable fields and clear "Not Applicable" value
+                    usernameField.value = '';
+                    passwordField.value = '';
+                    apikeyField.value = '';
+
+                    //usernameField.disabled = false;
+                    //passwordField.disabled = false;
+                    //apikeyField.disabled = false;
+
+                    //usernameField.classList.remove('disabled-field');
+                    //passwordField.classList.remove('disabled-field');
+                    //apikeyField.classList.remove('disabled-field');
+
+                    usernameField.removeAttribute('readonly');
+                    passwordField.removeAttribute('readonly');
+                    apikeyField.removeAttribute('readonly');
+                }
+            }
+
+            // Add change event listener to integration dropdown
+            integrationSelect.addEventListener('change', updateFieldsBasedOnIntegration);
+
+            // Initialize the fields on page load
+            updateFieldsBasedOnIntegration();
+            //milestone integration
+        });
+        //Number validation
+
+        //password viewer
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+            } else {
+                passwordInput.type = "password";
+            }
+        }
+        //password viewer
+        //Milestone Integration
+
+        //Milestone Integration
+
+
+    </script>
+
+
+
+</body>
+
+</html>

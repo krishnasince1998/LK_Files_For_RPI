@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .wide-select {
+            width: 70px;
+            /* You can set the desired width */
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+
+
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .column {
+            width: 48%;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            text-align: right;
+            margin: 10px;
+            width: 200px;
+            /* Increased width */
+            margin-right: 10px;
+        }
+
+        .form-group input {
+            flex: 1;
+            margin: 5px;
+            margin-right: 0px;
+            margin-left: 8px;
+            padding: 4px;
+            /*  width: 150px; */
+            width: 45%;
+            /* Reduced width */
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+            box-sizing: border-box;
+        }
+
+        .tagline {
+            border: 1px solid black;
+            background-color: lightgray;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .groupbox-content {
+            padding: 10px;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+        input[type="submit"] {
+            width: 50%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* temp for firmware tab */
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group input[type="button"] {
+            /* width: 100%; */
+            width: 45%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="button"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .output {
+            margin-top: 20px;
+            border: 1px solid black;
+            padding: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+
+        .sensor-range-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .sensor-range-container label,
+        .sensor-range-container input {
+            margin-right: 10px;
+        }
+
+        .sensor-range-container input {
+            width: 100px;
+        }
+
+        /* temp for firmware tab */
+        /* static/styles.css  for flash message*/
+        .flash-messages {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .flash-message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .flash-message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .flash-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* static/styles.css  for flash message*/
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .tooltip2 {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip2 .tooltiptext {
+            visibility: hidden;
+            width: 500px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip2:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+
+        /*ipaddress  */
+
+        .ip-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ccc;
+            padding: 4px;
+            margin-right: 0px;
+            font-size: 14px;
+            width: 165px;
+            height: 22px;
+            max-width: 165px;
+            min-width: 165px;
+
+        }
+
+        .ip-input {
+
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .vms-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .changeip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .netmaskip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .gatewayip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .dot {
+            font-size: 24px;
+        }
+
+        /*ipaddress  */
+        .texwidth {
+            max-width: 175px;
+        }
+
+        .texwidthadv {
+            max-width: 80px;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        /* The Modal (background) */
+        .modal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Stay in place */
+            z-index: 1;
+            /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* Full width */
+            height: 100%;
+            /* Full height */
+            overflow: auto;
+            /* Enable scroll if needed */
+            background-color: rgb(0, 0, 0);
+            /* Fallback color */
+            background-color: rgba(0, 0, 0, 0.4);
+            /* Black w/ opacity */
+        }
+
+        /* Modal Content/Box */
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 100%;
+            /* Could be more or less, depending on screen size */
+            max-width: 500px;
+        }
+
+        /* The Close Button */
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body onload="showAlert('{{ message }}')">
+
+    <div class="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+
+                <li class="local-config"><a href="/">Local Configuration </a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+
+            </ul>
+        </div>
+        <div class="right">
+            <div class="tab-container">
+                <div id="masterTab" class="tab" onclick="openTab(event, 'tab1')">Liminal Kore Configuration</div>
+                <div id="masterfirmware" class="tab" onclick="openTab(event, 'tab2')">Software</div>
+                <div class="tab active" onclick="openTab(event, 'tab3')">Change Liminal Kore IP
+                    Address</div>
+            </div>
+            <div id="tab1" class="tab-content">
+                <h1>Tab 1 Content</h1>
+                <p>This is the content of Tab 1.</p>
+            </div>
+            <div id="tab3" class="tab-content active">
+                <button id="openModalBtn"
+                    style="background-color: lightgrey; border: 2px solid black; color: black; font-weight: bold; padding: 10px; margin-top: 20px; border-radius: 4px; ">Want
+                    To Change IP Address?</button>
+                <div id="networkModal" class="modal">
+                    <!-- Modal content -->
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2 style="text-align: center;">Configure Limial Kore Network Settings</h2>
+
+                        <form id="ipForm" action="/changemasteripaddress" method="POST">
+                            <div>
+                                <label for="vms_address" style=" margin-left: 105px; white-space: nowrap;">New
+                                    IP Address:
+                                    <span class="tooltip2">i
+                                        <span class="tooltiptext">Enter the new IP address for the Liminal Kore
+                                            (e.g., 192.168.5.101)
+                                        </span>
+                                    </span>
+                                </label>
+                                <div class="ip-container texwidth"
+                                    style="margin-left: 10px; text-align: right; margin-bottom: 10px;">
+                                    <input type="text" class="changeip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="changeip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="changeip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="changeip-input" maxlength="3" pattern="\d{1,3}" required>
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-group" style="display: none;">
+                                <input type="text" id="changeip_address" name="changeip_address" readonly>
+                            </div>
+                            <div>
+                                <label for="vms_address" style=" margin-left: 105px; white-space: nowrap;">
+                                    Netmask:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">Enter the subnet mask (e.g., 255.255.255.0)
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <div class="ip-container texwidth"
+                                    style="margin-left: 55px; text-align: right; margin-bottom: 10px;">
+                                    <input type="text" class="netmaskip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="netmaskip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="netmaskip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="netmaskip-input" maxlength="3" pattern="\d{1,3}" required>
+                                </div>
+
+                            </div>
+                            <div class="form-group" style="display: none;">
+                                <input type="text" id="netmaskip_address" name="netmaskip_address" readonly>
+                            </div>
+
+                            <div>
+                                <label for="gateway" style=" margin-left: 105px; white-space: nowrap;">Gateway:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">Enter the gateway address (e.g., 192.168.1.1)
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <div class="ip-container texwidth"
+                                    style="margin-left: 55px; text-align: right; margin-bottom: 10px;">
+                                    <input type="text" class="gatewayip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="gatewayip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="gatewayip-input" maxlength="3" pattern="\d{1,3}" required>
+                                    <span class="dot">.</span>
+                                    <input type="text" class="gatewayip-input" maxlength="3" pattern="\d{1,3}" required>
+                                </div>
+                            </div>
+                            <div class="form-group" style="display: none;">
+                                <input type="text" id="gatewayip_address" name="gatewayip_address" readonly>
+                            </div>
+                            <div>
+                                <input type="file" id="fileInput" name="file" accept=".txt" style="display:none;"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="submit" value="Change Field Controller IP Address"
+                                    onclick="event.preventDefault(); saveFileAndSubmitForm();" style="display: none;">
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript function to populate form fields for editing -->
+    <script>
+        document.getElementById("masterTab").onclick = function () {
+            window.location.href = "/";
+        };
+
+        document.getElementById("masterfirmware").onclick = function () {
+            window.location.href = "/masterfirmware";
+        };
+
+        function showAlert(message) {
+            if (message) {
+                alert(message);
+            }
+        }
+        function openTab(event, tabId) {
+            // Get all tab-content elements and hide them
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            // Get all tab elements and remove the active class
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            // Show the current tab and add the active class to the tab and its content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+
+        //change ipaddress
+
+        const changeipSegments = document.querySelectorAll('.changeip-input');
+        const changecombinedInput = document.getElementById('changeip_address');
+
+        changeipSegments.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < changeipSegments.length - 1) {
+                        changeipSegments[index + 1].focus();
+                    }
+                }
+                changeupdateCombinedInput();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        changeipSegments[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        changeipSegments[index - 1].setSelectionRange(changeipSegments[index - 1].value.length, changeipSegments[index - 1].value.length);
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function changeupdateCombinedInput() {
+            const changeipSegmentsArray = Array.from(changeipSegments).map(segment => segment.value);
+            changecombinedInput.value = changeipSegmentsArray.join('.');
+        }
+        //change ipaddress
+
+        //netmask ipaddress
+        const netmaskipSegments = document.querySelectorAll('.netmaskip-input');
+        const netmaskcombinedInput = document.getElementById('netmaskip_address');
+
+        netmaskipSegments.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < netmaskipSegments.length - 1) {
+                        netmaskipSegments[index + 1].focus();
+                    }
+                }
+                netmaskupdateCombinedInput();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        netmaskipSegments[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        netmaskipSegments[index - 1].setSelectionRange(netmaskipSegments[index - 1].value.length, netmaskipSegments[index - 1].value.length);
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function netmaskupdateCombinedInput() {
+            const netmaskipSegmentsArray = Array.from(netmaskipSegments).map(segment => segment.value);
+            netmaskcombinedInput.value = netmaskipSegmentsArray.join('.');
+        }
+        //netmask ipaddress
+
+        //gateway ipaddress
+        const gatewayipSegments = document.querySelectorAll('.gatewayip-input');
+        const gatewaycombinedInput = document.getElementById('gatewayip_address');
+
+        gatewayipSegments.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < gatewayipSegments.length - 1) {
+                        gatewayipSegments[index + 1].focus();
+                    }
+                }
+                gatewayupdateCombinedInput();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        gatewayipSegments[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        gatewayipSegments[index - 1].setSelectionRange(gatewayipSegments[index - 1].value.length, gatewayipSegments[index - 1].value.length);
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function gatewayupdateCombinedInput() {
+            const gatewayipSegmentsArray = Array.from(gatewayipSegments).map(segment => segment.value);
+            gatewaycombinedInput.value = gatewayipSegmentsArray.join('.');
+        }
+        //gateway ipaddress
+
+
+
+
+        //for change ipaddress js
+        // Get the modal
+        var modal = document.getElementById("networkModal");
+
+        // Get the button that opens the modal
+        var btn = document.getElementById("openModalBtn");
+
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+
+        // When the user clicks the button, open the modal 
+        btn.onclick = function () {
+            modal.style.display = "block";
+        }
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+        //for change ipaddress js
+        //save textfile info
+        function saveFileAndSubmitForm() {
+            const networkAddress = document.getElementById('changeip_address').value;
+            const netmask = document.getElementById('netmaskip_address').value;
+            const gateway = document.getElementById('gatewayip_address').value;
+
+            // Validate all fields are filled and correctly formatted
+            if (!isValidIPAddress(networkAddress) || !isValidIPAddress(netmask) || !isValidIPAddress(gateway)) {
+                alert('Please ensure all fields (IP Address, Netmask, and Gateway) are correctly filled.');
+                return;
+            }
+
+            // Update the hidden fields with the collected values
+            document.getElementById('changeip_address').value = networkAddress;
+            document.getElementById('netmaskip_address').value = netmask;
+            document.getElementById('gatewayip_address').value = gateway;
+
+            const data = `Network Address: ${networkAddress}\nNetmask: ${netmask}\nGateway: ${gateway}`;
+
+            const blob = new Blob([data], { type: 'text/plain' });
+
+            // Create a link element
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'network_config.txt';
+
+            // Append the link to the body
+            document.body.appendChild(a);
+
+            // Programmatically click the link to trigger the download
+            a.click();
+
+            // Clean up and remove the link
+            document.body.removeChild(a);
+
+            // Show alert message about the reboot
+            alert('System is rebooting. Please wait and login into the new IP address manually.');
+
+            // Submit the form programmatically after the file is saved
+            document.getElementById('ipForm').submit();
+        }
+        //save textfile info
+        //
+        // Helper function to validate an IP address
+        function isValidIPAddress(ip) {
+            const segments = ip.split('.');
+            if (segments.length !== 4) return false;
+            return segments.every(segment => {
+                const num = Number(segment);
+                return num >= 0 && num <= 255 && segment !== '' && segment === String(num);
+            });
+        }
+        //Helper function to validate an IP address
+        // Automatically hide/show the button based on input validity
+        function toggleSubmitButtonVisibility() {
+            const networkAddress = document.getElementById('changeip_address').value;
+            const netmask = document.getElementById('netmaskip_address').value;
+            const gateway = document.getElementById('gatewayip_address').value;
+
+            const submitButton = document.querySelector('input[type="submit"]');
+            if (isValidIPAddress(networkAddress) && isValidIPAddress(netmask) && isValidIPAddress(gateway)) {
+                submitButton.style.display = 'block'; // Show the button
+            } else {
+                submitButton.style.display = 'none'; // Hide the button
+            }
+        }
+        // Automatically hide/show the button based on input validity
+        // Initial button state
+        toggleSubmitButtonVisibility();
+        // Initial button state
+        // Add event listeners to validate input fields dynamically
+        document.querySelectorAll('.changeip-input, .netmaskip-input, .gatewayip-input').forEach(input => {
+            input.addEventListener('input', toggleSubmitButtonVisibility);
+        });
+        // Add event listeners to validate input fields dynamically
+    </script>
+
+
+
+</body>
+
+</html>

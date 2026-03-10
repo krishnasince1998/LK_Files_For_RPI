@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K System Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            text-align: center;
+            border: 2px solid #333;
+            padding: 40px;
+            background-color: white;
+            border-radius: 12px;
+            width: 350px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 1.7em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 1px solid #ccc;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+
+        button {
+            background-color: #000;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Welcome to Liminal-K System Configuration</h1>
+        <hr>
+        <p>Select Method For Configuration?</p>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <button class="btn" style="width: 50px;" onclick="window.history.back()">↩</button>
+            <form action="{{ url_for('systemmode') }}" method="get">
+                <button class="btn">Express</button>
+            </form>
+            <button class="btn" style="width: 100px;" onclick="openLink()">Advanced</button>
+        </div>
+    </div>
+    <script>
+
+        function openLink() {
+            window.open("http://192.168.5.120:54321", "_blank");
+        }
+    </script>
+</body>
+
+</html>

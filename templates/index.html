@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .selectclass {
+            margin: 8px;
+            background-color: white;
+        }
+
+        .wide-select {
+            width: 175px;
+            /* You can set the desired width */
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+
+
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .column {
+            width: 48%;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /*.form-group label {
+            text-align: right;
+            margin: 10px;
+            width: 200px;
+            margin-right: 10px;
+        }*/
+        /* .form-group label {
+            text-align: right;
+            margin: 10px;
+            width: 250px;
+            margin-right: 10px;
+        } */
+
+        .form-group label {
+            text-align: right;
+            margin: 10px;
+            width: 250px;
+            margin-right: 10px;
+
+        }
+
+        .form-group input {
+            flex: 1;
+            margin: 5px;
+            margin-right: 0px;
+            margin-left: 8px;
+            padding: 4px;
+            /*  width: 150px; */
+            width: 45%;
+            /* Reduced width */
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+            box-sizing: border-box;
+        }
+
+        .tagline {
+            border: 1px solid black;
+            background-color: lightgray;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .groupbox-content {
+            padding: 10px;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+        input[type="submit"] {
+            width: 50%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* temp for firmware tab */
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group input[type="button"] {
+            /* width: 100%; */
+            width: 45%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="button"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .output {
+            margin-top: 20px;
+            border: 1px solid black;
+            padding: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+
+        .sensor-range-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .sensor-range-container label,
+        .sensor-range-container input {
+            margin-right: 10px;
+        }
+
+        .sensor-range-container input {
+            width: 100px;
+        }
+
+        /* temp for firmware tab */
+        /* static/styles.css  for flash message*/
+        .flash-messages {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .flash-message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .flash-message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .flash-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* static/styles.css  for flash message*/
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+
+        /*tooltip */
+        /*tooltip2 */
+        .tooltip2 {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip2 .tooltiptext2 {
+            visibility: hidden;
+            width: 450px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip2:hover .tooltiptext2 {
+            visibility: visible;
+            opacity: 1;
+        }
+
+
+        /*tooltip2 */
+
+        /*ipaddress  */
+        .ip-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ccc;
+            padding: 4px;
+            margin-right: 0px;
+            font-size: 14px;
+            width: 165px;
+            height: 22px;
+            max-width: 165px;
+            min-width: 165px;
+
+        }
+
+        .ip-input {
+            background-color: lightgray;
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .vms-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .changeip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .netmaskip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .gatewayip-input {
+            width: 25px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: inherit;
+        }
+
+        .dot {
+            font-size: 24px;
+        }
+
+        /*ipaddress  */
+        .texwidth {
+            max-width: 175px;
+        }
+
+        .texwidthadv {
+            max-width: 160px;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        .label-text {
+            display: inline-block;
+            line-height: 1.2;
+            /* Adjust line spacing if needed */
+            margin-bottom: 5px;
+            /* Add spacing below the label */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+
+                <li class="local-config"><a href="/">Local Configuration</a></li>
+                <li><a href="/master" id="channelConfigLink">Channel Configuration</a></li>
+                <li><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+
+            </ul>
+        </div>
+        <div class="right">
+            <div class="tab-container">
+                <div class="tab active" onclick="openTab(event, 'tab1')">Liminal Kore Configuration</div>
+                <div id="masterfirmwareTab" class="tab" onclick="openTab(event, 'tab2')">Software</div>
+                <div id="changemasteripaddressTab" class="tab" onclick="openTab(event, 'tab3')">Change Liminal Kore
+                    IP
+                    Address</div>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <form id="configForm" action="/add_config" method="post" autocomplete="off">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+                    <div class="form-container">
+                        <div class="column">
+                            <div class="groupbox">
+                                <div class="groupbox-header">
+                                    <span>Basic</span>
+                                </div>
+                                {% for config in configs %}
+                                <div class="form-group" style="display:none;">
+                                    <label for="serial_id">Serial ID*:</label>
+                                    <input class="inputclass" type="number" value="{{ config.serial_id }}"
+                                        id="serial_id" name="serial_id" required>
+                                </div>
+                                <div class="form-group" style="margin-top: 10px;">
+                                    <label for="id">Liminal Kore ID*:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">ID assigned by the user to this Liminal Kore.
+                                                This is different from IP Address. Expected values 1 to 99</span>
+                                        </span>
+                                    </label>
+
+                                    <input class="inputclass texwidth numberInput" type="number" id="id" name="id"
+                                        pattern="[1-99][0-99]" min="1" maxlength="2" max="99" value="{{ config.id }}">
+                                </div>
+
+                                <div>
+                                    <label for="ip_address"
+                                        style="margin-left: 160px; text-align: center; white-space: nowrap;">IP
+                                        Address*:
+                                        <span class="tooltip2">i
+                                            <span class="tooltiptext2">Shows the Static network address assigned to this
+                                                Liminal Kore
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <div class="ip-container texwidth"
+                                        style="background-color: lightgray; border: 1px black solid; margin-left: 20px; text-align: right; margin-bottom: 10px;">
+
+                                        <input type="text" id="ipSegment1" class="ip-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ config.ip_address.split('.')[0] }}" readonly
+                                            required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment2" class="ip-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ config.ip_address.split('.')[1] }}" readonly
+                                            required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment3" class="ip-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ config.ip_address.split('.')[2] }}" readonly
+                                            required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="ipSegment4" class="ip-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ config.ip_address.split('.')[3] }}" readonly
+                                            required>
+
+                                    </div>
+
+                                </div>
+                                <div style="margin-top: 8px; margin-bottom: 8px;">
+                                    <label for="vms_address" style=" margin-left: 155px; white-space: nowrap;">VMS
+                                        Address:
+                                        <span class="tooltip2">i
+                                            <span class="tooltiptext2">IP Address of VMS connecting to this Liminal Kore
+                                                for data
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <div class="ip-container texwidth"
+                                        style="border: 1px black solid; margin-left: 10px; text-align: right; margin-bottom: 10px;">
+
+                                        <input type="text" id="vmsSegment1" class="vms-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ config.vms_address.split('.')[0] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="vmsSegment2" class="vms-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ config.vms_address.split('.')[1] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="vmsSegment3" class="vms-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ config.vms_address.split('.')[2] }}" required>
+                                        <span class="dot">.</span>
+                                        <input type="text" id="vmsSegment4" class="vms-input" maxlength="3"
+                                            pattern="\d{1,3}" value="{{ config.vms_address.split('.')[3] }}" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="byteoption">Byte Length*:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Byte option for data length standard for 15 bytes
+                                                & extended for
+                                                45 bytes</span>
+                                        </span>
+                                    </label>
+                                    <select class="selectclass wide-select" id="byteoption" name="byteoption" required>
+                                        <option value="1" {% if '1' in byteoption_options %}selected{% endif %}>Standard
+                                        </option>
+                                        <option value="2" {% if '2' in byteoption_options %}selected{% endif %}>Extended
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group" style="display: none;">
+                                    <label for="mac_id" style="white-space: nowrap;">MAC ID:
+                                        <span class="tooltip2">i
+                                            <span class="tooltiptext2">Shows the Mac Address of this Liminal Kore
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <input class="texwidth" type="text" id="mac_id" name="mac_id"
+                                        value="{{ config.mac_id }}" style="background-color: lightgray;" readonly>
+                                </div>
+                                <div class="form-group" style="display: none;">
+                                    <label for="ip_address" style="  white-space: nowrap;">IP Address*:</label>
+                                    <input class="inputclass" type="text" id="ip_address" name="ip_address"
+                                        value="{{ config.ip_address.split('.')[0] +'.'+  config.ip_address.split('.')[1] +'.'+config.ip_address.split('.')[2]+'.'+config.ip_address.split('.')[3] }}">
+                                </div>
+                                <div class="form-group" style="display: none;">
+                                    <label for="vms_address" style="white-space: nowrap;">VMS Address:</label>
+                                    <input class="inputclass" type="text" id="vms_address" name="vms_address"
+                                        value="{{ config.vms_address.split('.')[0] +'.'+  config.vms_address.split('.')[1] +'.'+config.vms_address.split('.')[2]+'.'+config.vms_address.split('.')[3] }}">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lat">Latitude:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Latitude of Liminal Kore at placed</span>
+                                        </span>
+                                    </label>
+                                    <input type="text" class="texwidth selectclass" id="lat" name="lat"
+                                        pattern="^(\+|-)?(?:90(?:(?:\.0{1,16})?)|(?:[0-9]|[1-8][0-9])(?:(?:\.[0-9]{1,16})?))$"
+                                        value="{{config.lat}}">
+                                    <div class="error-message" id="latitude-error">Please enter a valid latitude
+                                        value
+                                        (-90
+                                        to 90).</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="long">Longitude:
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Longitude of Liminal Kore at placed</span>
+                                        </span>
+                                    </label>
+                                    <input type="text" class="texwidth selectclass" id="long" name="long"
+                                        pattern="^(\+|-)?(?:180(?:(?:\.0{1,16})?)|(?:[0-9]|[1-9][0-9]|1[0-7][0-9])(?:(?:\.[0-9]{1,16})?))$"
+                                        value="{{config.long}}">
+                                    <div class="error-message" id="longitude-error">Please enter a valid longitude
+                                        value
+                                        (-180 to 180).</div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="column">
+                            <div class="groupbox">
+                                <div class="groupbox-header" onclick="toggleAdvancedSection()">
+                                    <span>Advanced</span>
+                                    <span id="toggle-icon">[+]</span>
+                                </div>
+                                <div id="advanced-section" class="groupbox-content">
+                                    <div class="form-group">
+                                        <label for="master_down">Liminal Kore Down
+                                            Count(Num):
+                                            <span class="tooltip label-text">i
+                                                <span class="tooltiptext">Communication cycle count after which this
+                                                    Liminal Kore declares opposite field controllers to be non
+                                                    functional
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input class="inputclass texwidthadv numberInput" type="number" id="master_down"
+                                            name="master_down" min="1" max="10" value="{{ config.master_down }}"
+                                            required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="out_of_sync">Out Of Sync Count(Num):
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Communication cycle count after which this
+                                                    Liminal Kore declares opposite Liminal Kore to be out of
+                                                    sync. After exceeding this count, the Liminal Kore resyncs the
+                                                    communication
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input class="inputclass texwidthadv numberInput " type="number"
+                                            id="out_of_sync" name="out_of_sync" min="1" max="10"
+                                            value="{{ config.out_of_sync }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="listener_timeout">Listener Timeout(Sec):
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Listener timeout for the alternative Liminal
+                                                    Kore to wait, default 2 seconds
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input class="inputclass texwidthadv" type="number" id="listener_timeout"
+                                            name="listener_timeout" min="0" max="10" step="0.1"
+                                            value="{{config.listener_timeout}}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="alarm_duration">Alarm Duration(Sec)
+                                            :
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Duration of alarm, default: 30
+                                                    seconds.
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input class="inputclass texwidthadv numberInput" type="number"
+                                            id="alarm_duration" name="alarm_duration" min="0" max="30"
+                                            value="{{ config.alarm_duration }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="log_backup_days">Log Backup(Days):
+                                            <span class="tooltip">i
+                                                <span class="tooltiptext">Number of days to save logs, default: 15 days
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <input class="inputclass texwidthadv numberInput" type="number"
+                                            id="log_backup_days" name="log_backup_days" min="1" max="30"
+                                            value="{{ config.log_backup_days }}" required>
+                                    </div>
+
+
+
+                                    <div class="groupbox">
+                                        <div class="groupbox-header" onclick="toggleNetworkSection()">
+                                            <span>Network</span>
+                                            <span id="network-toggle-icon">[+]</span>
+                                        </div>
+                                        <div id="network-section" class="groupbox-content" style="display: none;">
+                                            <div class="form-group">
+                                                <label title="Enter the TCP port address, e.g., /dev/ttyAMA3"
+                                                    for="tcp_port_1">TCP Port 1:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Port number to host Liminal Kore
+                                                            channel 1’s server, default 12345
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <input class="inputclass texwidthadv numberInput" type="number"
+                                                    id="tcp_port_1" name="tcp_port_1" value="{{ config.tcp_port_1 }}"
+                                                    required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="tcp_port_2">TCP Port 2:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Port number to host Liminal Kore
+                                                            channel 2’s server, default 12346
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <input class="inputclass texwidthadv numberInput" type="number"
+                                                    id="tcp_port_2" name="tcp_port_2" value="{{ config.tcp_port_2 }}"
+                                                    required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="http_port">HTTP Port:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Port number for Liminal Kore APIs,
+                                                            default 80
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <input class="inputclass texwidthadv numberInput" type="number"
+                                                    id="http_port" name="http_port" value="{{ config.http_port }}"
+                                                    required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="https_port">HTTPs Port:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Port number for Liminal Kore
+                                                            Secured APIs, default 8080
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <input class="inputclass texwidthadv numberInput" type="number"
+                                                    id="https_port" name="https_port" value="{{ config.https_port }}"
+                                                    required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="mqtt_port">MQTT Port:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">MQTT broker host port number, default
+                                                            1883
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <input class="inputclass texwidthadv numberInput" type="number"
+                                                    id="mqtt_port" name="mqtt_port" value="{{ config.mqtt_port }}"
+                                                    required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="configurator_port">Configurator Port:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">Port number for Configurator UI,
+                                                            default 54321
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <input class="inputclass texwidthadv numberInput" type="number"
+                                                    id="configurator_port" name="configurator_port"
+                                                    value="{{ config.configurator_port }}" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="mqtt_ws_port">MQTT WS Port:
+                                                    <span class="tooltip">i
+                                                        <span class="tooltiptext">MQTT web socket for web communication,
+                                                            default 1884
+                                                        </span>
+                                                    </span>
+                                                </label>
+                                                <input class="inputclass texwidthadv numberInput" type="number"
+                                                    id="mqtt_ws_port" name="mqtt_ws_port"
+                                                    value="{{ config.mqtt_ws_port }}" required>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="form-group">
+                                <label style="visibility: hidden;" for="n">n</label>
+                                <label style="visibility: hidden;" for="n">n</label>
+                                <button
+                                    style="background-color: lightgrey; border: 2px solid black; color: black; font-weight: bold; padding: 10px; margin-top: 20px; border-radius: 4px; "
+                                    onclick="confirmAndSetDefaultValues()">Reset</button>
+                                <input style="width: 50px;" type="submit" id="submitBtn" value="Save">
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div id="tab2" class="tab-content">
+                <h2>Tab 2 Content</h2>
+                <p>This is the content of Tab 2.</p>
+            </div>
+            <div id="tab3" class="tab-content">
+                <h2>Tab 3 Content</h2>
+                <p>This is the content of Tab 3.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript function to populate form fields for editing -->
+    <script>
+        document.getElementById("masterfirmwareTab").onclick = function () {
+            window.location.href = "/masterfirmware";
+        };
+        document.getElementById("changemasteripaddressTab").onclick = function () {
+            window.location.href = "/changemasteripaddress";
+        };
+
+        //default value
+
+        function confirmAndSetDefaultValues() {
+            if (confirm("Do you want to update configuration?")) {
+                setDefaultValues();
+            }
+        }
+        function setDefaultValues() {
+            document.getElementById("alarm_duration").value = 30;
+            document.getElementById("log_backup_days").value = 15;
+            document.getElementById("listener_timeout").value = 2.0;
+            document.getElementById("out_of_sync").value = 5;
+            document.getElementById("master_down").value = 10;
+            document.getElementById("tcp_port_1").value = 12345;
+            document.getElementById("tcp_port_2").value = 12346;
+            document.getElementById("http_port").value = 80;
+            document.getElementById("https_port").value = 8080;
+            document.getElementById("mqtt_port").value = 1883;
+            document.getElementById("configurator_port").value = 54321;
+            document.getElementById("mqtt_ws_port").value = 1884;
+        }
+        //default value
+        function openTab(event, tabId) {
+            // Get all tab-content elements and hide them
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            // Get all tab elements and remove the active class
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            // Show the current tab and add the active class to the tab and its content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function toggleAdvancedSection() {
+            var section = document.getElementById('advanced-section');
+            var icon = document.getElementById('toggle-icon');
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                icon.textContent = '[-]';
+            } else {
+                section.style.display = 'none';
+                icon.textContent = '[+]';
+            }
+        }
+        function toggleNetworkSection() {
+            var section = document.getElementById('network-section');
+            var icon = document.getElementById('network-toggle-icon');
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                icon.textContent = '[-]';
+            } else {
+                section.style.display = 'none';
+                icon.textContent = '[+]';
+            }
+        }
+
+
+        // Initially hide the advanced section
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('advanced-section').style.display = 'none';
+        });
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            //latlong
+            const latitudeInput = document.getElementById('lat');
+            const longitudeInput = document.getElementById('long');
+            const latitudeError = document.getElementById('latitude-error');
+            const longitudeError = document.getElementById('longitude-error');
+
+            function validateInput(event) {
+                const validCharacters = /[0-9.\-+]/;
+                const inputField = event.target;
+
+                if (!validCharacters.test(event.key)) {
+                    event.preventDefault();
+                } else if (event.key === '.' && inputField.value.includes('.')) {
+                    event.preventDefault();
+                }
+            }
+
+            latitudeInput.addEventListener('keypress', validateInput);
+            longitudeInput.addEventListener('keypress', validateInput);
+
+            latitudeInput.addEventListener('input', function () {
+                if (latitudeInput.validity.patternMismatch) {
+                    latitudeError.style.display = 'block';
+                } else {
+                    latitudeError.style.display = 'none';
+                }
+            });
+
+            longitudeInput.addEventListener('input', function () {
+                if (longitudeInput.validity.patternMismatch) {
+                    longitudeError.style.display = 'block';
+                } else {
+                    longitudeError.style.display = 'none';
+                }
+            });
+            //latlong
+
+            //add button and update button use same form
+            // Get the form and buttons
+            const form = document.getElementById('configForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const updateBtn = document.getElementById('updateBtn');
+
+            // Add click event listeners to the buttons
+            submitBtn.addEventListener('click', function () {
+                // Change the form action to /add_config
+                form.action = '/add_config';
+            });
+
+            //flash messages
+            // Select all flash messages
+            const flashMessages = document.querySelectorAll('.flash-message');
+
+            // Set a timeout to remove flash messages after 5 seconds
+            setTimeout(() => {
+                flashMessages.forEach((message, index) => {
+                    message.remove();
+                    // Reload the page after the last message is removed
+                    if (index === flashMessages.length - 1) {
+                        window.location.reload();
+                    }
+                });
+            }, 2000);
+            //flash messages
+            //number
+            var numberInputs = document.querySelectorAll('.numberInput');
+            numberInputs.forEach(function (input) {
+                input.addEventListener('keypress', function (event) {
+                    var charCode = event.which ? event.which : event.keyCode;
+                    if (charCode < 48 || charCode > 57) {
+                        event.preventDefault();
+                    }
+                });
+            });
+            document.getElementById('configForm').addEventListener('submit', function (event) {
+                var isValid = true;
+                numberInputs.forEach(function (input) {
+                    var errorMessage = input.nextElementSibling;
+                    if (input.value === '' || isNaN(input.value)) {
+                        event.preventDefault();
+                        errorMessage.style.display = 'inline';
+                        isValid = false;
+                    } else {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+            //number
+
+        });
+        function updateConfig(cid) {
+            const id = cid;//document.getElementById(`channel_id`).value;
+            const ip_address = document.getElementById(`ip_address`).value;
+            const mac_id = document.getElementById(`mac_id`).value;
+            const vms_address = document.getElementById('vms_address').value;
+            const continuous_alarm_count = document.getElementById('continuous_alarm_count').value;
+            const continuous_disconnect_count = document.getElementById('continuous_disconnect_count').value;
+            const listener_timeout = document.getElementById('listener_timeout').value;
+
+            //check if any value is missing
+            if (!id || !ip_address || !mac_id || !vms_address || !continuous_alarm_count || !continuous_disconnect_count || !listener_timeout) {
+                alert("Error: All fields are required for update configuration.");
+                return;
+            }
+
+            // Make AJAX request to update the config
+            fetch('/update_config', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    id,
+                    ip_address,
+                    mac_id,
+                    vms_address,
+                    continuous_alarm_count,
+                    continuous_disconnect_count,
+                    listener_timeout
+                })
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to update configuration');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Handle success
+                    console.log(data);
+                    // Redirect to index.html on success
+                    window.location.href = 'index.html';
+                })
+                .catch(error => {
+                    // Handle error
+                    console.error('Error:', error);
+                });
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+        //ipaddress
+        const ipSegments = document.querySelectorAll('.ip-input');
+        const combinedInput = document.getElementById('ip_address');
+
+        ipSegments.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < ipSegments.length - 1) {
+                        ipSegments[index + 1].focus();
+                    }
+                }
+                updateCombinedInput();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        ipSegments[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        ipSegments[index - 1].setSelectionRange(ipSegments[index - 1].value.length, ipSegments[index - 1].value.length);
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function updateCombinedInput() {
+            const ipSegmentsArray = Array.from(ipSegments).map(segment => segment.value);
+            combinedInput.value = ipSegmentsArray.join('.');
+        }
+        //ipaddress
+        //vmsaddress
+        const vmsSegments = document.querySelectorAll('.vms-input');
+        const vmscombinedInput = document.getElementById('vms_address');
+
+        vmsSegments.forEach(function (segment, index) {
+            segment.addEventListener('input', function () {
+                // Prevent input values greater than 255
+                let value = parseInt(this.value, 10);
+                if (isNaN(value) || value > 255) {
+                    this.value = this.value.slice(0, -1);
+                }
+
+                if (this.value.length >= this.maxLength) {
+                    if (index < vmsSegments.length - 1) {
+                        vmsSegments[index + 1].focus();
+                    }
+                }
+                vmsupdateCombinedInput();
+            });
+
+            segment.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value.length === 0) {
+                    if (index > 0) {
+                        vmsSegments[index - 1].focus();
+                        // Move cursor to the end of the text in the previous segment
+                        vmsSegments[index - 1].setSelectionRange(vmsSegments[index - 1].value.length, vmsSegments[index - 1].value.length);
+                    }
+                }
+            });
+
+            segment.addEventListener('keypress', function (e) {
+                if (!/\d/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        function vmsupdateCombinedInput() {
+            const vmsSegmentsArray = Array.from(vmsSegments).map(segment => segment.value);
+            vmscombinedInput.value = vmsSegmentsArray.join('.');
+        }
+        //vmsaddress
+
+
+        //Clear ipaddres textbox
+        function clearTextbox() {
+            // Get the textbox element by its ID and set its value to an empty string
+            document.getElementById('ipSegment1').value = '';
+            document.getElementById('ipSegment2').value = '';
+            document.getElementById('ipSegment3').value = '';
+            document.getElementById('ipSegment4').value = '';
+            document.getElementById('ip_address').value = '';
+        }
+        function clearTextbox2() {
+            // Get the textbox element by its ID and set its value to an empty string
+            document.getElementById('vmsSegment1').value = '';
+            document.getElementById('vmsSegment2').value = '';
+            document.getElementById('vmsSegment3').value = '';
+            document.getElementById('vmsSegment4').value = '';
+            document.getElementById('vms_address').value = '';
+        }
+
+        //float value alllow for listener timeout
+        document.getElementById('listener_timeout').addEventListener('blur', function () {
+            const input = this;
+            const value = parseFloat(input.value); // Parse as float
+
+            if (value < 1 || value > 10 || isNaN(value)) {
+                alert('Value must be between 1 and 10 seconds, including decimals.');
+                input.value = 1; // Default to minimum value
+            }
+        });
+        //float value alllow for listener timeout
+    </script>
+
+</body>
+
+</html>

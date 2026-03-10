@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        #container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .rightDiv {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            width: 95%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 10px;
+            border: 0px transparent;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            overflow-x: auto;
+            /* Horizontal scroll if needed */
+        }
+
+        table {
+            width: 100%;
+            background-color: whitesmoke;
+            border-collapse: collapse;
+            border: 2px solid black;
+            margin-bottom: 20px;
+            table-layout: fixed;
+        }
+
+        thead {
+            display: table;
+            width: calc(100% - 18px);
+            /* Adjusted width to fit the table */
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        tbody {
+            display: block;
+            max-height: 300px;
+            overflow-y: scroll;
+            width: 100%;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            transition: background-color 0.3s ease;
+            width: 150px;
+            /* Set a fixed width */
+        }
+
+        th {
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #b3b3b3;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            /* Add some spacing between form groups */
+        }
+
+        .form-group label {
+            width: 150px;
+            /* Set a fixed width for labels */
+            margin-right: 10px;
+            /* Add some space between label and input */
+        }
+
+        .form-group input[type="text"],
+        .form-group select {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid black;
+            border-radius: 4px;
+        }
+
+        .form-contents {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            /* Responsive grid layout */
+            gap: 1rem;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .button-contents {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            /* Responsive grid layout */
+            gap: 1rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: calc(100% - 16px);
+            /* Adjusted width to fit within the form grid */
+            padding: 8px;
+            margin-bottom: 10px;
+            background-color: whitesmoke;
+            border: 1px solid black;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 26px;
+            transition: background-color 0.3s ease;
+        }
+
+        .addsensorbtn {
+            width: 100%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 26px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+
+
+        /* Style for call button */
+        .call-btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .call-btn:hover {
+            background-color: #0056b3;
+        }
+
+
+        .button-container {
+            display: flex;
+            /* Use flexbox for layout */
+            align-items: center;
+            /* Align items vertically in the center */
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            /* Padding around the buttons */
+            margin-right: 8px;
+            /* Spacing between buttons */
+            background-color: #007bff;
+            /* Default button background color */
+            color: #fff;
+            /* Text color */
+            border: 2px solid black;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .action-btn.delete-btn {
+            background-color: #f44336;
+            border: 2px solid black;
+            color: white;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+            /* Red color for delete button */
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 8px;
+        }
+
+        .action-btn.select-btn {
+            background-color: #676969;
+            font-weight: bold;
+            /* Green color for select button */
+        }
+
+        .action-btn.update-btn {
+            margin-top: 9px;
+            font-weight: bold;
+            border: 2px solid black;
+            background-color: rgb(54, 120, 161);
+            color: white;
+        }
+
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Style for function button */
+        .function-btn {
+            display: inline-block;
+            background-color: white;
+            color: black;
+            padding: 10px;
+
+            margin: 1px;
+            font-weight: bold;
+            border: 2px solid darkgray;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .function-btn:hover {
+            background-color: white;
+            color: #676969;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+
+        }
+
+        .thDiv {
+            text-align: left;
+            background-color: black;
+            color: white;
+        }
+
+        .inputclass {
+            /*style="border-width: 2px; border-color: black;"*/
+            margin-top: 10px;
+            border-color: black;
+            border-width: 5px;
+            background-color: white;
+        }
+
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+
+        .selected-row {
+            background-color: lightgray;
+            /* Light grey background color */
+        }
+
+        .button-container {
+            text-align: right;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+            border-bottom: 1px solid white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .groupbox-content {
+            display: none;
+            padding: 10px;
+        }
+
+        /* New styles for horizontal layout */
+        .groupbox-content .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .groupbox-content .form-group label {
+            flex: 0 0 150px;
+            /* Fixed width for labels */
+            margin-right: 10px;
+        }
+
+        .groupbox-content .form-group input,
+        .groupbox-content .form-group select {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid black;
+            border-radius: 4px;
+        }
+
+
+        .labelmargin {
+            margin-left: 10px;
+            margin-top: 10px;
+            margin: 10px;
+        }
+
+        /* static/styles.css  for flash message*/
+        .flash-messages {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .flash-message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .flash-message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .flash-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .label_margin {
+            margin: 10px;
+            margin-left: 8px;
+        }
+
+        .div_margin {
+            margin-top: 10px
+        }
+
+        /* static/styles.css  for flash message*/
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            min-width: 150px;
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+
+        /* dropdown */
+        .selectclass {
+
+            margin-top: 8px;
+            margin-left: 5px;
+
+        }
+
+        .wide-select {
+            width: auto;
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .editable-select {
+            margin: 8px;
+            width: calc(100% - 16px);
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        /* dropdown */
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        /* Loading screen styles */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+        }
+
+        .radar-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .radar-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1%, transparent 70%);
+            z-index: 1;
+        }
+
+        .radar-sweep {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(from 90deg, rgba(255, 255, 255, 0.7), transparent);
+            border-radius: 50%;
+            animation: radar-sweep 2s infinite linear;
+            z-index: 2;
+        }
+
+        .sensor-ping {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 1);
+            border-radius: 50%;
+            animation: ping-effect 1.5s infinite;
+        }
+
+        @keyframes radar-sweep {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes ping-effect {
+            0% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .scanning-text {
+            color: white;
+            font-size: 16px;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        /* Add these new styles */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            text-align: center;
+            padding-top: 20%;
+        }
+
+       .chip {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+        }
+
+        .chip rect {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .chip line {
+            stroke: black;
+            stroke-width: 2;
+        }
+
+        .chip path {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Animation */
+        .chip line,
+        .chip path {
+            animation: draw 3s ease-in-out infinite;
+        }
+
+        @keyframes draw {
+            0% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+
+            50% {
+                stroke-dasharray: 0 100;
+                stroke-dashoffset: -100;
+            }
+
+            100% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+        }
+
+
+        /* Loading screen  styles */
+
+
+        .output {
+            margin-left: 5px;
+            background-color: black;
+            color: white;
+            border: 1px solid black;
+            padding: 10px;
+            height: 450px;
+            overflow-y: scroll;
+        }
+
+        /* locate button */
+        #locate-btn {
+            padding: 5px 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #locate-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* locate button */
+        /* inline changes */
+        /* Add these styles to your existing CSS */
+        .inline-group {
+            /* display: inline-flex; */
+            align-items: center;
+            margin-right: 10px;
+        }
+
+        .inline-label {
+            margin-right: 5px;
+            white-space: nowrap;
+        }
+
+        .inline-checkbox {
+            margin-right: 5px;
+        }
+
+        .inline-tooltip {
+            margin-left: 5px;
+        }
+
+        .scan-btn {
+            margin-top: 10px;
+            width: 130px;
+            margin-right: 10px;
+            margin-bottom: 5px;
+
+            /* color background */
+            background-color: white;
+            color: black;
+            box-shadow: 0 0 10px rgba(106, 13, 173, 0.5);
+            /* color background */
+
+        }
+
+        .sensor-list {
+            width: 130px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            margin-right: 10px;
+        }
+
+        .sensor-count {
+            margin-top: 10px;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        /* inline changes */
+    </style>
+</head>
+
+<body>
+
+
+    <div id="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+                <li><a href="/">Local Configuration </a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li class="local-config"><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                  <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out</a></li>
+            </ul>
+        </div>
+        <div id="right" class="right">
+            <div class="tab-container">
+                <div class="tab active" onclick="openTab(event, 'tab1')">Configuration</div>
+                 <div id="ChangesensoridTab" class="tab">Change Sensor IDs</div>
+                <div id="ThresholdTab" class="tab">Thresholds</div>
+                <div id="SensorfirmwareTab" class="tab" onclick="openTab(event, 'tab3')">Software</div>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <!-- Loading Spinner -->
+                <!-- Loading Chip Animation -->
+                
+                <!-- With this one -->
+                <div class="loading" id="loadingScreen">
+                    <svg class="chip" viewBox="0 0 100 100">
+                        <!-- Rectangular outline of the chip -->
+                        <rect x="10" y="10" width="80" height="80" />
+
+                        <!-- Vertical lines on the left and right sides -->
+                        <line x1="10" y1="30" x2="0" y2="30" />
+                        <line x1="10" y1="50" x2="0" y2="50" />
+                        <line x1="10" y1="70" x2="0" y2="70" />
+                        <line x1="90" y1="30" x2="100" y2="30" />
+                        <line x1="90" y1="50" x2="100" y2="50" />
+                        <line x1="90" y1="70" x2="100" y2="70" />
+
+                        <!-- Horizontal lines on the top and bottom sides -->
+                        <line x1="30" y1="10" x2="30" y2="0" />
+                        <line x1="50" y1="10" x2="50" y2="0" />
+                        <line x1="70" y1="10" x2="70" y2="0" />
+                        <line x1="30" y1="90" x2="30" y2="100" />
+                        <line x1="50" y1="90" x2="50" y2="100" />
+                        <line x1="70" y1="90" x2="70" y2="100" />
+
+                        <!-- Path representing a component or trace on the chip -->
+                        <path d="M20 20 H 80 V 80 H 20 Z" />
+                    </svg>
+                    <p style="font-weight: bold;">Processing...</p>
+                </div>
+
+
+                <!-- Form to add a new sensor configuration -->
+                <form id="configForm" method="post" autocomplete="off" action="/add_sensor_range">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+                    <input type="hidden" id="form_mode" name="form_mode" value="add">
+                    <input type="hidden" id="update_channel_id" name="update_channel_id">
+                    <input type="hidden" id="update_sensor_id" name="update_sensor_id">
+                    <div class="groupbox">
+                        <div class="groupbox-header">
+                            <span>Basic</span>
+                        </div>
+                        <div class="form-contents">
+                            <div class="div_margin">
+                                <label class="label_margin" for="channel_id">Channel*:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext"> select channel
+                                        </span>
+                                    </span>
+                                </label>
+                                <select class="selectclass" id="channel_id" name="channel_id" required>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </div>
+                            <div class="div_margin">
+                                <div class="inline-group">
+                                    <label class="label_margin inline-label" for="scan_to_config">Ping Sensors:
+                                        <span class="tooltip inline-tooltip">i
+                                            <span class="tooltiptext">It will query the sensor based on the channel and
+                                                display the list of sensors.
+                                            </span>
+                                        </span>
+                                        <input type="checkbox" id="scan_to_config" name="scan_to_config"
+                                            onchange="toggleScanConfiguration()" class="inline-checkbox" checked>
+                                    </label>
+                                </div>
+
+                                <button type="button" class="scan-btn" id="scanBtn2" onclick="scanSensors()">Scan
+                                    Sensors</button>
+
+                                <label class="label_margin inline-label" for="sensor_list">Sensor
+                                    List:
+                                    <span id="scan_tooltip" class="tooltip inline-tooltip">i
+                                        <span class="tooltiptext">If a list of sensors is available, select the sensors
+                                            you want to add. To add all sensors at once, press Ctrl + A.
+                                        </span>
+                                    </span>
+                                </label>
+                                <select id="sensor_list" class="sensor-list" name="sensor_list[]" multiple></select>
+                                <br>
+                                <label id="sensor_count_label" class="label_margin sensor-count">Total
+                                    Sensors: 0</label>
+                            </div>
+
+                            <!-- Scan to Configuration Checkbox -->
+
+
+                            <!-- Start ID and End ID Fields -->
+                            <div class="div_margin" id="start_end_ids" style="margin-left: 25px;">
+                                <label class="label_margin" for="start_id" style="color: gray;" >Start ID*:</label>
+                                <input class="inputclass numberInput validate" type="number" id="start_id"
+                                    name="start_id" pattern="[0-9]" min="1" max="120" maxlength="3" style="background-color: #f0f0f0; border-width: 0;" disabled="true">
+                                <label class="label_margin" for="end_id" style="color: gray;">End ID*:</label>
+                                <input class="inputclass numberInput" type="number" id="end_id" name="end_id"
+                                    pattern="[0-9A-Fa-f]{1,4}" min="1" max="120" style="background-color: #f0f0f0; border-width: 0;" disabled="true">
+                            </div>
+
+
+
+
+                            <div class="div_margin">
+                                <label class="label_margin" for="lat">Latitude:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext"> enter latitude
+                                        </span>
+                                    </span>
+                                </label>
+                                <input type="text" class="selectclass" id="lat" name="lat"
+                                    pattern="^(\+|-)?(?:90(?:(?:\.0{1,16})?)|(?:[0-9]|[1-8][0-9])(?:(?:\.[0-9]{1,16})?))$">
+                                <div class="error-message" id="latitude-error">Please enter a valid latitude value (-90
+                                    to 90).</div>
+                            </div>
+                            <div class="div_margin">
+                                <label class="label_margin" for="long">Longitude:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext"> enter longitude
+                                        </span>
+                                    </span>
+                                </label>
+                                <input type="text" class="selectclass" id="long" name="long"
+                                    pattern="^(\+|-)?(?:180(?:(?:\.0{1,16})?)|(?:[0-9]|[1-9][0-9]|1[0-7][0-9])(?:(?:\.[0-9]{1,16})?))$">
+                                <div class="error-message" id="longitude-error">Please enter a valid longitude value
+                                    (-180 to 180).</div>
+                            </div>
+
+
+                            <!-- <button type="button" onclick="openLocationPopup()">Get Location</button> -->
+
+                            <div class="div_margin">
+                                <label style="margin-left: 10px;" for="zone_name">Zone Name*:
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext"> enter zonename
+                                        </span>
+                                    </span>
+                                </label>
+                                <input style="margin-left: 10px;" list="zones" id="zone_name" name="zone_name"
+                                    class="editable-select" required>
+                                <datalist id="zones">
+                                    <option value="Zone1">
+                                    <option value="Zone2">
+                                    <option value="Zone3">
+                                    <option value="Zone4">
+                                    <option value="Zone5">
+                                    <option value="Zone6">
+                                    <option value="Zone7">
+                                    <option value="Zone8">
+                                    <option value="Zone9">
+                                    <option value="Zone10">
+                                </datalist>
+                            </div>
+                            <div style="margin-right: 10px ;  padding : 2px">
+                                <input type="submit" id="submitBtn" value="Add">
+                            </div>
+                            <div style="margin-right: 10px ;  padding : 2px">
+                                <button type="button" class="addsensorbtn" id="scanBtn" onclick="addSelectedSensors()"
+                                    style="display: none;">Add
+                                    </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Advanced window-->
+                    <div class="groupbox">
+                        <div class="groupbox-header"
+                            onclick="toggleAdvancedSection('advanced-section2', 'toggle-icon2')">
+                            <span>Advanced</span>
+                            <span id="toggle-icon2">[+]</span>
+                        </div>
+                        <div id="advanced-section2" class="groupbox-content">
+                            <div class="form-contents">
+                                {% if configs %}
+                                {% for config in configs %}
+                                <div style="margin-bottom: 10px;">
+                                    <label for="continuous_alarm_count">Alarm Count(Seconds):
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Duration of alarm count in
+                                                seconds.
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <input style="width:  100px; margin-left: 10px;  margin-top: 10px;" type="number"
+                                        class="inputclass numberInput" id="continuous_alarm_count"
+                                        pattern="[1-99][0-99]" min="0" maxlength="2" max="30"
+                                        value="{{config.continuous_alarm_count}}" name="continuous_alarm_count">
+                                </div>
+                                <div style="margin-bottom: 10px;">
+                                    <label for="continuous_disconnect_count">Disconnect Count(Seconds):
+                                        <span class="tooltip">i
+                                            <span class="tooltiptext">Communication cycle count in seconds after which
+                                                this
+                                                Liminal Kore to be non
+                                                functional
+                                            </span>
+                                        </span>
+                                    </label>
+                                    <input style="width: 100px;  margin-left: 10px; margin-top: 10px;" type="number"
+                                        class="inputclass numberInput" id="continuous_disconnect_count" pattern="[0-9]+"
+                                        min="0" max="30" maxlength="2" value="{{config.continuous_disconnect_count}}"
+                                        name="continuous_disconnect_count">
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+                                <div style="margin-left: 80px; text-align: right;">
+                                    <button class="action-btn update-btn" style="float: right;" type="button"
+                                        onclick="updateCounts()">Update
+                                        Counts</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Advanced window-->
+                </form>
+
+                <form id="uploadForm" method="post" enctype="multipart/form-data" action="/upload_csv">
+                    <div class="groupbox">
+                        <div class="groupbox-header">
+                            <span>Upload Configuration From CSV File</span>
+                        </div>
+                        <div class="form-contents">
+                            <div style="margin-bottom: 10px;" class="div_margin">
+                                <input class="label_margin" type="file" name="file" id="file" accept=".csv" required>
+                            </div>
+                            <div style="margin-bottom: 10px; visibility: hidden;">
+                                <label for="continuous_disconnect_count">Disconnect Count:</label>
+                                <input style="width: 100px;  margin-left: 10px; margin-top: 10px;" type="number"
+                                    class="numberInput" id="continuous_disconnect_count"
+                                    value="{{config.continuous_disconnect_count}}" name="continuous_disconnect_count">
+                            </div>
+                            <div style="margin-bottom: 10px; visibility: hidden;">
+                                <label for="continuous_disconnect_count">Disconnect Count:</label>
+                                <input style="width: 100px;  margin-left: 10px; margin-top: 10px;" type="number"
+                                    class="numberInput" id="continuous_disconnect_count"
+                                    value="{{config.continuous_disconnect_count}}" name="continuous_disconnect_count">
+                            </div>
+
+                            <div>
+                                <input type="submit" style="width: 120px; margin-right: 20px; float: right;"
+                                    class="action-btn update-btn" value="Upload CSV">
+                            </div>
+                        </div>
+                </form>
+                <!-- Display existing sensor configurations in a table -->
+            </div>
+
+            <h2>Existing Configurations:</h2>
+            {% if sensors %}
+            <div style="display: flex; align-items: center;">
+                <label style=" flex-shrink: 0; color: blue;">Filter By Channel:
+                    <span class="tooltip">i
+                        <span class="tooltiptext"> load data in table by choosing channel
+                        </span>
+                    </span>
+                </label>
+                <select style="margin-left: 10px; width: auto; min-width: 80px;" id="channelIdFilter"
+                    onchange="applyChannelIdFilter()">
+                    <option value="">Both</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        {% if sensors %}
+                        <th class="thDiv"><input type="checkbox" id="selectAll"> Select All</th>
+                        {% endif %}
+                        <th class="thDiv">Channel ID</th>
+                        <th class="thDiv">Sensor ID</th>
+                        <th class="thDiv" style="text-align: center;">Sensor UID</th>
+                        <th class="thDiv" style="text-align: center;">Version</th>
+                        <th class="thDiv" style="text-align: center;">Latitude</th>
+                        <th class="thDiv" style="text-align: center;">Longitude</th>
+                        <th class="thDiv">Zone Name</th>
+                        <th class="thDiv">Baudrate</th>
+                        <th class="thDiv" style="text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% for sensor in sensors %}
+                    <tr id="sensor-{{ sensor.channel_id }}-{{ sensor.sensor_id }}">
+                        <td style="text-align: left;"><input type="checkbox" class="delete-checkbox"
+                                data-channel-id="{{ sensor.channel_id }}" data-sensor-id="{{ sensor.sensor_id }}">
+                        </td>
+                        <td id="channel_id_{{ sensor.id }}">{{ sensor.channel_id }}</td>
+                        <td id="sensor_id_{{ sensor.id }}">{{ sensor.sensor_id }}</td>
+                        <td id="sensor_uid_{{ sensor.id }}">{{ sensor.uid }}</td>
+                        <td id="sensor_ap_version{{sensor.ap_version}}" style="text-align: center;">
+                            {{sensor.ap_version}}
+                        </td>
+                        <td id="sensor_lat_{{ sensor.id }}">{{ sensor.lat }}</td>
+                        <td id="sensor_long_{{ sensor.id }}">{{ sensor.long }}</td>
+                        <td id="zone_name_{{ sensor.id }}">{{ sensor.zone_name }}</td>
+                        <td id="sensor_baudrate_{{ sensor.baudrate }}">{{ sensor.baudrate }}</td>
+                        <td>
+                            <button type="button"
+                                onclick="openUpdateForm('{{ sensor.channel_id }}', '{{ sensor.sensor_id }}', '{{ sensor.lat }}', '{{ sensor.long }}', '{{ sensor.zone_name }}')">Edit</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <!-- Add a delete button to trigger the deletion of selected rows -->
+
+            <div class="button-container">
+                <button type="button" class="action-btn export-btn" style="margin-top: 10px;"
+                    onclick="exportConfiguration()">Export
+                    Configuration</button>
+                <button type="button" class="action-btn delete-btn" onclick="deleteSelectedRows()">Delete
+                    Selected</button>
+            </div>
+            {% endif %}
+            <!-- Add an update button to trigger the updating of selected rows -->
+
+            <div id="tab2" class="tab-content">
+                <h2>Tab 2 Content</h2>
+                <p>This is the content of Tab 2.</p>
+            </div>
+            <div id="tab3" class="tab-content">
+                <h2>Tab 3 Content</h2>
+                <p>This is the content of Tab 3.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Smooth scrolling for anchor links -->
+    <script>
+
+        document.getElementById("ThresholdTab").onclick = function () {
+            window.location.href = "/threshold";
+        };
+        document.getElementById("SensorfirmwareTab").onclick = function () {
+            window.location.href = "/sensorfirmware";
+        };
+        document.getElementById("ChangesensoridTab").onclick = function () {
+            window.location.href = "/change_sensor_id";
+        };
+
+        function openTab(event, tabId) {
+            // Get all tab-content elements and hide them
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            // Get all tab elements and remove the active class
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            // Show the current tab and add the active class to the tab and its content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function populateForm(channelId, sensorId, zoneName, lat, long) {
+            document.getElementById('channel_id').value = channelId;
+            document.getElementById('start_id').value = sensorId; // Use sensorId as start_id
+            document.getElementById('end_id').value = sensorId; // Use sensorId as end_id
+            document.getElementById('zone_name').value = zoneName;
+            document.getElementById('lat').value = lat;
+            document.getElementById('long').value = long;
+        }
+        function toggleAdvancedSection(sectionId, iconId) {
+            var section = document.getElementById(sectionId);
+            var icon = document.getElementById(iconId);
+            if (section.style.display === 'none' || section.style.display === '') {
+                section.style.display = 'block';
+                icon.textContent = '[-]';
+            } else {
+                section.style.display = 'none';
+                icon.textContent = '[+]';
+            }
+        }
+
+        //delete function
+        function confirmDeleteConfig(channelId, sensorId) {
+            if (confirm(`Are you sure you want to delete the configuration for channel ID ${channelId} and sensor ID ${sensorId}?`)) {
+                fetch(`/sensor/delete?channel_id=${channelId}&sensor_id=${sensorId}`, {
+                    method: 'DELETE'
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Remove the row from the table
+                            document.getElementById(`sensor-${channelId}-${sensorId}`).remove();
+                        } else {
+                            alert('Failed to delete configuration.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred while deleting the configuration.');
+                    });
+            }
+        }
+
+        // Select/Deselect all checkboxes
+        document.getElementById('selectAll').addEventListener('change', function () {
+            const channelIdFilter = document.getElementById('channelIdFilter').value;
+            const checkboxes = document.querySelectorAll('.delete-checkbox');
+
+            checkboxes.forEach(checkbox => {
+                const channelId = checkbox.getAttribute('data-channel-id');
+
+                if (channelIdFilter === '' || channelIdFilter === channelId) {
+                    checkbox.checked = this.checked;
+                } else {
+                    checkbox.checked = false;
+                }
+            });
+        });
+        //new select all delete bug solve
+        document.getElementById('channelIdFilter').addEventListener('change', function () {
+            document.getElementById('selectAll').checked = false;
+            const channelIdFilter = this.value;
+            const checkboxes = document.querySelectorAll('.delete-checkbox');
+
+            checkboxes.forEach(checkbox => {
+                const channelId = checkbox.getAttribute('data-channel-id');
+
+                if (channelIdFilter === '' || channelIdFilter === channelId) {
+                    checkbox.parentElement.parentElement.style.display = '';
+                } else {
+                    checkbox.parentElement.parentElement.style.display = 'none';
+                }
+            });
+        });
+        //new select all delete bug solve
+
+        // Delete selected rows
+        function deleteSelectedRows() {
+            const selectedCheckboxes = document.querySelectorAll('.delete-checkbox:checked');
+
+            // Check if any checkboxes are selected
+            if (selectedCheckboxes.length === 0) {
+                alert('Please select at least one sensor to delete.');
+                return;
+            }
+
+
+            const promises = Array.from(selectedCheckboxes).map(checkbox => {
+                const channelId = checkbox.getAttribute('data-channel-id');
+                const sensorId = checkbox.getAttribute('data-sensor-id');
+                return fetch(`/sensor/delete?channel_id=${channelId}&sensor_id=${sensorId}`, {
+                    method: 'DELETE'
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            // Remove the row from the table
+                            document.getElementById(`sensor-${channelId}-${sensorId}`).remove();
+                        } else {
+                            alert(`Failed to delete configuration for channel ID ${channelId} and sensor ID ${sensorId}.`);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred while deleting the configuration.');
+                    });
+            });
+
+            // Wait for all promises (delete requests) to complete, then reload the page
+            Promise.all(promises).then(() => {
+                console.log('All selected configurations have been deleted.');
+                window.location.reload(); // Reload the page after all deletions
+            });
+        }
+        //delete function
+        //update function
+        function openUpdateForm(channel_id, sensor_id, lat, long, zone_name) {
+            document.getElementById('form_mode').value = 'update';
+            document.getElementById('configForm').action = '/update_sensor';
+            document.getElementById('update_channel_id').value = channel_id;
+            document.getElementById('update_sensor_id').value = sensor_id;
+            document.getElementById('channel_id').value = channel_id;
+            document.getElementById('start_id').value = sensor_id;
+            document.getElementById('end_id').value = sensor_id;
+            document.getElementById('lat').value = lat;
+            document.getElementById('long').value = long;
+            document.getElementById('zone_name').value = zone_name;
+            document.getElementById('submitBtn').value = 'Update';
+            document.getElementById('start_id').disabled = true;
+            document.getElementById('end_id').disabled = true;
+             // Uncheck the scan_to_config checkbox
+             //this one is for edit functionality
+            document.getElementById('scan_to_config').checked = false;
+          
+            toggleScanConfiguration();
+            // //this one is for edit functionality
+            // Scroll to the form
+            document.getElementById('configForm').scrollIntoView();
+        }
+
+        function resetForm() {
+            document.getElementById('form_mode').value = 'add';
+            document.getElementById('configForm').action = '/add_sensor_range';
+            document.getElementById('configForm').reset();
+            document.getElementById('submitBtn').value = 'Add';
+            document.getElementById('start_id').disabled = false;
+            document.getElementById('end_id').disabled = false;
+        }
+
+        // Close the modal when clicking outside of it
+        window.onclick = function (event) {
+            if (event.target == document.getElementById('updateModal')) {
+                resetForm();
+            }
+        }
+        //update function
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            //add button and update button use same form
+            // Get the form and buttons
+            const form = document.getElementById('configForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const updateBtn = document.getElementById('updateBtn');
+
+
+            // Add click event listeners to the buttons
+            submitBtn.addEventListener('click', function () {
+                // Change the form action to /add_config
+                form.action = '/add_sensor_range';
+            });
+
+            //flash messages
+            // Select all flash messages
+            const flashMessages = document.querySelectorAll('.flash-message');
+
+            // Set a timeout to remove flash messages after 5 seconds
+            setTimeout(() => {
+                flashMessages.forEach((message, index) => {
+                    message.remove();
+                    // Reload the page after the last message is removed
+                    if (index === flashMessages.length - 1) {
+                        window.location.reload();
+                    }
+                });
+            }, 1000);
+            //flash messages
+            //number
+            var numberInputs = document.querySelectorAll('.numberInput');
+            numberInputs.forEach(function (input) {
+                input.addEventListener('keypress', function (event) {
+                    var charCode = event.which ? event.which : event.keyCode;
+                    if (charCode < 48 || charCode > 57) {
+                        event.preventDefault();
+                    }
+                });
+            });
+            document.getElementById('configForm').addEventListener('submit', function (event) {
+                var isValid = true;
+                numberInputs.forEach(function (input) {
+                    var errorMessage = input.nextElementSibling;
+                    if (input.value === '' || isNaN(input.value)) {
+                        event.preventDefault();
+                        errorMessage.style.display = 'inline';
+                        isValid = false;
+                    } else {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+            //number
+
+        });
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+        //filter
+        function applyChannelIdFilter() {
+            var filterValue = document.getElementById("channelIdFilter").value;
+            var table = document.querySelector("table");
+            var tr = table.getElementsByTagName("tr");
+
+            //remember select option (Save the selected option in localStorage)
+            localStorage.setItem("selectedChannelId", filterValue);
+            //remember select option
+
+            for (var i = 0; i < tr.length; i++) {
+                var td = tr[i].getElementsByTagName("td")[1]; // Index 1 corresponds to Channel ID column
+                if (td) {
+                    var txtValue = td.textContent || td.innerText;
+                    if (filterValue === "" || txtValue.trim() === filterValue) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+
+
+        }
+        //remember select option
+
+        // Function to restore the selected option from localStorage
+        function restoreSelectedOption() {
+            var selectedChannelId = localStorage.getItem("selectedChannelId");
+            if (selectedChannelId) {
+                document.getElementById("channelIdFilter").value = selectedChannelId;
+                applyChannelIdFilter(); // Apply the filter based on the restored option
+            }
+        }
+
+        // Call the restore function when the page is loaded
+        window.onload = function () {
+            restoreSelectedOption();
+        };
+        //remember select option
+        //filter
+        //latlong
+        const latitudeInput = document.getElementById('lat');
+        const longitudeInput = document.getElementById('long');
+        const latitudeError = document.getElementById('latitude-error');
+        const longitudeError = document.getElementById('longitude-error');
+
+        function validateInput(event) {
+            const validCharacters = /[0-9.\-+]/;
+            const inputField = event.target;
+
+            if (!validCharacters.test(event.key)) {
+                event.preventDefault();
+            } else if (event.key === '.' && inputField.value.includes('.')) {
+                event.preventDefault();
+            }
+        }
+
+        latitudeInput.addEventListener('keypress', validateInput);
+        longitudeInput.addEventListener('keypress', validateInput);
+
+        latitudeInput.addEventListener('input', function () {
+            if (latitudeInput.validity.patternMismatch) {
+                latitudeError.style.display = 'block';
+            } else {
+                latitudeError.style.display = 'none';
+            }
+        });
+
+        longitudeInput.addEventListener('input', function () {
+            if (longitudeInput.validity.patternMismatch) {
+                longitudeError.style.display = 'block';
+            } else {
+                longitudeError.style.display = 'none';
+            }
+        });
+        //latlong
+        function updateCounts() {
+            const alarmCount = document.getElementById('continuous_alarm_count').value;
+            const disconnectCount = document.getElementById('continuous_disconnect_count').value;
+
+            fetch('/update_alarm_count', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    continuous_alarm_count: alarmCount,
+                    continuous_disconnect_count: disconnectCount
+                })
+            }).then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Counts updated successfully.');
+                    } else {
+                        alert('Error updating counts: ' + data.error);
+                    }
+                });
+        }
+
+        //upload csv file
+        document.getElementById('uploadForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('file');
+            if (fileInput.files.length === 0) {
+                alert('Please select a file.');
+                return;
+            }
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            fetch('/upload_csv', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.text())
+                .then(result => {
+                    alert(result);
+                    // Optionally handle the response or reload the page
+                    window.location.reload();
+                })
+                .catch(error => {
+                    alert('An error occurred: ' + error.message);
+                });
+        });
+        //upload csv file
+
+        //number validation
+        function validateNumberInput(event) {
+            const input = event.target;
+            const errorMessageId = `error-message${input.id.slice(-1)}`;
+            const errorMessage = document.getElementById(errorMessageId);
+
+            // Regular expression to allow only digits and no decimal points
+            const regex = /^\d*$/;
+            const value = input.value;
+
+            // Check if the value is an integer and does not contain invalid characters
+            if (!regex.test(value)) {
+                errorMessage.textContent = 'Please enter a valid integer.';
+                input.value = '';
+            } else {
+                errorMessage.textContent = '';
+            }
+        }
+
+        function validateForm(event) {
+            const inputs = document.querySelectorAll('.validate');
+            let valid = true;
+
+            inputs.forEach(input => {
+                const value = input.value;
+                const errorMessageId = `error-message${input.id.slice(-1)}`;
+                const errorMessage = document.getElementById(errorMessageId);
+
+                // Check if the value is an integer and does not contain invalid characters
+                if (!/^\d*$/.test(value)) {
+                    errorMessage.textContent = 'Please enter a valid integer.';
+                    valid = false;
+                }
+            });
+
+            if (!valid) {
+                event.preventDefault();
+            }
+        }
+
+        document.querySelectorAll('.validate').forEach(input => {
+            input.addEventListener('input', validateNumberInput);
+        });
+
+        document.getElementById('configForm').addEventListener('submit', validateForm);
+        //number validation
+
+        //scan sensor
+        function toggleScanConfiguration() {
+            const isChecked = document.getElementById('scan_to_config').checked;
+
+            const scanBtn = document.getElementById('scanBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const startEndDiv = document.getElementById('start_end_ids');
+            const startInput = document.getElementById('start_id');
+            const endInput = document.getElementById('end_id');
+            const labels = startEndDiv.querySelectorAll('label');
+
+            const scanBtn2 = document.getElementById('scanBtn2');
+            const sensorList = document.getElementById('sensor_list');
+            const sensorLabel = document.querySelector('label[for="sensor_list"]');
+            const sensorCountLabel = document.getElementById('sensor_count_label');
+            const scantooltip = document.getElementById('scan_tooltip');
+
+            // Always show this section, only style changes
+            startEndDiv.style.display = 'block';
+            document.getElementById('start_end_ids').style.disabled = isChecked ? 'block' : 'none';
+            // Rearranging buttons
+            if (isChecked) {
+                submitBtn.parentNode.insertBefore(scanBtn, submitBtn);
+                scanBtn.style.display = 'inline-block';
+                submitBtn.style.display = 'none';
+            } else {
+                submitBtn.parentNode.appendChild(submitBtn);
+                scanBtn.style.display = 'none';
+                submitBtn.style.display = 'inline-block';
+            }
+
+            // Start/End input styles
+            if (isChecked) {
+                startInput.style.backgroundColor = '#f0f0f0';
+                endInput.style.backgroundColor = '#f0f0f0';
+                startInput.style.borderWidth = '0';
+                endInput.style.borderWidth = '0';
+                startInput.disabled = true;
+                endInput.disabled = true;
+                labels.forEach(label => label.style.color = 'gray');
+            } else {
+                startInput.style.backgroundColor = '';
+                endInput.style.backgroundColor = '';
+                startInput.style.border = '1px solid black';
+                endInput.style.border = '1px solid black';
+                startInput.disabled = false;
+                endInput.disabled = false;
+                labels.forEach(label => label.style.color = '');
+            }
+
+            // Additional section: Change colors based on checked state
+            if (!isChecked) {
+                scanBtn2.style.backgroundColor = '#f0f0f0';
+                scanBtn2.style.color = 'gray';
+                sensorList.style.backgroundColor = '#f0f0f0';
+                sensorList.style.color = 'gray';
+                sensorLabel.style.color = 'gray';
+                sensorCountLabel.style.color = 'gray';
+                scanBtn2.style.border = '0px solid black';
+                sensorList.style.border = '0px solid black';
+                scanBtn2.disabled = true;
+                sensorList.disabled = true;
+                scantooltip.style.visibility = 'hidden'
+
+            } else {
+
+                scanBtn2.style.backgroundColor = ''; // Reset to default
+                scanBtn2.style.color = '';
+                sensorList.style.backgroundColor = '';
+                sensorList.style.color = '';
+                sensorLabel.style.color = '';
+                sensorCountLabel.style.color = '';
+                scanBtn2.style.border = '1px solid black';
+                sensorList.style.border = '1px solid black';
+                scanBtn2.disabled = false;
+                sensorList.disabled = false;
+                scantooltip.style.visibility = 'visible'
+
+            }
+        }
+        document.getElementById('configForm').addEventListener('submit', function (event) {
+            location.reload();
+        });
+        function showLoading() {
+            // Show loading overlay and blur background
+             document.getElementById('loadingScreen').style.display = 'block';
+            document.body.classList.add('blur-background');
+        }
+
+        function hideLoading() {
+            // Hide loading overlay and remove background blur
+            document.getElementById('loadingScreen').style.display = 'none';
+            document.body.classList.remove('blur-background');
+        }
+
+        // Show loading animation during form submission (add_sensor_range)
+        document.getElementById('configForm').addEventListener('submit', function () {
+            showLoading();
+        });
+
+        // Show loading animation during sensor scan (scan_sensors)
+        function scanSensors() {
+            showLoading();
+
+            // Perform scan operation (your existing scan logic)
+            fetch('/scan_sensors?channel_id=' + document.getElementById('channel_id').value)
+                .then(response => response.json())
+                .then(data => {
+                    // Process the response
+                    let sensorList = document.getElementById('sensor_list');
+                    sensorList.innerHTML = '';
+
+                    // Add sensors to the list and count them
+                    let totalSensors = 0;
+                    if (data.sensors && data.sensors.length > 0) {
+                        totalSensors = data.sensors.length;
+                        data.sensors.forEach(sensor => {
+                            let option = document.createElement('option');
+                            option.value = sensor;
+                            option.text = `Sensor ${sensor}`;
+                            sensorList.add(option);
+                        });
+                    }
+                    //data.sensors.forEach(sensor => {
+                    //let option = document.createElement('option');
+                    //option.value = sensor;
+                    //option.text = `Sensor ${sensor}`;
+                    //sensorList.add(option);
+                    //});
+                    // Update the sensor count label
+                    document.getElementById('sensor_count_label').textContent = `Total Sensors: ${totalSensors}`;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('sensor_count_label').textContent = 'Error scanning sensors.';
+                })
+                .finally(() => {
+                    hideLoading();
+                });
+        }
+        //scan sensor
+        //add sensor from scanning list
+        function addSelectedSensors() {
+            const sensorList = document.getElementById('sensor_list');
+            const selectedSensors = Array.from(sensorList.selectedOptions).map(option => option.value);
+            const channelId = document.getElementById('channel_id').value;
+            const zoneName = document.getElementById('zone_name').value;
+            const lat = document.getElementById('lat').value;
+            const long = document.getElementById('long').value;
+
+            if (selectedSensors.length === 0) {
+                alert("Please select at least one sensor.");
+                return;
+            }
+
+            fetch('/add_selected_sensors', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    channel_id: channelId,
+                    sensors: selectedSensors,
+                    zone_name: zoneName,
+                    lat: lat,
+                    long: long,
+                }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Sensors added successfully!");
+                        location.reload(); // Optionally reload the page to refresh the sensor list
+                    } else {
+                        alert("Error adding sensors: " + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    alert("Error adding sensors.");
+                });
+        }
+        //add sensor from scanning list
+        //export configuration
+        function exportConfiguration() {
+            window.location.href = "/export-configuration";
+        }
+        //export configuration
+        // Ensure visibility rules are enforced when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            toggleScanConfiguration();
+        });
+        // sensor sort ascending and descending
+        function sortTable(order) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('sort_order', order);
+            window.location.href = url.toString();
+        }
+        // sensor sort ascending and descending
+        //window load function
+       
+        //window load function
+        //locate button
+        // function openLocationPopup() {
+        //     const popup = window.open('/test', 'Get Location', 'width=400,height=400');
+
+        //     // Listen for the message from the popup
+        //     window.addEventListener('message', function (event) {
+        //         if (event.origin !== window.location.origin) return;
+
+        //         const data = event.data;
+        //         if (data.latitude && data.longitude) {
+        //             document.getElementById('lat').value = data.latitude;
+        //             document.getElementById('long').value = data.longitude;
+        //         }
+        //     });
+        // }
+        //locate button
+    </script>
+</body>
+
+</html>

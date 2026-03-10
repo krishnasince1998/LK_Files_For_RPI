@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Mode Selection</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .image-display {
+            width: 90%;
+            /* Increase the width to 90% of the screen */
+            max-width: 1200px;
+            /* Increased max-width */
+            height: auto;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .image-display img {
+            width: 100%;
+            height: auto;
+            display: none;
+            border-radius: 10px;
+            border: 2px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            text-align: center;
+            border: 2px solid #333;
+            padding: 40px;
+            background-color: white;
+            border-radius: 12px;
+            width: 350px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .container h3 {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .radio-group label {
+            margin: 5px 0;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .radio-group input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        button {
+            background-color: #000;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Image Display Section -->
+    <div class="image-display">
+
+        <img id="mode-image" src="" alt="System Mode Image">
+    </div>
+    <div class="container">
+
+        <form action="{{ url_for('systemmode') }}" method="post">
+            <h3>Select System Mode</h3>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="system-mode" value="redundant" required>
+                    Redundant
+                </label>
+                <label>
+                    <input type="radio" name="system-mode" value="non-redundant" required>
+                    Non-Redundant
+                </label>
+            </div>
+        </form>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <button class="btn" style="width: 50px;" onclick="window.history.back()">↩</button>
+            <form action="{{ url_for('connectionloop') }}" method="get">
+                <button id="save-btn" style="width: 100px;">Next</button>
+            </form>
+        </div>
+
+
+
+    </div>
+
+    <script>
+        const imageElement = document.getElementById('mode-image');
+        const zoomBox = document.getElementById('zoom-box');
+        const radioButtons = document.querySelectorAll('input[name="system-mode"]');
+
+        // Function to update the image source
+        function updateImage() {
+            const selectedMode = document.querySelector('input[name="system-mode"]:checked');
+            if (selectedMode) {
+                if (selectedMode.value === 'redundant') {
+                    imageElement.src = "{{ url_for('static', filename='redundant.png') }}";
+                } else if (selectedMode.value === 'non-redundant') {
+                    imageElement.src = "{{ url_for('static', filename='nonredundant.png') }}";
+                }
+                imageElement.style.display = 'block'; // Show the image
+            }
+        }
+
+        // Add event listeners to the radio buttons
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', updateImage);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        #container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .rightDiv {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            display: block;
+            /* Changed from table to block for scroll */
+            max-height: 300px;
+            /* Fixed height for the table */
+            overflow-y: auto;
+            /* Vertical scroll only */
+            overflow-x: hidden;
+            /* Hide horizontal scroll */
+            border: 2px solid black;
+            margin-bottom: 20px;
+        }
+
+        thead {
+            display: table;
+            /* Changed from block to table */
+            width: 100%;
+            table-layout: fixed;
+            position: sticky;
+            top: 0;
+            background-color: black;
+            color: white;
+            z-index: 10;
+        }
+
+        tbody {
+            display: table;
+            /* Changed from block to table */
+            width: 100%;
+            table-layout: fixed;
+        }
+
+
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            /* Prevent text wrapping */
+        }
+
+
+        /* Equal width for all columns (8 columns total) */
+        th:nth-child(1),
+        td:nth-child(1) {
+            width: 12%;
+        }
+
+        /* Checkbox column */
+        th:nth-child(2),
+        td:nth-child(2) {
+            width: 12%;
+        }
+
+        /* Channel ID */
+        th:nth-child(3),
+        td:nth-child(3) {
+            width: 12%;
+        }
+
+        /* Sensor ID */
+        th:nth-child(4),
+        td:nth-child(4) {
+            width: 12%;
+        }
+
+        /* KP1 */
+        th:nth-child(5),
+        td:nth-child(5) {
+            width: 12%;
+        }
+
+        /* KP2 */
+        th:nth-child(6),
+        td:nth-child(6) {
+            width: 12%;
+        }
+
+        /* KP3 */
+        th:nth-child(7),
+        td:nth-child(7) {
+            width: 12%;
+        }
+
+        /* Temperature */
+        th:nth-child(8),
+        td:nth-child(8) {
+            width: 20%;
+        }
+
+        /* Severity (wider) */
+        form {
+            margin-bottom: 20px;
+        }
+
+        .form-contents {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 5px;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-right: 5px;
+        }
+
+        select {
+            width: 100px;
+            /* Adjusted width to fit within the form grid */
+            padding: 5px;
+            height: 35px;
+            margin-bottom: 10px;
+            background-color: whitesmoke;
+            border: 1px solid black;
+            border-radius: 4px;
+
+            box-sizing: border-box;
+        }
+
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .button-contents {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            /* Responsive grid layout */
+            gap: 1rem;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            white-space: nowrap;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            height: 20px;
+            background-color: whitesmoke;
+            border: 1px solid black;
+            border-radius: 4px;
+        }
+
+        input[type="text"] {
+            width: 60px;
+            padding: 5px;
+            height: 20px;
+            background-color: whitesmoke;
+            border: 1px solid black;
+            border-radius: 4px;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            font-size: 14px;
+            height: 30px;
+            white-space: nowrap;
+            font-weight: bold;
+            border: 2px solid black;
+            background-color: rgb(54, 120, 161);
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        /* Style for call button */
+        .call-btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .call-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .action-btn {
+            /* Padding around the buttons */
+
+            /* Spacing between buttons */
+            background-color: #007bff;
+            /* Default button background color */
+            color: #fff;
+            /* Text color */
+            margin-bottom: 10px;
+            border: 2px solid black;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .action-btn.delete-btn {
+            background-color: #f44336;
+            border: 2px solid black;
+            color: white;
+            font-weight: bold;
+
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            /* Red color for delete button */
+        }
+
+        .action-btn.select-btn {
+            background-color: #676969;
+            font-weight: bold;
+            /* Green color for select button */
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+
+
+        .action-btn.update-btn {
+            font-weight: bold;
+            border: 2px solid black;
+            background-color: rgb(54, 120, 161);
+            color: white;
+        }
+
+        .action-btn.update-btn:disabled {
+            background-color: rgb(175, 201, 226);
+            /* Lightened background color */
+            color: #999;
+            /* Lightened text color */
+            border: 2px solid #ccc;
+            /* Lightened border color */
+            cursor: not-allowed;
+            /* Show 'not allowed' cursor */
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Style for function button */
+        .function-btn {
+            display: inline-block;
+            background-color: white;
+            color: black;
+            padding: 10px;
+            margin: 1px;
+            font-weight: bold;
+            border: 2px solid darkgray;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .function-btn:hover {
+            background-color: white;
+            color: #676969;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+
+        }
+
+        .thDiv {
+            text-align: left;
+            background-color: black;
+            color: white;
+        }
+
+        .inputclass {
+            /*style="border-width: 2px; border-color: black;"*/
+            margin-top: 10px;
+            border-color: black;
+            border-width: 5px;
+            background-color: white;
+        }
+
+        .selectclass {
+
+            margin: 8px;
+            background-color: white;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+
+        .selected-row {
+            background-color: lightgray;
+            /* Light grey background color */
+        }
+
+        .button-container {
+            text-align: right;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+            border-bottom: 1px solid white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            margin-left: 5px;
+            margin-right: 5px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            font-style: normal;
+            background-color: lightgray;
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            text-align: center;
+            padding-top: 20%;
+        }
+
+        .chip {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+        }
+
+        .chip rect {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .chip line {
+            stroke: black;
+            stroke-width: 2;
+        }
+
+        .chip path {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Animation */
+        .chip line,
+        .chip path {
+            animation: draw 3s ease-in-out infinite;
+        }
+
+        @keyframes draw {
+            0% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+
+            50% {
+                stroke-dasharray: 0 100;
+                stroke-dashoffset: -100;
+            }
+
+            100% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        label {
+            margin-bottom: 5px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .label_margin {
+            margin-left: 10px;
+            margin-top: 10px;
+            margin: 10px;
+        }
+
+        /* loading */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            text-align: center;
+            padding-top: 20%;
+        }
+
+        .chip {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+        }
+
+        .chip rect,
+        .chip line,
+        .chip path {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* temprature groupbox */
+        .update-btn {
+            font-weight: bold;
+            border: 2px solid black;
+            background-color: rgb(54, 120, 161);
+            color: white;
+        }
+
+        /* Form styling */
+        #setpointsForm {
+            width: 100%;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 5px;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-right: 5px;
+        }
+
+        /* temprature groupbox */
+        /* flash message */
+        /* Base flash message styles */
+        .flash-message {
+            padding: 15px 30px;
+            margin: 0 auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            animation: slideIn 0.3s ease-out;
+            pointer-events: auto;
+            position: relative;
+            color: #333;
+            /* Default text color */
+            border: 1px solid #ddd;
+        }
+
+        /* Temperature specific style (white background) */
+        .flash-temperature {
+            background-color: white;
+            border: 1px solid #ccc;
+        }
+
+        /* Setpoint specific style (green background) */
+        .flash-setpoint {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* Error message style (keep this if you need it) */
+        .flash-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Close button */
+        .flash-close {
+            margin-left: 15px;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            color: inherit;
+        }
+
+        /* Animations (keep existing animations) */
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .flash-temperature::before {
+            content: "🌡️";
+            margin-right: 8px;
+        }
+
+        .flash-setpoint::before {
+            content: "⚙️";
+            margin-right: 8px;
+        }
+
+        /* flash message */
+        /* arrow left */
+        .left-arrow {
+            display: none;
+        }
+
+        .expanded .right-arrow {
+            display: none;
+        }
+
+        .expanded .left-arrow {
+            display: inline;
+        }
+
+        /* arrow left */
+        /* show textbox  on custom select*/
+        /* Update the form-row to use flexbox properly */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 10px;
+            width: 100%;
+        }
+
+        /* Style for the custom buttons container */
+        #customButtons {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+            /* Pushes buttons to the right */
+            align-items: center;
+        }
+
+        /* Ensure buttons have consistent height and no margins */
+        #customButtons .action-btn {
+            height: 35px;
+            /* Match the height of other form elements */
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        /* Adjust the custom fields row */
+        .custom-fields-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            width: 100%;
+            align-items: flex-end;
+        }
+
+        /* show textbox on custom select*/
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+
+                <li><a href="/">Local Configuration </a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li class="local-config"><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+            </ul>
+        </div>
+        <div id="right" class="right">
+            <div class="tab-container">
+                <div id="sensorTab" class="tab">Configuration</div>
+                <div id="ChangesensoridTab" class="tab" onclick="openTab(event, 'tab4')">Change Sensor IDs</div>
+                <div class="tab active" onclick="openTab(event, 'tab2')">Thresholds</div>
+                <div id="sensorfirmwareTab" class="tab" onclick="openTab(event, 'tab3')">Software</div>
+
+            </div>
+            <div id="tab1" class="tab-content">
+                <h2>Tab 1 Content</h2>
+                <p>This is the content of Tab 1.</p>
+            </div>
+            <div id="tab2" class="tab-content active">
+                <div class="loading">
+                    <svg class="chip" viewBox="0 0 100 100">
+                        <!-- Rectangular outline of the chip -->
+                        <rect x="10" y="10" width="80" height="80" />
+
+                        <!-- Vertical lines on the left and right sides -->
+                        <line x1="10" y1="30" x2="0" y2="30" />
+                        <line x1="10" y1="50" x2="0" y2="50" />
+                        <line x1="10" y1="70" x2="0" y2="70" />
+                        <line x1="90" y1="30" x2="100" y2="30" />
+                        <line x1="90" y1="50" x2="100" y2="50" />
+                        <line x1="90" y1="70" x2="100" y2="70" />
+
+                        <!-- Horizontal lines on the top and bottom sides -->
+                        <line x1="30" y1="10" x2="30" y2="0" />
+                        <line x1="50" y1="10" x2="50" y2="0" />
+                        <line x1="70" y1="10" x2="70" y2="0" />
+                        <line x1="30" y1="90" x2="30" y2="100" />
+                        <line x1="50" y1="90" x2="50" y2="100" />
+                        <line x1="70" y1="90" x2="70" y2="100" />
+
+                        <!-- Path representing a component or trace on the chip -->
+                        <path d="M20 20 H 80 V 80 H 20 Z" />
+                    </svg>
+                    <p style="font-weight: bold;">Processing...</p>
+                </div>
+
+                <!-- Display existing sensor configurations in a table -->
+
+                <h2>Existing Threshold:</h2>
+                {% if sensors|length > 0 %}
+                <div style="display: flex; align-items: center;">
+                    <label style=" flex-shrink: 0; color: blue;">Filter By Channel:
+                        <span class="tooltip">i
+                            <span class="tooltiptext"> load data in table by choosing channel
+                            </span>
+                        </span>
+                    </label>
+                    <select style="margin-left: 10px; width: auto; min-width: 80px;" id="channelIdFilter2"
+                        onchange="applyChannelIdFilter()">
+                        <!--  <option value="">Both</option> -->
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+
+
+                <table>
+                    <thead>
+                        <tr>
+                            {% if sensors|length > 0 %}
+                            <th style="text-align: left; background-color: black; color: white;">
+                                <input type="checkbox" id="selectAllCheckbox" onchange="selectAllCheckboxes(this)">
+                                <label for="selectAllCheckbox">Select All</label>
+                            </th>
+                            {% endif %}
+                            <th class="thDiv">Channel ID</th>
+                            <th class="thDiv">Sensor ID</th>
+                            <th class="thDiv detail-column" style="display:none;">KP1</th>
+                            <th class="thDiv detail-column" style="display:none;">KP2</th>
+                            <th class="thDiv detail-column" style="display:none;">KP3</th>
+                            <th class="thDiv detail-column" style="display:none;">Temperature</th>
+                            <th class="thDiv" id="toggleArrow" onclick="toggleDetails()" style="cursor:pointer;">
+                                <svg width="24" height="16" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="right-arrow" d="M0 0 L8 8 L0 16 Z" fill="currentColor" />
+                                    <path class="right-arrow" d="M8 0 L16 8 L8 16 Z" fill="currentColor" />
+                                    <path class="left-arrow" d="M16 0 L8 8 L16 16 Z" fill="currentColor" />
+                                    <path class="left-arrow" d="M8 0 L0 8 L8 16 Z" fill="currentColor" />
+                                </svg>
+                                Thresholds Level
+                            </th>
+
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sensor in sensors %}
+                        <tr id="sensor-{{ sensor.channel_id }}">
+                            <td class="checkbox-container">
+                                <input type="checkbox" class="select-checkbox" data-channel-id="{{ sensor.channel_id }}"
+                                    data-sensor-id="{{ sensor.sensor_id }}">
+                            </td>
+                            <td>{{ sensor.channel_id }}</td>
+                            <td style="text-align: center;">{{ sensor.sensor_id }}</td>
+                            <td class="detail-column" style="display:none;">{{ sensor.kp1 }}</td>
+                            <td class="detail-column" style="display:none;">{{ sensor.kp2 }}</td>
+                            <td class="detail-column" style="display:none;">{{ sensor.kp3 }}</td>
+                            <td class="detail-column" style="display:none;">{{ sensor.temperature }}</td>
+                            <td>{{ sensor.severity }}</td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <label id="labelNote" for="sensor-select">Note: To set the detection threshold or temperature threshold,
+                    you must select a
+                    sensor
+                    from the list.</label>
+                <div class="loading" id="loadingScreen">
+                    <svg class="chip" viewBox="0 0 100 100">
+                        <!-- Rectangular outline of the chip -->
+                        <rect x="10" y="10" width="80" height="80" />
+
+                        <!-- Vertical lines on the left and right sides -->
+                        <line x1="10" y1="30" x2="0" y2="30" />
+                        <line x1="10" y1="50" x2="0" y2="50" />
+                        <line x1="10" y1="70" x2="0" y2="70" />
+                        <line x1="90" y1="30" x2="100" y2="30" />
+                        <line x1="90" y1="50" x2="100" y2="50" />
+                        <line x1="90" y1="70" x2="100" y2="70" />
+
+                        <!-- Horizontal lines on the top and bottom sides -->
+                        <line x1="30" y1="10" x2="30" y2="0" />
+                        <line x1="50" y1="10" x2="50" y2="0" />
+                        <line x1="70" y1="10" x2="70" y2="0" />
+                        <line x1="30" y1="90" x2="30" y2="100" />
+                        <line x1="50" y1="90" x2="50" y2="100" />
+                        <line x1="70" y1="90" x2="70" y2="100" />
+
+                        <!-- Path representing a component or trace on the chip -->
+                        <path d="M20 20 H 80 V 80 H 20 Z" />
+                    </svg>
+                    <p style="font-weight: bold;">Processing...</p>
+                </div>
+                <!-- Flash messages -->
+                <div class="flash-container">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                        <span class="flash-close">&times;</span>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    {% endwith %}
+                </div>
+                <form id="setpointsForm" action="{{ url_for('set_setpoints') }}" autocomplete="off" method="post"
+                    onsubmit="showLoadingScreen()">
+                    <div class="form-row">
+                        <input type="hidden" name="operation" value="individual">
+                        <input type="hidden" id="selectedSensors" name="sensor_ids">
+                        <input type="hidden" id="channelIdHidden" name="channel_id">
+
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label for="sensitivityLevel">Select Sensitivity Level:</label>
+                            <select id="sensitivityLevel" name="sensitivity_level" class="form-control"
+                                onchange="handleSensitivityLevelChange()">
+                                <option value="">Select</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                                <option value="High">High</option>
+                                <option value="Custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <!-- Buttons that will move based on mode -->
+                        <div id="defaultButtons">
+                            <button id="setpointsButton" class="action-btn update-btn" type="submit" disabled>Set
+                                Setpoints</button>
+                            <button id="setTemperatureButton" class="action-btn update-btn" type="button" disabled>Set
+                                Temperature</button>
+                        </div>
+
+                        <!-- Custom settings container -->
+                        <div id="customSettings" style="display: none;">
+                            <div class="custom-fields-row">
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label for="kp1">KP1:</label>
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">KP1 parameter of threshold</span>
+                                    </span>
+                                    <input type="number" id="kp1" class="numberInput" name="kp1" min="5" max="200"
+                                        required>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label for="kp2">KP2:</label>
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">KP2 parameter of threshold</span>
+                                    </span>
+                                    <input type="number" id="kp2" class="numberInput" name="kp2" min="5" max="200"
+                                        required>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label for="kp3">KP3:</label>
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">KP3 parameter of threshold</span>
+                                    </span>
+                                    <input type="number" id="kp3" class="numberInput" name="kp3" min="5" max="200"
+                                        required>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label for="temperature">Temp (°C):</label>
+                                    <span class="tooltip">i
+                                        <span class="tooltiptext">Enter temperature between -25°C and 70°C</span>
+                                    </span>
+                                    <input type="text" id="temperature" name="temperature"
+                                        oninput="validateNumberInput(this)" onblur="validateTemperatureRange(this)">
+                                </div>
+
+                                <!-- Buttons duplicate for custom mode -->
+                                <div id="customButtons" style="margin-bottom: 12px;">
+                                    <button id="setpointsButtonCustom" class="action-btn update-btn" type="submit"
+                                        disabled>Set Setpoints</button>
+                                    <button id="setTemperatureButtonCustom" class="action-btn update-btn" type="button"
+                                        disabled>Set Temperature</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+
+                {% endif %}
+            </div>
+            <div id="tab3" class="tab-content">
+                <h2>Tab 3 Content</h2>
+                <p>This is the content of Tab 3.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smooth scrolling for anchor links -->
+    <script>
+        document.getElementById("sensorTab").onclick = function () {
+            window.location.href = "/sensor";
+        };
+        document.getElementById("sensorfirmwareTab").onclick = function () {
+            window.location.href = "/sensorfirmware";
+        };
+        document.getElementById("ChangesensoridTab").onclick = function () {
+            window.location.href = "/change_sensor_id";
+        };
+        document.getElementById('channelIdFilter2').addEventListener('change', function () {
+            var selectedText = this.options[this.selectedIndex].text;
+            document.getElementById('channelIdHidden').value = selectedText;
+        });
+        function openTab(event, tabId) {
+            // Get all tab-content elements and hide them
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            // Get all tab elements and remove the active class
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            // Show the current tab and add the active class to the tab and its content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        //threshold
+        // Function to select or deselect all checkboxes
+        function selectAllCheckboxes(selectAllCheckbox) {
+            var checkboxes = document.querySelectorAll('.select-checkbox');
+            checkboxes.forEach(function (checkbox) {
+                checkbox.checked = selectAllCheckbox.checked;
+            });
+            toggleSetpointsButton(); // Check visibility after (de)selecting all checkboxes
+        }
+
+        document.getElementById('setpointsForm').addEventListener('submit', function (event) {
+            var selectedSensorIds = [];
+            var checkboxes = document.querySelectorAll('.select-checkbox:checked');
+            checkboxes.forEach(function (checkbox) {
+                selectedSensorIds.push(checkbox.dataset.sensorId);
+            });
+
+            if (selectedSensorIds.length === 0) {
+                alert('Please select at least one sensor.');
+                event.preventDefault();
+                return;
+            }
+
+            document.getElementById('selectedSensors').value = selectedSensorIds.join(',');
+        });
+
+        var numberInputs = document.querySelectorAll('.numberInput');
+        numberInputs.forEach(function (input) {
+            input.addEventListener('keypress', function (event) {
+                var charCode = event.which ? event.which : event.keyCode;
+                if (charCode < 48 || charCode > 57) {
+                    event.preventDefault();
+                }
+            });
+        });
+        document.getElementById('setpointsForm').addEventListener('submit', function (event) {
+            var isValid = true;
+            numberInputs.forEach(function (input) {
+                var errorMessage = input.nextElementSibling;
+                if (input.value === '' || isNaN(input.value)) {
+                    event.preventDefault();
+                    errorMessage.style.display = 'inline';
+                    isValid = false;
+                } else {
+                    errorMessage.style.display = 'none';
+                }
+            });
+            if (!isValid) {
+                event.preventDefault();
+            }
+        });
+        // Function to show the alert popup with the message
+        function showAlert(message) {
+            alert(message);
+        }
+
+        // Simulate receiving data and show the alert on page load
+        window.onload = function () {
+            //const recv_data = "Hello, this is your received data!";
+            showAlert(recv_data);
+        }
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+        //filter
+        function applyChannelIdFilter() {
+            var filterValue = document.getElementById("channelIdFilter2").value;
+            var table = document.querySelector("table");
+            var tr = table.getElementsByTagName("tr");
+
+            //remember option
+            // Save the selected option in localStorage
+            localStorage.setItem("selectedChannelId2", filterValue);
+            //remember option
+
+            for (var i = 0; i < tr.length; i++) {
+                var td = tr[i].getElementsByTagName("td")[1]; // Index 1 corresponds to Channel ID column
+                if (td) {
+                    var txtValue = td.textContent || td.innerText;
+                    if (filterValue === "" || txtValue.trim() === filterValue) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+            toggleSetpointsButton(); // Recheck button state
+        }
+        //filter
+        //remember option
+        // Function to restore the selected option from localStorage
+        function restoreSelectedOption() {
+            var selectedChannelId = localStorage.getItem("selectedChannelId2");
+            if (selectedChannelId) {
+                document.getElementById("channelIdFilter2").value = selectedChannelId;
+                applyChannelIdFilter(); // Apply the filter based on the restored option
+            }
+        }
+        // Call the restore function when the page is loaded
+        window.onload = function () {
+            restoreSelectedOption();
+            toggleSetpointsButton(); // Initialize button state
+            //for show chhanel_id
+            var selectElement = document.getElementById('channelIdFilter2');
+            var selectedText = selectElement.options[selectElement.selectedIndex].text;
+            document.getElementById('channelIdHidden').value = selectedText;
+            //for show chhanel_id
+            document.getElementById('setTemperatureButton').addEventListener('click', handleSetTemperature);
+            document.getElementById('setTemperatureButtonCustom').addEventListener('click', handleSetTemperature);
+        };
+        //remember option
+        function showLoadingScreen() {
+            document.getElementById('loadingScreen').style.display = 'block';
+        }
+        //show threshold button
+        function toggleSetpointsButton() {
+            var checkboxes = document.querySelectorAll('.select-checkbox:checked');
+            var setpointsButton = document.getElementById('setpointsButton');
+            var setTemperatureButton = document.getElementById('setTemperatureButton');
+            var setpointsButtonCustom = document.getElementById('setpointsButtonCustom');
+            var setTemperatureButtonCustom = document.getElementById('setTemperatureButtonCustom');
+            var tableRows = document.querySelectorAll('table tr');
+            var labelNote = document.getElementById('labelNote');
+
+            // Check if any visible row (excluding the header row) contains checkboxes
+            var hasVisibleSensors = Array.from(tableRows).some(function (row) {
+                return row.style.display !== 'none' && row.querySelector('.select-checkbox');
+            });
+
+            // Enable buttons only if sensors are visible and at least one checkbox is selected
+            var shouldEnable = hasVisibleSensors && checkboxes.length > 0;
+
+            setpointsButton.disabled = !shouldEnable;
+            setTemperatureButton.disabled = !shouldEnable;
+            setpointsButtonCustom.disabled = !shouldEnable;
+            setTemperatureButtonCustom.disabled = !shouldEnable;
+
+            // Hide the label when any checkbox is selected
+            labelNote.style.display = shouldEnable ? 'none' : 'block';
+        }
+        function selectAllCheckboxes(selectAllCheckbox) {
+            var checkboxes = document.querySelectorAll('.select-checkbox');
+            checkboxes.forEach(function (checkbox) {
+                checkbox.checked = selectAllCheckbox.checked;
+            });
+            toggleSetpointsButton(); // Recheck button state
+        }
+        document.querySelectorAll('.select-checkbox').forEach(function (checkbox) {
+            checkbox.addEventListener('change', toggleSetpointsButton);
+        });
+        document.getElementById("channelIdFilter2").addEventListener('change', applyChannelIdFilter);
+        //show threshold button
+        // temprature
+        // Add this near your other form handling code
+        document.getElementById('setTemperatureButton').addEventListener('click', function () {
+            var selectedSensorIds = [];
+            var checkboxes = document.querySelectorAll('.select-checkbox:checked');
+            checkboxes.forEach(function (checkbox) {
+                selectedSensorIds.push(checkbox.dataset.sensorId);
+            });
+
+            if (selectedSensorIds.length === 0) {
+                alert('Please select at least one sensor.');
+                return;
+            }
+
+            var temperatureInput = document.getElementById('temperature');
+            if (!temperatureInput.value) {
+                alert('Please enter a temperature value.');
+                return;
+            }
+            // Show loading screen
+            showLoadingScreen();
+            // Set the hidden fields
+            document.getElementById('selectedSensors').value = selectedSensorIds.join(',');
+
+            // Get channel ID from the filter dropdown
+            var selectElement = document.getElementById('channelIdFilter2');
+            var channelId = selectElement.options[selectElement.selectedIndex].text;
+            document.getElementById('channelIdHidden').value = channelId;
+
+            // Submit the form
+            document.getElementById('setpointsForm').action = '/set_temperature';
+            document.getElementById('setpointsForm').submit();
+        });
+        // temprature
+        // Flash message handling
+        document.addEventListener('DOMContentLoaded', function () {
+            const flashMessages = document.querySelectorAll('.flash-message');
+
+            flashMessages.forEach(message => {
+                // Auto-remove after 2 seconds
+                setTimeout(() => {
+                    message.style.animation = 'fadeOut 0.3s ease-out';
+                    setTimeout(() => message.remove(), 300);
+                }, 2000);
+
+                // Click to close
+                const closeBtn = message.querySelector('.flash-close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        message.style.animation = 'fadeOut 0.3s ease-out';
+                        setTimeout(() => message.remove(), 300);
+                    });
+                }
+            });
+        });
+        // Flash message handling
+        // validation for temprature textbox
+        function validateNumberInput(input) {
+            // Allow only numbers, minus sign at start, and empty value
+            input.value = input.value.replace(/[^-0-9]/g, '');
+
+            // Don't allow multiple minus signs
+            if (input.value.indexOf('-') > 0) {
+                input.value = input.value.replace('-', '');
+            }
+
+            // Allow only one minus at the very beginning
+            if ((input.value.match(/-/g) || []).length > 1) {
+                input.value = input.value.substring(0, input.value.lastIndexOf('-'));
+            }
+        }
+
+        function validateTemperatureRange(input) {
+            if (input.value === '') return; // Skip if empty
+
+            const value = parseFloat(input.value);
+            const min = -25;
+            const max = 70;
+
+            if (isNaN(value)) {
+                input.value = '';
+                alert('Please enter a valid number');
+            } else if (value < min || value > max) {
+                input.value = '';
+                alert(`Temperature must be between ${min} and ${max}`);
+            }
+        }
+        // validation for temprature textbox
+        //show hide
+        let expanded = false;
+
+        function toggleDetails() {
+            const detailColumns = document.querySelectorAll('.detail-column');
+            const arrowElement = document.getElementById('toggleArrow');
+
+            detailColumns.forEach(col => {
+                col.style.display = expanded ? 'none' : 'table-cell';
+            });
+
+            arrowElement.classList.toggle('expanded');
+            expanded = !expanded;
+        }
+
+        //show hide
+        //handle custom settings
+        function handleSensitivityLevelChange() {
+            const sensitivityLevel = document.getElementById('sensitivityLevel').value;
+            const customSettings = document.getElementById('customSettings');
+            const defaultButtons = document.getElementById('defaultButtons');
+            const formRow = document.querySelector('.form-row');
+
+            if (sensitivityLevel === 'Custom') {
+                defaultButtons.style.display = 'none';  // Hide default buttons in Custom mode
+                customSettings.style.display = 'block';
+                formRow.classList.add('custom-mode');
+                formRow.classList.remove('default-mode');
+
+                // Add click handler for custom temperature button
+                document.getElementById('setTemperatureButtonCustom').addEventListener('click', handleSetTemperature);
+            } else {
+                defaultButtons.style.display = 'block';  // Show default buttons in non-Custom modes
+                customSettings.style.display = 'none';
+                formRow.classList.add('default-mode');
+                formRow.classList.remove('custom-mode');
+
+                // Set values based on selected preset
+                switch (sensitivityLevel) {
+                    case 'Medium':
+                        document.getElementById('kp1').value = '30';
+                        document.getElementById('kp2').value = '30';
+                        document.getElementById('kp3').value = '100';
+                        document.getElementById('temperature').value = '30';
+                        break;
+                    case 'High':
+                        document.getElementById('kp1').value = '7';
+                        document.getElementById('kp2').value = '15';
+                        document.getElementById('kp3').value = '50';
+                        document.getElementById('temperature').value = '24';
+                        break;
+                    case 'Low':
+                        document.getElementById('kp1').value = '50';
+                        document.getElementById('kp2').value = '50';
+                        document.getElementById('kp3').value = '150';
+                        document.getElementById('temperature').value = '50';
+                        break;
+                    default:
+                        // Clear values if "Select" is chosen
+                        document.getElementById('kp1').value = '';
+                        document.getElementById('kp2').value = '';
+                        document.getElementById('kp3').value = '';
+                        document.getElementById('temperature').value = '';
+                }
+            }
+        }
+        function handleSetTemperature() {
+            var selectedSensorIds = [];
+            var checkboxes = document.querySelectorAll('.select-checkbox:checked');
+            checkboxes.forEach(function (checkbox) {
+                selectedSensorIds.push(checkbox.dataset.sensorId);
+            });
+
+            if (selectedSensorIds.length === 0) {
+                alert('Please select at least one sensor.');
+                return;
+            }
+
+            var temperatureInput = document.getElementById('temperature');
+            if (!temperatureInput.value) {
+                alert('Please enter a temperature value.');
+                return;
+            }
+
+            // Validate temperature range
+            const value = parseFloat(temperatureInput.value);
+            const min = -25;
+            const max = 70;
+            if (isNaN(value) || value < min || value > max) {
+                alert(`Temperature must be between ${min} and ${max}`);
+                return;
+            }
+
+            // Show loading screen
+            showLoadingScreen();
+
+            // Set the hidden fields
+            document.getElementById('selectedSensors').value = selectedSensorIds.join(',');
+
+            // Get channel ID from the filter dropdown
+            var selectElement = document.getElementById('channelIdFilter2');
+            var channelId = selectElement.options[selectElement.selectedIndex].text;
+            document.getElementById('channelIdHidden').value = channelId;
+
+            // Submit the form
+            document.getElementById('setpointsForm').action = '/set_temperature';
+            document.getElementById('setpointsForm').submit();
+        }
+
+        //handle custom settings
+    </script>
+
+
+</body>
+
+</html>

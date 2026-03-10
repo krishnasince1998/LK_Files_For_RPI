@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liminal-K 3.0 Configuration</title>
+    <link rel="icon" href="{{ url_for('static', filename='a1-fence-logo.ico') }}" type="image/x-icon">
+    <style>
+        body {
+            font-family: Times New Roman, Serif;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding: 10px;
+        }
+
+        .selectclass {
+
+            margin: 8px;
+            background-color: white;
+        }
+
+        .wide-select {
+            width: 65%;
+
+            /* You can set the desired width */
+            padding: 8px;
+            box-sizing: border-box;
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+        }
+
+        .left {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .right {
+            width: 80%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .column {
+            width: 48%;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            text-align: right;
+            margin: 10px;
+            width: 200px;
+            /* Increased width */
+            margin-right: 10px;
+        }
+
+        .form-group input {
+            flex: 1;
+            margin: 5px;
+            padding: 4px;
+            width: 150px;
+            /* Reduced width */
+            background-color: whitesmoke;
+            border: 1.5px solid black;
+            box-sizing: border-box;
+        }
+
+        .tagline {
+            border: 1px solid black;
+            background-color: lightgray;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .groupbox {
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        .groupbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .groupbox-content {
+            padding: 10px;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .menu li {
+            margin: 5px 0;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            background-color: white;
+            color: black;
+            display: block;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            border: 2px solid white;
+            background-color: gray;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Styling specific to Local Configuration */
+        .menu .local-config a {
+            background-color: black;
+            /* Change the background color */
+            color: white;
+            border: 2px solid white;
+            /* Change the text color */
+        }
+
+        .menu .local-config a:hover {
+            background-color: black;
+            /* Change the background color on hover */
+            color: white;
+            /* Change the text color on hover */
+            border: 2px solid white;
+            /* Add border on hover */
+        }
+
+        /* Styling specific to Local Configuration */
+
+        input[type="submit"] {
+            width: 100%;
+            background-color: #4CAF50;
+            color: black;
+            padding: 10px;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 26px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .myDiv {
+            padding: 10px;
+            color: white;
+            background-color: black;
+            height: 800px;
+            border: 20px;
+            border-radius: 20px;
+        }
+
+        .tab-container {
+            border: 2px solid black;
+            display: flex;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f1f1f1;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .tab.active {
+            background-color: black;
+            color: white;
+            border-bottom: 1px solid white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 2px solid black;
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* temp for firmware tab */
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group input[type="button"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="button"] {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .output {
+            margin-top: 20px;
+            border: 1px solid black;
+            padding: 10px;
+            height: 200px;
+            overflow-y: scroll;
+        }
+
+        .sensor-range-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .sensor-range-container label,
+        .sensor-range-container input {
+            margin-right: 10px;
+        }
+
+        .sensor-range-container input {
+            width: 100px;
+        }
+
+        /* temp for firmware tab */
+        /*tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+            font-style: italic;
+            /* Italic font style for the "i" */
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip */
+        /*tooltip2 */
+
+        .tooltip .tooltiptext2 {
+            visibility: hidden;
+            width: 150px;
+            font-style: normal;
+            background-color: lightgray;
+            /* Italic font style for the "i" */
+            color: black;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext2 {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*tooltip2 */
+        /* Loading screen styles */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 1000;
+            text-align: center;
+            padding-top: 20%;
+        }
+
+        .chip {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+        }
+
+        .chip rect {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .chip line {
+            stroke: black;
+            stroke-width: 2;
+        }
+
+        .chip path {
+            stroke: black;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Animation */
+        .chip line,
+        .chip path {
+            animation: draw 3s ease-in-out infinite;
+        }
+
+        @keyframes draw {
+            0% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+
+            50% {
+                stroke-dasharray: 0 100;
+                stroke-dashoffset: -100;
+            }
+
+            100% {
+                stroke-dasharray: 100 0;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Existing styles */
+        #uploadBtn {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            min-width: 120px;
+            /* Decreased minimum width */
+            max-width: 15%;
+            /* Adjusted maximum width to 50% of its container */
+            padding: 10px 15px;
+            /* Adjusted padding */
+            font-size: 14px;
+
+            /* Optionally adjusted font size */
+        }
+
+        #changeBaudrateBtn {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            min-width: 120px;
+            /* Decreased minimum width */
+            max-width: 15%;
+            /* Adjusted maximum width to 50% of its container */
+            padding: 10px 15px;
+            /* Adjusted padding */
+            font-size: 14px;
+
+            /* Optionally adjusted font size */
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+        }
+
+        .section-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+
+        .section-container h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <ul>
+        {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %} -->
+    <div class="container">
+        <div id="left" class="myDiv">
+            <ul class="menu">
+                <li><a href="/">Local Configuration </a></li>
+                <li><a href="/master">Channel Configuration</a></li>
+                <li class="local-config"><a href="/sensor">Sensor Configuration</a></li>
+                <li><a href="/ioboard">IO Configuration</a></li>
+                <li><a href="/testcenter">Test Center</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="/vmsconfiguration">VMS Configuration</a></li>
+                <li><a href="/ptzconfiguration">PTZ Camera Configuration</a></li>
+                <li><a href="/configurationmap">Configuration Map</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/logout" onclick="confirmLogout(event)">Log Out </a></li>
+            </ul>
+        </div>
+
+        <div class="right">
+            <div class="tab-container">
+                <div id="sensorTab" class="tab" onclick="openTab(event, 'tab1')">Configuration</div>
+                <div id="ChangesensoridTab" class="tab">Change Sensor IDs</div>
+                <div id="thresholdTab" class="tab" onclick="openTab(event, 'tab2')">Thresholds</div>
+                <div class="tab active" onclick="openTab(event, 'tab3')">Software</div>
+
+            </div>
+            <div id="tab1" class="tab-content">
+                <h1>Tab 1 Content</h1>
+                <p>This is the content of Tab 1.</p>
+            </div>
+            <div id="tab2" class="tab-content">
+                <h1>Tab 2 Content</h1>
+                <p>This is the content of Tab 2.</p>
+            </div>
+            <div id="tab3" class="tab-content active">
+                <!-- Loading spinner overlay -->
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="spinner"></div>
+                </div>
+                <!-- Sensor Firmware Upgrade Section -->
+                <div class="section-container">
+                    <h3>Sensor Firmware Upgrade</h3>
+                    <form id="numberForm" action="/sensorfirmware" method="post" enctype="multipart/form-data"
+                        autocomplete="off" onsubmit="return validateFile()">
+                        <div class="form-group">
+                            <label for="file">Select File Path:
+                                <span class="tooltip">i
+                                    <span class="tooltiptext2"> select file path
+                                    </span>
+                                </span>
+                            </label>
+                            <input type="file" name="file" id="fileInput" accept=".bin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sensorRangeStart">Enter Sensor Range:
+                                <span class="tooltip">i
+                                    <span class="tooltiptext"> enter start & end id of sensor range
+                                    </span>
+                                </span>
+                            </label>
+                            <input style="max-width: 60px;" type="number" min="1" max="120" name="sensorRangeStart"
+                                id="sensorRangeStart" class="numberInput" placeholder="Start" required>
+                            To
+                            <input style="max-width: 60px;" type="number" min="1" max="120" name="sensorRangeEnd"
+                                id="sensorRangeEnd" class="numberInput" placeholder="End">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serialPort">Select Channel:
+                                <span class="tooltip">i
+                                    <span class="tooltiptext2">select channel
+                                    </span>
+                                </span>
+                            </label>
+                            <select style="width: 145px; margin-left: 5px; padding: 5px;" name="serialPort"
+                                id="serialPort" required>
+                                <option value="/dev/ttyAMA3" selected>1</option>
+                                <option value="/dev/ttyAMA4">2</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="text-align: center; display: flex;">
+                            <label style="visibility: hidden;">n:</label>
+                            <input type="submit" id="uploadBtn" value="Upload Firmware">
+                        </div>
+                    </form>
+                    {% if message %}
+                    <div class="output" id="output">
+                        {{ message }}
+                    </div>
+                    {% endif %}
+                </div>
+                <!-- Baudrate Configuration Section -->
+                <div class="section-container">
+                    <h3>Sensor Baudrate Configuration</h3>
+                    <form id="baudrateForm" action="/change_baudrate" method="post" autocomplete="off">
+                        <div class="form-group">
+                            <label for="baudrate">Baudrate:
+                                <span class="tooltip">i
+                                    <span class="tooltiptext">Select desired baudrate</span>
+                                </span>
+                            </label>
+                            <select name="baudrate" id="baudrate" style="width: 145px; margin-left: 5px; padding: 5px;"
+                                required>
+                                <option>Select</option>
+                                <option value="1">230400</option>
+                                <option value="2">115200</option>
+                                <option value="3">76800</option>
+                                <option value="4">57600</option>
+                                <option value="5">38400</option>
+                                <option value="6">28800</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="channel_id">Channel ID:
+                                <span class="tooltip">i
+                                    <span class="tooltiptext">Select channel to configure</span>
+                                </span>
+                            </label>
+                            <select name="channel_id" id="channel_id"
+                                style="width: 145px; margin-left: 5px; padding: 5px;" required>
+                                <option value="1" selected>1</option>
+                                <option value="2">2</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="text-align: center; display: flex;">
+                            <label style="visibility: hidden;">n:</label>
+                            <input type="submit" id="changeBaudrateBtn" value="Change Baudrate">
+
+
+                        </div>
+                    </form>
+                    {% if baudrate_message %}
+                    <div class="output" id="baudrateOutput">
+                        {{ baudrate_message }}
+                    </div>
+                    {% endif %}
+                </div>
+
+
+                <div class="loading">
+                    <svg class="chip" viewBox="0 0 100 100">
+                        <!-- Rectangular outline of the chip -->
+                        <rect x="10" y="10" width="80" height="80" />
+
+                        <!-- Vertical lines on the left and right sides -->
+                        <line x1="10" y1="30" x2="0" y2="30" />
+                        <line x1="10" y1="50" x2="0" y2="50" />
+                        <line x1="10" y1="70" x2="0" y2="70" />
+                        <line x1="90" y1="30" x2="100" y2="30" />
+                        <line x1="90" y1="50" x2="100" y2="50" />
+                        <line x1="90" y1="70" x2="100" y2="70" />
+
+                        <!-- Horizontal lines on the top and bottom sides -->
+                        <line x1="30" y1="10" x2="30" y2="0" />
+                        <line x1="50" y1="10" x2="50" y2="0" />
+                        <line x1="70" y1="10" x2="70" y2="0" />
+                        <line x1="30" y1="90" x2="30" y2="100" />
+                        <line x1="50" y1="90" x2="50" y2="100" />
+                        <line x1="70" y1="90" x2="70" y2="100" />
+
+                        <!-- Path representing a component or trace on the chip -->
+                        <path d="M20 20 H 80 V 80 H 20 Z" />
+                    </svg>
+                    <p style="font-weight: bold;">Processing...</p>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- JavaScript function to populate form fields for editing -->
+    <script>
+        //validate for choosing only bin files
+        function validateFile() {
+            var fileInput = document.getElementById('fileInput');
+            var filePath = fileInput.value;
+            var allowedExtensions = /(\.bin)$/i;
+            if (!allowedExtensions.exec(filePath)) {
+                alert('Please upload a file with .bin extension.');
+                fileInput.value = '';
+                return false;
+            }
+            // Optional: Add further validation to check if the file is selected correctly
+            if (fileInput.files.length === 0) {
+                alert('Please select a file before submitting.');
+                return false;
+            }
+            return true;
+        }
+        //validate for choosing only bin files
+        document.getElementById("sensorTab").onclick = function () {
+            window.location.href = "/sensor";
+        };
+        document.getElementById("thresholdTab").onclick = function () {
+            window.location.href = "/threshold";
+        };
+        document.getElementById("ChangesensoridTab").onclick = function () {
+            window.location.href = "/change_sensor_id";
+        };
+        function openTab(event, tabId) {
+            // Get all tab-content elements and hide them
+            var tabContents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            // Get all tab elements and remove the active class
+            var tabs = document.getElementsByClassName('tab');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            // Show the current tab and add the active class to the tab and its content
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        //browse button
+        document.getElementById('fileInput').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                alert(`You selected: ${file.name}`);
+            }
+        });
+        //browse button
+        function confirmLogout(event) {
+            event.preventDefault(); // Prevent the default link behavior
+            if (confirm("Do you want to logout? The service will start automatically.")) {
+                window.location.href = "/logout";
+            }
+        }
+        //loading
+        document.querySelector('form').addEventListener('submit', function (event) {
+            // Show the loading overlay
+            document.querySelector('.loading').style.display = 'block';
+        });
+
+        // Hide the loading screen on window load (in case the page reloads)
+        window.onload = function () {
+            document.querySelector('.loading').style.display = 'none';
+        };
+        //loading
+        //number
+        document.addEventListener('DOMContentLoaded', function () {
+            var numberInputs = document.querySelectorAll('.numberInput');
+            numberInputs.forEach(function (input) {
+                input.addEventListener('keypress', function (event) {
+                    var charCode = event.which ? event.which : event.keyCode;
+                    if (charCode < 48 || charCode > 57) {
+                        event.preventDefault();
+                    }
+                });
+            });
+
+            document.getElementById('numberForm').addEventListener('submit', function (event) {
+                var isValid = true;
+                numberInputs.forEach(function (input) {
+                    var errorMessage = input.nextElementSibling;
+                    if (input.value === '' || isNaN(input.value)) {
+                        event.preventDefault();
+                        errorMessage.style.display = 'inline';
+                        isValid = false;
+                    } else {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+        });
+        //number
+        // Add loading indicator for baudrate form
+        document.getElementById('baudrateForm').addEventListener('submit', function (event) {
+            const baudrateSelect = document.getElementById('baudrate');
+
+            // Check if the selected option is "Select" (default option)
+            if (baudrateSelect.selectedIndex === 0) {
+                // Prevent form submission
+                event.preventDefault();
+
+                // Show warning
+                alert("Please Select Baudrate");
+
+                // Focus on the baudrate dropdown
+                baudrateSelect.focus();
+            } else {
+                // If valid selection, show loading indicator
+                document.querySelector('.loading').style.display = 'block';
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>
